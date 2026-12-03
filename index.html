@@ -104,7 +104,7 @@
     <!-- 어진 (포스트잇) -->
     <main class="todo-container">
       <section class="todo-column ongoing-section">
-        <h3>진행 중</h3>
+        <h3 class="todo-column top">진행 중</h3>
         <ul class="todo-list">
           <li class="postit">
             <div class="postit-top">
@@ -148,32 +148,57 @@
 
               <div class="postit-actions">
                 <button>수정하기</button>
-                <button>
-                  상태변경<svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M1.64645 4.64645C1.84171 4.45118 2.15829 4.45118 2.35355 4.64645L8 10.2929L13.6464 4.64645C13.8417 4.45118 14.1583 4.45118 14.3536 4.64645C14.5488 4.84171 14.5488 5.15829 14.3536 5.35355L8.35355 11.3536C8.15829 11.5488 7.84171 11.5488 7.64645 11.3536L1.64645 5.35355C1.45118 5.15829 1.45118 4.84171 1.64645 4.64645Z"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      fill="black"
-                    />
-                  </svg>
-                </button>
+                <select class="postit-status-select">
+                  <option value="" disabled selected hidden>
+                    상태변경<svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M1.64645 4.64645C1.84171 4.45118 2.15829 4.45118 2.35355 4.64645L8 10.2929L13.6464 4.64645C13.8417 4.45118 14.1583 4.45118 14.3536 4.64645C14.5488 4.84171 14.5488 5.15829 14.3536 5.35355L8.35355 11.3536C8.15829 11.5488 7.84171 11.5488 7.64645 11.3536L1.64645 5.35355C1.45118 5.15829 1.45118 4.84171 1.64645 4.64645Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        fill="black"
+                      />
+                    </svg>
+                  </option>
+                  <option value="scheduled">진행 예정</option>
+                  <option value="ongoing">진행 중</option>
+                  <option value="done">완료</option>
+                </select>
               </div>
             </div>
           </li>
         </ul>
+        <span class="todo-column-bottom"
+          >아래로 스크롤해 더 보기<svg
+            width="9"
+            height="14"
+            viewBox="0 0 9 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4.5 0C4.77614 0 5 0.223858 5 0.5V12.2929L8.14645 9.14645C8.34171 8.95118 8.65829 8.95118 8.85355 9.14645C9.04882 9.34171 9.04882 9.65829 8.85355 9.85355L4.85355 13.8536C4.65829 14.0488 4.34171 14.0488 4.14645 13.8536L0.146447 9.85355C-0.0488155 9.65829 -0.0488155 9.34171 0.146447 9.14645C0.341709 8.95118 0.658292 8.95118 0.853554 9.14645L4 12.2929V0.5C4 0.223858 4.22386 0 4.5 0Z"
+              fill="black"
+            />
+          </svg>
+        </span>
       </section>
       <section class="todo-column scheduled-section">
         <h3>진행 예정</h3>
-        <ul class="todo-list"></ul>
+        <ul class="todo-list">
+          <li class="none-box">
+            <h3>아직 예정된 일이 없어요</h3>
+            <p>새로운 계획을 천천히 적어보세요.</p>
+            <span>진행 상태를 '진행 예정'으로 바꾸면 이곳에 표시돼요.</span>
+          </li>
+        </ul>
       </section>
-      <section class="todo-column completed-section">
+      <section class="todo-column done-section">
         <h3>완료</h3>
         <ul class="todo-list"></ul>
       </section>
