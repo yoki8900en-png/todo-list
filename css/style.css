@@ -15,6 +15,9 @@
   --line-start: 112px;
   --ring-gap: 122px;
   --ring-top: 13px;
+
+  --font-color: #413b2e;
+  --box-sizing: border-box;
 }
 
 .notebook {
@@ -515,3 +518,45 @@ footer {
   font-family: "Noto Sans KR", sans-serif;
   text-align: right;
 }
+
+/*  김어진 메인 시작 (포스트잇)  */
+
+.todo-container {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.todo-column {
+  width: 400px;
+  height: 580px;
+}
+
+.ongoing-section .postit {
+  background-color: #eccfb4;
+}
+
+.completed-section .postit {
+  background-color: #eedfa1;
+}
+
+.done-section .postit {
+  background-color: #d7dfa1;
+}
+
+.none-box {
+  width: 397px;
+  height: 190px;
+  background-color: #ffffff;
+  opacity: 50%;
+  border: 1px dashed #b9ad8c;
+  border-opacity: 60%;
+}
+
+.postit {
+  width: 397px;
+  height: 190px;
+}
+/*  김어진 메인 끝 (포스트잇)  */
