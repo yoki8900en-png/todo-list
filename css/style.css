@@ -178,7 +178,6 @@ header {
 }
 /* 용현(헤더 끝) */
 
-
 /* 바디 상단 모바일 반응형 */
 @media screen and (max-width: 768px) {
   /* 상단 영문 문구 및 TODAY 숨기기 */
