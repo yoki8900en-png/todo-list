@@ -1,19 +1,262 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/style.css" />
+    <title>todo-list</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
   </head>
   <body>
-    <!-- 박혜정 배경 시작 -->
-    <div class="notebook">
-      <!-- 박혜정 배경 끝 -->
+    <!-- 혜정(배경) 시작 -->
+        <div class="notebook"></div>
+    <!-- 혜정(배경) 끝 -->
 
-      <!-- 박혜정 배경 시작 -->
-    </div>
-    <!-- 박혜정 배경 끝 -->
+    <!-- 헤더 영역 -->
+    <header>
+      <!-- 용현(헤더) -->
+      <p class="header-title">Little Notes</p>
+      <p class="header-subtitle">나의 공책</p>
+    </header>
+
+    <section>
+      <!-- 수현(바디 상단) -->
+      <section class="title-top">
+        <span class="title-description">A LITTLE NOTE TO MYSELF</span>
+        <span class="title-date">TODAY / 오늘의 날짜</span>
+      </section>
+      <section class="title-bottom">
+        <h2>My To-Do List</h2>
+        <span class="date-box">
+          <div class="date-info">
+            <span class="date-year" id="currentYear">0</span>
+            <span class="date-month" id="currentMonth">0</span>
+            <span class="date-day" id="currentDay">0</span>
+          </div>
+          <div class="date-weekday" id="currentWeekday">요일</div>
+        </span>
+      </section>
+    </section>
+
+    <!-- 수진(필터) -->
+    <!-- 달성률 + 통계 + 정렬/필터/검색/등록 한 줄 라인 -->
+    <section
+      class="summary-filter-bar"
+      aria-label="할 일 통계 및 검색 필터 정렬"
+    >
+      <!-- 좌측: 달성률 및 상태별 개수 -->
+      <div class="summary-stats" aria-live="polite">
+        <div class="achievement-wrap">
+          <span class="achievement-label">달성률</span>
+          <strong id="achievementRate" class="achievement-value">0%</strong>
+        </div>
+        <span class="divider" aria-hidden="true">|</span>
+        <div class="count-items">
+          <span class="count-item">전체 <strong id="countAll">0</strong></span>
+          <span class="count-item"
+            >진행 중 <strong id="countInProgress">0</strong></span
+          >
+          <span class="count-item"
+            >진행 예정 <strong id="countTodo">0</strong></span
+          >
+          <span class="count-item">완료 <strong id="countDone">0</strong></span>
+        </div>
+      </div>
+
+      <!-- 우측: 정렬 · 필터 · 검색 · 새 할 일 -->
+      <div class="filter-controls">
+        <div class="sort-control">
+          <label for="sortSelect" class="sr-only">정렬 기준</label>
+          <select id="sortSelect" class="line-select">
+            <option value="createdAt">정렬기준</option>
+            <option value="priority">우선순위순</option>
+            <option value="title">제목순</option>
+            <option value="updatedAt">수정일순</option>
+            <option value="completedAt">완료일순</option>
+          </select>
+          <button
+            type="button"
+            id="sortDirBtn"
+            class="icon-btn"
+            aria-label="정렬 방향 전환"
+          >
+            ↓
+          </button>
+        </div>
+
+        <div class="filter-popover-wrap">
+          <button
+            type="button"
+            id="filterToggleBtn"
+            class="line-btn"
+            aria-expanded="false"
+            aria-controls="filterPanel"
+          >
+            <span>필터</span>
+            <span id="activeFilterBadge" class="filter-badge" hidden>0</span>
+          </button>
+
+          <!-- 필터 드롭다운 패널 -->
+          <div id="filterPanel" class="filter-panel" hidden>
+            <div class="filter-field">
+              <label for="categoryFilter">카테고리</label>
+              <select id="categoryFilter" class="line-select">
+                <option value="all">전체</option>
+                <option value="project">기획/프로젝트</option>
+                <option value="design">디자인</option>
+                <option value="dev">개발</option>
+                <option value="etc">기타</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="priorityFilter">우선순위</label>
+              <select id="priorityFilter" class="line-select">
+                <option value="all">전체</option>
+                <option value="high">높음</option>
+                <option value="medium">보통</option>
+                <option value="low">낮음</option>
+              </select>
+            </div>
+            <button type="button" id="resetFiltersBtn" class="reset-link-btn">
+              필터 초기화
+            </button>
+          </div>
+        </div>
+
+        <div class="search-inline">
+          <label for="searchKeyword" class="sr-only">할 일 검색</label>
+          <input
+            type="search"
+            id="searchKeyword"
+            class="search-input"
+            placeholder="할 일 검색..."
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="button" id="addTodoBtn" class="olive-primary-btn">
+          + 새 할 일
+        </button>
+      </div>
+    </section>
+  
+    <!-- 어진 (포스트잇) -->
+    <main class="todo-container">
+      <section class="todo-column ongoing-section">
+        <h3 class="todo-column top">진행 중</h3>
+        <ul class="todo-list">
+          <li class="postit">
+            <div class="postit-top">
+              <span class="postit-tag">#발표</span>
+              <button class="postit-close-btn">
+                <svg
+                  width="7"
+                  height="7"
+                  viewBox="0 0 7 7"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0.146447 0.146447C0.341709 -0.0488155 0.658291 -0.0488155 0.853553 0.146447L3.5 2.79289L6.14645 0.146447C6.34171 -0.0488155 6.65829 -0.0488155 6.85355 0.146447C7.04882 0.341709 7.04882 0.658291 6.85355 0.853553L4.20711 3.5L6.85355 6.14645C7.04882 6.34171 7.04882 6.65829 6.85355 6.85355C6.65829 7.04882 6.34171 7.04882 6.14645 6.85355L3.5 4.20711L0.853553 6.85355C0.658291 7.04882 0.341709 7.04882 0.146447 6.85355C-0.0488155 6.65829 -0.0488155 6.34171 0.146447 6.14645L2.79289 3.5L0.146447 0.853553C-0.0488155 0.658291 -0.0488155 0.341709 0.146447 0.146447Z"
+                    fill="black"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div class="postit-content">
+              <h4>발표 자료 준비하기</h4>
+              <p>
+                핵심 메시지 정리하고<br />
+                슬라이드 초안 완성하기
+              </p>
+            </div>
+
+            <div class="postit-info">
+              <span class="postit-date">오늘</span>
+
+              <div class="postit-priority">
+                <span>★</span>
+                <span>★</span>
+              </div>
+            </div>
+
+            <!-- 하단 상태 및 버튼 -->
+            <div class="postit-bottom">
+              <span class="postit-status">진행 중</span>
+
+              <div class="postit-actions">
+                <button>수정하기</button>
+                <select class="postit-status-select">
+                  <option value="" disabled selected hidden>
+                    상태변경<svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M1.64645 4.64645C1.84171 4.45118 2.15829 4.45118 2.35355 4.64645L8 10.2929L13.6464 4.64645C13.8417 4.45118 14.1583 4.45118 14.3536 4.64645C14.5488 4.84171 14.5488 5.15829 14.3536 5.35355L8.35355 11.3536C8.15829 11.5488 7.84171 11.5488 7.64645 11.3536L1.64645 5.35355C1.45118 5.15829 1.45118 4.84171 1.64645 4.64645Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        fill="black"
+                      />
+                    </svg>
+                  </option>
+                  <option value="scheduled">진행 예정</option>
+                  <option value="ongoing">진행 중</option>
+                  <option value="done">완료</option>
+                </select>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <span class="todo-column-bottom"
+          >아래로 스크롤해 더 보기<svg
+            width="9"
+            height="14"
+            viewBox="0 0 9 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4.5 0C4.77614 0 5 0.223858 5 0.5V12.2929L8.14645 9.14645C8.34171 8.95118 8.65829 8.95118 8.85355 9.14645C9.04882 9.34171 9.04882 9.65829 8.85355 9.85355L4.85355 13.8536C4.65829 14.0488 4.34171 14.0488 4.14645 13.8536L0.146447 9.85355C-0.0488155 9.65829 -0.0488155 9.34171 0.146447 9.14645C0.341709 8.95118 0.658292 8.95118 0.853554 9.14645L4 12.2929V0.5C4 0.223858 4.22386 0 4.5 0Z"
+              fill="black"
+            />
+          </svg>
+        </span>
+      </section>
+      <section class="todo-column scheduled-section">
+        <h3>진행 예정</h3>
+        <ul class="todo-list">
+          <li class="none-box">
+            <h3>아직 예정된 일이 없어요</h3>
+            <p>새로운 계획을 천천히 적어보세요.</p>
+            <span>진행 상태를 '진행 예정'으로 바꾸면 이곳에 표시돼요.</span>
+          </li>
+        </ul>
+      </section>
+      <section class="todo-column done-section">
+        <h3>완료</h3>
+        <ul class="todo-list"></ul>
+      </section>
+    </main>
+
+    <!-- 푸터 영역 -->
+    <footer>
+      <!-- 용현(푸터) -->
+      <p>차곡차곡 쌓이는 나의 기록</p>
+      <form id="theme-switch">
+        <input type="radio" id="vintage" name="theme" value="vintage" checked />
+        <label for="vintage">빈티지</label>
+
+        <input type="radio" id="white" name="theme" value="white" />
+        <label for="white">화이트</label>
+      </form>
+    </footer>
   </body>
 </html>
