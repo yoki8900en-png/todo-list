@@ -1,0 +1,58 @@
+/* 용현(헤더) */
+header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 1440px;
+  border-bottom: solid 1px #cfc5a8;
+}
+
+.header-title {
+  font-family:
+    Cormorant Garamond,
+    serif;
+  font-size: 30px;
+}
+.header-subtitle {
+  font-size: 12px;
+}
+
+/* 용현(푸터) */
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 24px;
+  font-size: 11px;
+}
+#theme-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  bottom: 25px;
+  right: 80px;
+
+  border: solid 1px #a7b2ac;
+  width: 168px;
+  height: 44px;
+  border-radius: 6px;
+  padding: 4px;
+}
+#theme-switch input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#theme-switch label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 3px;
+  width: 80px;
+  height: 36px;
+}
+#theme-switch input[type="radio"]:checked + label {
+  background-color: #e3dabe;
+}
