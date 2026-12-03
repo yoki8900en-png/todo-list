@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>todo-list</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
     <!-- 혜정(배경) -->
@@ -13,6 +13,8 @@
     <!-- 헤더 영역 -->
     <header>
       <!-- 용현(헤더) -->
+      <p class="header-title">Little Note</p>
+      <p class="header-subtitle">나의 공책</p>
     </header>
 
     <section>
@@ -31,6 +33,14 @@
     <!-- 푸터 영역 -->
     <footer>
       <!-- 용현(푸터) -->
+      <p>차곡차곡 쌓이는 나의 기록</p>
+      <form id="theme-switch">
+        <input type="radio" id="vintage" name="theme" value="vintage" checked />
+        <label for="vintage">빈티지</label>
+
+        <input type="radio" id="white" name="theme" value="white" />
+        <label for="white">화이트</label>
+      </form>
     </footer>
   </body>
 </html>
