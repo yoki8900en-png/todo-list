@@ -1,7 +1,7 @@
 /* 용현(헤더) */
 header {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
   max-width: 1440px;
   border-bottom: solid 1px #cfc5a8;
@@ -16,6 +16,7 @@ header {
 .header-subtitle {
   font-size: 12px;
 }
+/* 용현(헤더 끝) */
 
 /* 용현(푸터) */
 footer {
@@ -56,6 +57,7 @@ footer {
 #theme-switch input[type="radio"]:checked + label {
   background-color: #e3dabe;
 }
+/* 용현(푸터 끝) */
 
 /* 바디 상단 */
 
@@ -118,4 +120,4 @@ footer {
   font-size: 24px;
   font-family: "Noto Sans KR", sans-serif;
   text-align: right;
-  
+}
