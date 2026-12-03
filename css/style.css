@@ -140,6 +140,13 @@
   }
 }
 
+/* ===== 화이트 모드 ===== */
+[data-theme="theme"] {
+  --paper: #f5edd5;
+  --line: #eae3ca;
+  --margin-line: #dcc1ad;
+}
+
 /* 박혜정 배경 끝 */
 /* 용현(헤더) */
 header {
