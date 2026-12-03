@@ -314,7 +314,7 @@
       <!-- 모달 영역 -->
 
       <!-- 새 할일 모달 -->
-
+      <!-- 수정하기 버튼을 누르면 이것을 베이스로 텍스트/액션을 바꿔서 사용할 예정 -->
       <dialog class="modal" id="create-modal">
         <form method="dialog" id="create-form">
           <button class="icon-close" type="button" data-close aria-label="닫기">
@@ -477,6 +477,56 @@
       </dialog>
       <!-- 새 할일 모달 끝 -->
 
+      <!-- 할 일 상세 데이터 모달 -->
+      <section class="modal" id="detail-modal">
+        <article class="modal-panel detail-panel">
+          <button class="icon-close" type="button" data-close aria-label="닫기">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-x-lg"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
+              />
+            </svg>
+          </button>
+          <p class="">NOTE DETAIL</p>
+          <p id="detail-title"></h2>
+          <p class="detail-meta" id="detail-meta"></p>
+          <p id="detail-">상세 내용</p>
+          <p id="detail-description"></p>
+          <ul class="detail-dates">
+            <li>
+              <span>등록일</span>
+              <span id="detail-todo"></span>
+            </li>
+            <li>
+              <span>수정일</span>
+              <span id="detail-todo"></span>
+            </li>
+            <li>
+              <span>완료일</span>
+              <span id="detail-completed"></span>
+            </li>
+          </ul>
+          <div class="modal-actions">
+            <button class="button button-light" type="button" data-close>
+              닫기</button
+            ><button
+              class="button button-primary"
+              id="detail-edit"
+              type="button"
+            >
+              수정하기
+            </button>
+          </div>
+        </article>
+      </section>
+
       <!-- 삭제 모달 -->
       <dialog class="modal" id="delete-modal">
         <section id="delete-panel">
@@ -578,9 +628,9 @@
       </dialog>
       <!-- 필터 모달 끝 -->
 
-      <!-- 모달 영역 끝 -- >
+      <!-- 모달 영역 끝 -->
 
-       <!-- 푸터영역 -->
+      <!-- 푸터영역 -->
       <footer>
         <!-- 용현(푸터) -->
         <p>차곡차곡 쌓이는 나의 기록</p>
