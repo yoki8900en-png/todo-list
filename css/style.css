@@ -17,6 +17,203 @@ header {
   font-size: 12px;
 }
 
+/* 수진(필터) */
+.summary-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #dfd8c8;
+  color: #3d392e;
+  font-size: 0.875rem;
+}
+
+/* 좌측 통계 라인 */
+.summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.achievement-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.achievement-label {
+  font-weight: 600;
+  color: #5c5646;
+}
+
+.achievement-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #4f5d2f;
+}
+
+.divider {
+  color: #c8bfa8;
+}
+
+.count-items {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: #5c5646;
+  font-size: 0.82rem;
+}
+
+.count-item strong {
+  color: #2f2b22;
+  font-weight: 700;
+}
+
+/* 우측 컨트롤 라인 */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.line-select,
+.line-btn,
+.search-input {
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #d4ccb8;
+  background-color: #fbf9f3;
+  color: #3d392e;
+  font-size: 0.82rem;
+  padding: 0 10px;
+}
+
+.icon-btn {
+  height: 32px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: #4f5d2f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filter-badge {
+  background-color: #5b6837;
+  color: #ffffff;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.search-input {
+  width: 165px;
+}
+
+.olive-primary-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #5b6837;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.olive-primary-btn:hover {
+  background-color: #4b562c;
+}
+
+/* 필터 팝오버 패널 */
+.filter-popover-wrap {
+  position: relative;
+}
+
+.filter-panel {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 30;
+  width: 220px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d4ccb8;
+  background-color: #fdfbf6;
+  box-shadow: 0 8px 20px rgba(61, 57, 46, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #5c5646;
+}
+
+.reset-link-btn {
+  align-self: flex-end;
+  border: none;
+  background: transparent;
+  color: #5b6837;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .summary-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-controls {
+    justify-content: space-between;
+  }
+
+  .search-input {
+    width: 100%;
+    flex: 1 1 120px;
+  }
+}
+
 /* 용현(푸터) */
 footer {
   display: flex;
