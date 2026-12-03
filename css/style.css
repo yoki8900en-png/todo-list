@@ -16,8 +16,13 @@
   --ring-gap: 122px;
   --ring-top: 13px;
 
-  --font-color: #413b2e;
-  --box-sizing: border-box;
+  --font-color-base: #413b2e; /* 기본 공통 폰트 */
+  --font-color-light: #746950; /* 기본 공통 폰트 연한색 */
+}
+
+body {
+  box-sizing: border-box;
+  color: var(--font-color-base);
 }
 
 .notebook {
@@ -686,7 +691,6 @@ footer {
 /*  김어진 메인 시작 (포스트잇)  */
 
 .todo-container {
-  box-sizing: border-box;
   display: flex;
   justify-content: center;
   gap: 20px;
