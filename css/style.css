@@ -1,0 +1,62 @@
+/* 바디 상단 */
+
+.title-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+.title-description {
+  font-size: 11px;
+  color: #606744;
+  letter-spacing: 2px;
+}
+
+.title-date {
+  font-size: 16px;
+  color: #413b2e;
+}
+
+.title-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Cormorant Garamond", serif;
+  color: #413b2e;
+}
+
+.title-bottom h2 {
+  font-size: 62px;
+  color: #413b2e;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.date-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.date-info {
+  display: flex;
+  align-items: center;
+  font-size: 48px;
+}
+
+.date-year::after,
+.date-month::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: #413b2e;
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+
+.date-weekday {
+  font-size: 24px;
+  font-family: "Noto Sans KR", sans-serif;
+  text-align: right;
+}
