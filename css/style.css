@@ -388,7 +388,19 @@ header {
   gap: 12px;
 }
 
-/* 시안 반영: 박스 없는 아이콘 + 텍스트 정렬 버튼 */
+.popover-wrap {
+  position: relative;
+}
+
+.popover-wrap > summary {
+  list-style: none;
+}
+
+.popover-wrap > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 박스 없는 아이콘 + 텍스트 정렬 버튼 */
 .sort-text-btn {
   display: inline-flex;
   align-items: center;
@@ -414,7 +426,90 @@ header {
   flex-shrink: 0;
 }
 
-/* 시안 반영: 필터 버튼 (얇은 사각 테두리 + 좌우 배치) */
+.sort-label {
+  display: none;
+}
+
+.summary-filter-bar:has(#sort-createdAt:checked) .sort-label-createdAt,
+.summary-filter-bar:has(#sort-priority:checked) .sort-label-priority,
+.summary-filter-bar:has(#sort-title:checked) .sort-label-title,
+.summary-filter-bar:has(#sort-updatedAt:checked) .sort-label-updatedAt,
+.summary-filter-bar:has(#sort-completedAt:checked) .sort-label-completedAt {
+  display: inline;
+}
+
+/* 밑으로 좌라락 펼쳐지는 메뉴 */
+.popover.sort-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 165px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #b8b09c;
+  background-color: #faf6ea;
+  box-shadow: 0 8px 20px rgba(65, 59, 46, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top center;
+  animation: sortMenuSlideDown 0.16s ease-out;
+}
+
+@keyframes sortMenuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.sort-menu label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 4px;
+  color: #413b2e;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.sort-menu label:hover {
+  background-color: #ece4ce;
+}
+
+.sort-menu input[type="radio"]:checked + label {
+  background-color: #e4decb;
+  font-weight: 700;
+  color: #2f2a21;
+}
+
+.sort-dir-label {
+  margin-top: 4px;
+  padding-top: 8px !important;
+  border-top: 1px solid #e3dcc8;
+  font-weight: 600;
+  color: #606744 !important;
+}
+
+.dir-asc {
+  display: none;
+}
+
+#sortAsc:checked + .sort-dir-label .dir-desc {
+  display: none;
+}
+
+#sortAsc:checked + .sort-dir-label .dir-asc {
+  display: inline;
+}
+
+/* 필터 버튼 */
 .line-btn {
   display: inline-flex;
   align-items: center;

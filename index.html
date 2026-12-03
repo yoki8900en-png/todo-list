@@ -85,34 +85,98 @@
           </div>
 
           <div class="filter-controls">
-            <!-- 시안 반영: 테두리 없는 아이콘 + 텍스트 정렬 버튼 -->
-            <button
-              type="button"
-              id="sortToggleBtn"
-              class="sort-text-btn"
-              aria-label="정렬 기준 및 방향 변경"
-            >
-              <svg
-                class="sort-icon"
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
+            <!-- 정렬: 누르면 밑으로 좌라락 펼쳐지는 메뉴 (JS 없음) -->
+            <details class="popover-wrap" name="toolbar-pop">
+              <summary
+                id="sortToggleBtn"
+                class="sort-text-btn"
+                aria-label="정렬 기준 및 방향 변경"
               >
-                <path
-                  d="M4 2.5V13.5M4 13.5L1.5 11M4 13.5L6.5 11M8.5 4H14.5M8.5 8H13M8.5 12H11.5"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span id="sortLabelText">정렬기준</span>
-            </button>
+                <svg
+                  class="sort-icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 2.5V13.5M4 13.5L1.5 11M4 13.5L6.5 11M8.5 4H14.5M8.5 8H13M8.5 12H11.5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sort-label sort-label-createdAt">정렬기준</span>
+                <span class="sort-label sort-label-priority">우선순위순</span>
+                <span class="sort-label sort-label-title">제목순</span>
+                <span class="sort-label sort-label-updatedAt">수정일순</span>
+                <span class="sort-label sort-label-completedAt">완료일순</span>
+              </summary>
 
-            <!-- 시안 반영: 좌측 텍스트 + 우측 깔때기 아이콘 필터 버튼 -->
+              <div
+                id="sortMenu"
+                class="popover sort-menu"
+                role="radiogroup"
+                aria-label="정렬 기준"
+              >
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="sortBy"
+                  id="sort-createdAt"
+                  value="createdAt"
+                  checked
+                />
+                <label for="sort-createdAt">등록일순</label>
+
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="sortBy"
+                  id="sort-priority"
+                  value="priority"
+                />
+                <label for="sort-priority">우선순위순</label>
+
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="sortBy"
+                  id="sort-title"
+                  value="title"
+                />
+                <label for="sort-title">제목순</label>
+
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="sortBy"
+                  id="sort-updatedAt"
+                  value="updatedAt"
+                />
+                <label for="sort-updatedAt">수정일순</label>
+
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="sortBy"
+                  id="sort-completedAt"
+                  value="completedAt"
+                />
+                <label for="sort-completedAt">완료일순</label>
+
+                <input class="sr-only" type="checkbox" id="sortAsc" />
+                <label for="sortAsc" class="sort-dir-label">
+                  <span class="dir-desc">내림차순 ↓</span>
+                  <span class="dir-asc">오름차순 ↑</span>
+                </label>
+              </div>
+            </details>
+
+            <!-- 필터 버튼 -->
             <button
               type="button"
               id="filterToggleBtn"
@@ -142,6 +206,7 @@
           </div>
         </div>
       </section>
+      <!-- 수진 (필터 끝) -->
 
       <!-- 어진 (포스트잇) -->
       <main class="todo-container">
