@@ -334,7 +334,7 @@ header {
   color: var(--font-color-base);
 }
 
-.title-bottom h2 {
+.title-bottom h1 {
   font-size: clamp(28px, 5vw, 62px);
   color: var(--font-color-base);
   font-family: "Cormorant Garamond", serif;
@@ -384,7 +384,7 @@ header {
     gap: 4px;
   }
 
-  .title-bottom h2 {
+  .title-bottom h1 {
     font-size: clamp(36px, 7vw, 42px);
     white-space: nowrap;
     margin: 0;
