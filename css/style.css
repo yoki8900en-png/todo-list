@@ -1407,42 +1407,49 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 }
 .postit-actions button:hover {
   background-color: rgba(255, 255, 255, 0.7);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 .postit-status-wrapper {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   width: 80px;
   height: 30px;
-  background-color: rgba(255, 255, 255, 0.3);
-  border: 1px solid rgba(139, 128, 97, 0.3);
-  border-radius: 3px;
 }
-.postit-status-wrapper:hover {
-  background-color: rgba(255, 255, 255, 0.7);
-}
+
+/* 기본 마커 제거 */
 .postit-status-display {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  font-size: 11px;
-  color: var(--font-color-light);
-  pointer-events: none;
-}
-.postit-status-select {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
+  box-sizing: border-box;
+  list-style: none;
+  background-color: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(139, 128, 97, 0.3);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--font-color-light);
   cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
 }
-.postit-status-select:focus {
-  outline: none;
+
+.postit-status-display::-webkit-details-marker {
+  display: none;
+}
+
+.postit-status-display:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* 화살표 회전 */
+.postit-status-arrow {
+  transition: transform 0.2s;
 }
 .postit-status-select:hover {
   background-color: rgba(255, 255, 255, 0.7);
