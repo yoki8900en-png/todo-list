@@ -81,3 +81,39 @@ document.addEventListener("DOMContentLoaded", () => {
   saveTodos(todos);
 });
 //* 수진 (필터 ) */
+
+/* 수현 (바디 상단 ) 시작 */
+// 현재 날짜 및 요일 표시
+function updateCurrentDate() {
+  // 현재 날짜 가져오기
+  const today = new Date();
+
+  // 날짜 정보 가져오기
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  // 요일 정보 가져오기
+  const weekdays = [
+    "일요일",
+    "월요일",
+    "화요일",
+    "수요일",
+    "목요일",
+    "금요일",
+    "토요일",
+  ];
+
+  const weekday = weekdays[today.getDay()];
+
+  // HTML 요소에 날짜 적용
+  document.getElementById("currentYear").textContent = year;
+  document.getElementById("currentMonth").textContent = month;
+  document.getElementById("currentDay").textContent = day;
+  document.getElementById("currentWeekday").textContent = weekday;
+}
+
+// 함수 실행
+updateCurrentDate();
+
+/* 수현 (바디 상단 ) 끝 */

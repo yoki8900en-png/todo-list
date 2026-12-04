@@ -56,3 +56,34 @@ export function deleteTodo(todos, id) {
   return todos.filter((item) => item.id !== id);
 }
 //* 수진 (필터 ) */
+
+/* 수현 (바디 상단 ) 시작 */
+// js/todos.js
+
+const STORAGE_KEY = "todos_v1";
+
+export function loadTodos() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveTodos(todos) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
+
+export function addTodo(todos, newItem) {
+  return [...todos, newItem];
+}
+
+export function updateTododate(todos, id, patch) {
+  return todos.map((item) => (item.id === id ? { ...item, ...patch } : item));
+}
+
+export function changeTodoStatus(todos, id, status) {
+  return todos.map((item) => (item.id === id ? { ...item, status } : item));
+}
+/* 수현 (바디 상단 ) 끝 */
