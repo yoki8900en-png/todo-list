@@ -320,19 +320,19 @@ header {
 
 .title-date {
   font-size: 16px;
-  color: #413b2e;
+  color: var(--font-color-base);
 }
 
 .title-bottom {
   display: flex;
   justify-content: space-between;
   font-family: "Cormorant Garamond", serif;
-  color: #413b2e;
+  color: var(--font-color-base);
 }
 
 .title-bottom h2 {
   font-size: 62px;
-  color: #413b2e;
+  color: var(--font-color-base);
   font-family: "Cormorant Garamond", serif;
 }
 
@@ -354,7 +354,7 @@ header {
   display: inline-block;
   width: 5px;
   height: 5px;
-  background-color: #413b2e;
+  background-color: var(--font-color-base);
   border-radius: 50%;
   vertical-align: baseline;
 }
@@ -367,12 +367,12 @@ header {
 
 /* 바디 상단 모바일 반응형 */
 @media screen and (max-width: 768px) {
-  /* 상단 영문 문구 및 TODAY 숨기기 */
+  /* 상단 문구 숨기기 */
   .title-top {
     display: none;
   }
 
-  /* 제목과 날짜 영역 */
+  /* 제목, 날짜 */
   .title-bottom {
     display: flex;
     flex-direction: column;
@@ -386,7 +386,7 @@ header {
     margin: 0;
   }
 
-  /* 날짜와 요일 한 줄 배치 */
+  /* 날짜 요일 한 줄로 */
   .date-box {
     display: flex;
     flex-direction: row;
@@ -416,7 +416,7 @@ header {
     display: inline-block;
     width: 2px;
     height: 2px;
-    background-color: #413b2e;
+    background-color: var(--font-color-base);
     border-radius: 50%;
     vertical-align: middle;
     margin: 0 8px;
