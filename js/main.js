@@ -1,13 +1,84 @@
 //* 수진 (필터 ) */
 import { loadTodos, saveTodos } from "./storage.js";
 import { changeTodoStatus, deleteTodo } from "./todos.js";
-import { applyQuery, createFilterQuery } from "./query.js";
+import {
+  applyQuery,
+  createFilterQuery,
+  getActiveFilterCount,
+  getUniqueCategories,
+} from "./query.js";
 import { renderColumns, renderSummaryBar, renderTodayDate } from "./render.js";
 
 let todos = loadTodos();
 const filterQuery = createFilterQuery();
 
+function syncFilterBadge() {
+  const badge = document.getElementById("activeFilterBadge");
+  if (!badge) return;
+
+  const count = getActiveFilterCount(filterQuery);
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
+}
+
+function populateCategoryOptions() {
+  const categorySelect = document.getElementById("filter-category");
+  if (!categorySelect) return;
+
+  const categories = getUniqueCategories(todos);
+  categorySelect.innerHTML = `<option value="all">전체 카테고리</option>`;
+
+  categories.forEach((cat) => {
+    const option = document.createElement("option");
+    option.value = cat;
+    option.textContent = cat;
+    categorySelect.appendChild(option);
+  });
+
+  categorySelect.value = categories.includes(filterQuery.category)
+    ? filterQuery.category
+    : "all";
+}
+
+function syncFilterModalFromQuery() {
+  const categorySelect = document.getElementById("filter-category");
+  if (categorySelect) {
+    categorySelect.value = filterQuery.category || "all";
+  }
+
+  document
+    .querySelectorAll('input[name="filter-priority"]')
+    .forEach((checkbox) => {
+      checkbox.checked = (filterQuery.priorities || []).includes(
+        checkbox.value,
+      );
+    });
+
+  document
+    .querySelectorAll('input[name="filter-status"]')
+    .forEach((checkbox) => {
+      checkbox.checked = (filterQuery.statuses || []).includes(checkbox.value);
+    });
+}
+
+function openFilterModal() {
+  const filterModal = document.getElementById("filter-modal");
+  if (!filterModal) return;
+
+  populateCategoryOptions();
+  syncFilterModalFromQuery();
+  filterModal.classList.add("is-open");
+}
+
+function closeFilterModal() {
+  const filterModal = document.getElementById("filter-modal");
+  if (!filterModal) return;
+
+  filterModal.classList.remove("is-open");
+}
+
 function updateApp() {
+  syncFilterBadge();
   renderSummaryBar(todos, filterQuery);
   const visibleTodos = applyQuery(todos, filterQuery);
 
@@ -23,6 +94,9 @@ function initEvents() {
   const sortAscCheckbox = document.getElementById("sortAsc");
   const searchKeyword = document.getElementById("searchKeyword");
   const filterToggleBtn = document.getElementById("filterToggleBtn");
+  const filterModal = document.getElementById("filter-modal");
+  const filterForm = document.getElementById("filter-form");
+  const filterResetBtn = document.getElementById("filter-reset");
   const todoContainer = document.querySelector(".todo-container");
 
   sortMenu?.addEventListener("change", (e) => {
@@ -47,8 +121,52 @@ function initEvents() {
     updateApp();
   });
 
+  // 필터 버튼 클릭 시 팝업 열기
   filterToggleBtn?.addEventListener("click", () => {
-    console.log("필터 버튼 클릭", filterQuery);
+    openFilterModal();
+  });
+
+  // 닫기 버튼([data-close]) 또는 모달 바깥 클릭 시 닫기
+  filterModal?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]") || e.target === filterModal) {
+      closeFilterModal();
+    }
+  });
+
+  // ESC 키로 필터 팝업 닫기
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && filterModal?.classList.contains("is-open")) {
+      closeFilterModal();
+    }
+  });
+
+  // 필터 초기화
+  filterResetBtn?.addEventListener("click", () => {
+    filterQuery.category = "all";
+    filterQuery.priorities = [];
+    filterQuery.statuses = [];
+    syncFilterModalFromQuery();
+    updateApp();
+  });
+
+  // 필터 적용하기
+  filterForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const categorySelect = document.getElementById("filter-category");
+    const selectedPriorities = [
+      ...document.querySelectorAll('input[name="filter-priority"]:checked'),
+    ].map((el) => el.value);
+    const selectedStatuses = [
+      ...document.querySelectorAll('input[name="filter-status"]:checked'),
+    ].map((el) => el.value);
+
+    filterQuery.category = categorySelect ? categorySelect.value : "all";
+    filterQuery.priorities = selectedPriorities;
+    filterQuery.statuses = selectedStatuses;
+
+    updateApp();
+    closeFilterModal();
   });
 
   todoContainer?.addEventListener("click", (e) => {
