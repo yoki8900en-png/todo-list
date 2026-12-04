@@ -958,7 +958,7 @@ body:has(#white:checked) .modal-actions .btn-light {
   background: #f0f4f7 !important;
   border-color: #cbd8e0 !important;
 }
-body:has(#white:checked) .choice-row label:has(input:checked),
+body:has(#white:checked) #filter-modal .choice-row label:has(input:checked),
 body:has(#white:checked) .modal-actions .btn-primary {
   background: #5d8fb5 !important;
   border-color: #5d8fb5 !important;
@@ -1011,8 +1011,7 @@ body:has(#white:checked) #create-modal .form-body {
 }
 body:has(#white:checked) #create-modal .eyebrow,
 body:has(#white:checked) #create-modal #modal-intro,
-body:has(#white:checked) #create-modal .counter,
-body:has(#white:checked) #create-modal #duration-intro {
+body:has(#white:checked) #create-modal .counter {
   color: #5d8fb5 !important;
 }
 body:has(#white:checked)
