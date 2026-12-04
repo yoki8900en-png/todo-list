@@ -460,8 +460,8 @@ header {
   left: 0;
   bottom: 0;
   width: 0%;
-  background-color: #c2c5b6;
-  transition: width 0.25s ease;
+  background: linear-gradient(90deg, #ffffff 0%, #f0f4f7 60%, #deeef4 100%);
+  transition: width 0.35s ease;
 }
 
 .achievement-text {
