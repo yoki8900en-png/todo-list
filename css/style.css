@@ -667,7 +667,8 @@ header {
   padding: 0 10px;
   border-radius: 2px;
   background-color: #faf6ea;
-  color: #413b2e;
+  border: 1px solid #b7ae92;
+  color: #746950;
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 500;
@@ -790,7 +791,7 @@ body:has(#white:checked) .line-btn,
 body:has(#white:checked) .search-input {
   background-color: #f0f4f7;
   color: var(--font-color-base);
-  border: 1px solid #f0f4f7;
+  border: 1px solid #5d8fb5;
 }
 
 body:has(#white:checked) .line-btn:hover {
