@@ -760,6 +760,76 @@ header {
   white-space: nowrap;
 }
 
+/* ===== 화이트 모드: 필터 영역 연동 ===== */
+body:has(#white:checked) .summary-filter-bar {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .achievement-text,
+body:has(#white:checked) .achievement-label,
+body:has(#white:checked) .achievement-value,
+body:has(#white:checked) .count-items,
+body:has(#white:checked) .count-item strong {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .sort-text-btn {
+  color: #7d735a;
+}
+
+body:has(#white:checked) .sort-text-btn:hover,
+body:has(#white:checked) .sort-icon {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .line-btn,
+body:has(#white:checked) .search-input {
+  background-color: #f0f4f7;
+  color: var(--font-color-base);
+  border: 1px solid #f0f4f7;
+}
+
+body:has(#white:checked) .line-btn:hover {
+  background-color: #f0f4f7;
+}
+
+body:has(#white:checked) .search-input::placeholder {
+  color: var(--font-color-light);
+}
+
+body:has(#white:checked) .popover.sort-menu {
+  background-color: #f0f4f7;
+  border-color: #f0f4f7;
+  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.1);
+}
+
+body:has(#white:checked) .sort-menu label {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .sort-menu label:hover {
+  background-color: #f5f8fa;
+}
+
+body:has(#white:checked) .sort-menu input[type="radio"]:checked + label {
+  background-color: #f0f4f7;
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .sort-dir-label {
+  border-top-color: #f0f4f7;
+  color: var(--font-color-base) !important;
+}
+
+body:has(#white:checked) .olive-primary-btn {
+  background-color: #5d8fb5;
+  color: #f0f4f7;
+}
+
+body:has(#white:checked) .olive-primary-btn:hover {
+  background-color: #5d8fb5;
+}
+
 /* 모바일 반응형 (767px 이하) */
 @media (max-width: 767px) {
   .summary-filter-bar {
