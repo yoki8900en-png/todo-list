@@ -768,25 +768,47 @@ header {
     gap: 10px;
   }
 
+  .count-items {
+    gap: 10px;
+  }
+
   .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     margin-left: 0;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    row-gap: 8px;
+    column-gap: 8px;
   }
 
-  .search-inline {
-    flex: 1 1 130px;
+  /* 1줄: 정렬 + 필터 + (+ 새 할 일)이 한 줄에 붙도록 */
+  .popover-wrap {
+    flex-shrink: 0;
   }
 
-  .search-input {
-    width: 100%;
+  .line-btn {
+    min-width: auto;
+    gap: 6px;
+    padding: 0 8px;
   }
 
   .olive-primary-btn {
     margin-left: auto;
+    padding: 0 10px;
     flex-shrink: 0;
+  }
+
+  /* 2줄: 검색창은 아래 줄에서 가로 꽉 채우기 */
+  .search-inline {
+    order: 10;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
   }
 }
 /* 수진(필터) */
@@ -970,7 +992,6 @@ footer {
 .postit-info {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid #00000020;
 }
 
 .postit-info span {
