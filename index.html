@@ -225,9 +225,13 @@
 
       <!-- 어진 (포스트잇) -->
       <main class="todo-container">
-        <section class="todo-column ongoing-section">
+        <section class="todo-column inProgress-section">
           <h2>
-            <button type="button" class="todo-tab" data-tab="ongoing-section">
+            <button
+              type="button"
+              class="todo-tab"
+              data-tab="inProgress-section"
+            >
               진행 중
             </button>
           </h2>
@@ -255,9 +259,9 @@
             </svg>
           </span>
         </section>
-        <section class="todo-column scheduled-section">
+        <section class="todo-column todo-section">
           <h2>
-            <button type="button" class="todo-tab" data-tab="scheduled-section">
+            <button type="button" class="todo-tab" data-tab="todo-section">
               진행 예정
             </button>
           </h2>
@@ -552,7 +556,7 @@
               <span>진행 상태</span>
               <div class="field-row progress-row">
                 <label
-                  ><input type="radio" name="status" value="ongoing" /><span
+                  ><input type="radio" name="status" value="inProgress" /><span
                     >진행 중</span
                   ></label
                 >
@@ -560,7 +564,7 @@
                   ><input
                     type="radio"
                     name="status"
-                    value="scheduled"
+                    value="todo"
                     checked
                   /><span>진행 예정</span></label
                 >
@@ -727,13 +731,13 @@
               <label
                 ><input
                   type="checkbox"
-                  value="ongoing"
+                  value="inProgress"
                   name="filter-status"
                 /><span>진행 중</span></label
               ><label
                 ><input
                   type="checkbox"
-                  value="scheduled"
+                  value="todo"
                   name="filter-status"
                 /><span>진행 예정</span></label
               ><label
@@ -761,19 +765,15 @@
           <p class="target-name">발표 자료 준비하기</p>
           <fieldst class="field choice-field">
             <label
-              ><input type="radio" name="status" value="ongoing" checked />
+              ><input type="radio" name="status" value="inProgress" checked />
               <p class="status-select">
                 <span>진행 중으로 변경</span
                 ><span class="status-now">현재 상태</span>
               </p></label
             >
             <label
-              ><input
-                type="radio"
-                name="status"
-                value="scheduled"
-                checked
-              /><span>진행 예정으로 변경</span
+              ><input type="radio" name="status" value="todo" checked /><span
+                >진행 예정으로 변경</span
               ><span class="status-now">현재 상태</span></label
             >
             <label

@@ -1154,16 +1154,16 @@ body:has(#white:checked) footer {
   color: var(--font-color-base);
 }
 
-.modal label:has(input[value="ongoing"]) {
+.modal label:has(input[value="inProgress"]) {
   background-color: #edd0b5;
 }
-.modal label:has(input[value="ongoing"]:checked) {
+.modal label:has(input[value="inProgress"]:checked) {
   border: 1px solid #d79b63;
 }
-.modal label:has(input[value="scheduled"]) {
+.modal label:has(input[value="todo"]) {
   background-color: #efe0a2;
 }
-.modal label:has(input[value="scheduled"]:checked) {
+.modal label:has(input[value="todo"]:checked) {
   border: 1px solid #d2b43c;
 }
 .modal label:has(input[value="done"]) {
@@ -1267,10 +1267,10 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   border-radius: 10px;
 }
 /* 진행 상태 별 포스트잇 색상 */
-.ongoing-section .postit {
+.inProgress-section .postit {
   background-color: #eccfb4;
 }
-.scheduled-section .postit {
+.todo-section .postit {
   background-color: #eedfa1;
 }
 .done-section .postit {
