@@ -23,7 +23,7 @@
 body {
   box-sizing: border-box;
   color: var(--font-color-base);
-
+  /* 이전 .notebook에 있던 코드입니다. */
   /* 배경이미지 */
   position: relative;
   min-height: 100vh;
@@ -274,7 +274,6 @@ body:has(#white:checked) {
   --ring-edge: #a9b6bf;
 }
 /* 박혜정 배경 끝 */
-
 /* 용현(헤더) */
 header {
   display: flex;
@@ -292,7 +291,6 @@ header {
   font-size: 12px;
 }
 /* 용현(헤더 끝) */
-
 /* 수현(바디 상단 시작) */
 .title-top {
   display: flex;
@@ -397,7 +395,6 @@ header {
   }
 }
 /* 수현 바디 상단 끝 */
-
 /* 수진(필터) */
 .summary-filter-bar {
   display: flex;
@@ -969,8 +966,43 @@ body:has(#white:checked) #filter-modal .modal-actions .btn-primary {
   background: #5d8fb5 !important;
   border-color: #5d8fb5 !important;
 }
+/* ===== 새 할 일 팝업: 열렸을 때만 화면 정중앙에 표시 ===== */
+body #create-modal {
+  display: none !important;
+}
+body #create-modal.is-open {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: rgba(45, 42, 34, 0.35) !important;
+}
+body #create-modal.is-open .modal-panel {
+  width: 560px !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: calc(100vh - 32px) !important;
+  box-sizing: border-box !important;
+  background: var(--paper, #f3ebd5) !important;
+  border: 1px solid #c4b798 !important;
+  border-radius: 2px 48px 2px 2px !important;
+  box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25) !important;
+}
+body #create-modal .date-fields[hidden] {
+  display: none !important;
+}
 /* 수진(필터) */
-
 /* 용현 (모달)*/
 /* 필터 팝업 열림 상태 */
 #filter-modal {
@@ -1179,7 +1211,6 @@ body:has(#white:checked) #filter-modal .modal-actions .btn-primary {
 /* 삭제 모달 끝 */
 
 /* 용현 (모달 끝)*/
-
 /* 용현(푸터) */
 footer {
   display: flex;
@@ -1217,7 +1248,6 @@ footer {
   background-color: #e3dabe;
 }
 /* 용현 푸터 끝*/
-
 /* 김어진 메인 시작 (포스트잇) */
 /*메인 전체 영역 */
 .todo-container {
