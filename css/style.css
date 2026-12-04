@@ -285,10 +285,10 @@ body:has(#white:checked) {
   --paper: #ffffff;
   --spine: #f5f8fa;
   --line: #deeef4;
-  --margin-line: #dcc1ad;
-  --ring-bar: #bcc5cb;
-  --ring-hole: #a5b1b9;
-  --ring-edge: #919ca4;
+  --margin-line: #f8aac0;
+  --ring-bar: #84929d;
+  --ring-hole: #b8c5ce;
+  --ring-edge: #a9b6bf;
 }
 
 /* 박혜정 배경 끝 */
@@ -1053,12 +1053,14 @@ body:has(#white:checked) .sort-dir-label {
 }
 .date-fields input[type="date"] {
   -webkit-user-select: none;
+  user-select: none;
   position: relative;
   width: 150px;
   padding: 8px 12px;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
+
 .date-fields input[type="date"]:invalid::-webkit-datetime-edit {
   color: transparent;
 }
