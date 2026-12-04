@@ -810,10 +810,10 @@ body:has(#white:checked) .sort-dir-label {
   }
 }
 /* ===== 필터 팝업: 화면 정중앙 (Figma 빈티지 필터 팝업) ===== */
-body #filter-modal {
+#filter-modal {
   display: none !important;
 }
-body #filter-modal.is-open {
+#filter-modal.is-open {
   position: fixed !important;
   inset: 0 !important;
   transform: none !important; /* 기존 translate(-50%,-50%) 제거 */
@@ -833,7 +833,7 @@ body #filter-modal.is-open {
   background: rgba(45, 42, 34, 0.35) !important;
   box-sizing: border-box !important;
 }
-body #filter-modal.is-open .modal-panel {
+#filter-modal.is-open .modal-panel {
   position: relative !important;
   display: flex !important;
   flex-direction: column !important;
@@ -851,38 +851,38 @@ body #filter-modal.is-open .modal-panel {
   box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25) !important;
 }
 /* 시안에는 없는 영문 소제목 숨김 */
-body #filter-modal .eyebrow {
+#filter-modal .eyebrow {
   display: none !important;
 }
-body #filter-modal .icon-close {
+#filter-modal .icon-close {
   top: 16px !important;
   right: 18px !important;
   color: #413b2e !important;
   cursor: pointer;
 }
-body #filter-modal .modal-title {
+#filter-modal .modal-title {
   margin: 0 !important;
   font-size: 24px !important;
   font-weight: 500 !important;
   color: #413b2e !important;
 }
-body #filter-modal .filter-description {
+#filter-modal .filter-description {
   margin: -10px 0 0 !important;
   font-size: 14px !important;
   color: #746950 !important;
 }
-body #filter-modal .field {
+#filter-modal .field {
   margin: 0 !important;
   gap: 8px !important;
 }
-body #filter-modal .field > span,
-body #filter-modal .choice-field legend {
+#filter-modal .field > span,
+#filter-modal .choice-field legend {
   margin: 0 0 8px !important;
   font-size: 16px !important;
   font-weight: 500 !important;
   color: #413b2e !important;
 }
-body #filter-modal select {
+#filter-modal select {
   height: 44px !important;
   padding: 0 14px !important;
   border: 1px solid #d9cfb0 !important;
@@ -891,12 +891,12 @@ body #filter-modal select {
   color: #413b2e !important;
   font-size: 14px !important;
 }
-body #filter-modal .choice-row {
+#filter-modal .choice-row {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px !important;
 }
-body #filter-modal .choice-row label {
+#filter-modal .choice-row label {
   position: relative !important;
   display: flex !important;
   align-items: center !important;
@@ -909,21 +909,21 @@ body #filter-modal .choice-row label {
   color: #746950 !important;
   font-size: 14px !important;
 }
-body #filter-modal .choice-row input[type="checkbox"] {
+#filter-modal .choice-row input[type="checkbox"] {
   position: absolute !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
-body #filter-modal .choice-row label:has(input:checked) {
+#filter-modal .choice-row label:has(input:checked) {
   background: #606744 !important;
   border-color: #606744 !important;
   color: #fff9e6 !important;
 }
-body #filter-modal .choice-row label:has(input:focus-visible) {
+.choice-row label:has(input:focus-visible) {
   outline: 2px solid #606744 !important;
   outline-offset: 2px !important;
 }
-body #filter-modal .modal-actions {
+#filter-modal .modal-actions {
   align-self: stretch !important;
   width: 100% !important;
   grid-template-columns: 1fr 1fr !important;
@@ -931,7 +931,7 @@ body #filter-modal .modal-actions {
   margin: 0 !important;
   padding: 0 !important;
 }
-body #filter-modal .modal-actions button {
+#filter-modal .modal-actions button {
   height: 44px !important;
   padding: 0 4px !important;
   border-radius: 2px !important;
@@ -940,29 +940,26 @@ body #filter-modal .modal-actions button {
   white-space: nowrap !important; /* '필터 초기화' 줄바꿈 방지 */
   cursor: pointer;
 }
-body #filter-modal #filter-reset {
+#filter-modal #filter-reset {
   background: #ece5d0 !important;
   border: 1px solid #d3c9aa !important;
   color: #746950 !important;
 }
-body #filter-modal .modal-actions .btn-primary {
+#filter-modal .modal-actions .btn-primary {
   background: #606744 !important;
   border: 0 !important;
   color: #fff9e6 !important;
 }
 /* 화이트 테마 */
-body:has(#white:checked) #filter-modal .modal-panel {
-  background: #fff !important;
-  border-color: #cbd8e0 !important;
-}
 body:has(#white:checked) #filter-modal select,
 body:has(#white:checked) #filter-modal .choice-row label,
-body:has(#white:checked) #filter-modal #filter-reset {
+body:has(#white:checked) #filter-modal #filter-reset,
+body:has(#white:checked) .modal-actions .btn-light {
   background: #f0f4f7 !important;
   border-color: #cbd8e0 !important;
 }
-body:has(#white:checked) #filter-modal .choice-row label:has(input:checked),
-body:has(#white:checked) #filter-modal .modal-actions .btn-primary {
+body:has(#white:checked) .choice-row label:has(input:checked),
+body:has(#white:checked) .modal-actions .btn-primary {
   background: #5d8fb5 !important;
   border-color: #5d8fb5 !important;
 }
@@ -1159,12 +1156,15 @@ body:has(#white:checked) footer {
 }
 /* 새 할일, 할일 수정 모달 인풋 부분 */
 .form-body {
-  border-top: 1px solid var(--border);
   padding: 18px 0 18px;
   display: flex;
   flex-direction: column;
   gap: 17px;
   border-bottom: 1px solid #cfc2a1;
+}
+body:has(#white:checked) .form-body {
+  border-top: 1px solid #a8cde3;
+  border-bottom: 1px solid #a8cde3;
 }
 .field {
   display: flex;
@@ -1199,6 +1199,13 @@ body:has(#white:checked) footer {
   width: 100%;
   border: 1px solid #ad9f7dcc;
   background: #ffffff80;
+}
+body:has(#white:checked)
+  .field
+  input:not([type="checkbox"]):not([type="radio"]),
+body:has(#white:checked) .field textarea,
+body:has(#white:checked) .field select {
+  border: 1px solid #a8cde3;
 }
 .check-label {
   display: flex;
@@ -1256,6 +1263,9 @@ footer {
   border-radius: 6px;
   padding: 4px;
 }
+body:has(#white:checked) #theme-switch {
+  background-color: #ffffff;
+}
 #theme-switch label {
   display: flex;
   justify-content: center;
@@ -1269,6 +1279,9 @@ footer {
 }
 #theme-switch input[type="radio"]:checked + label {
   background-color: #e3dabe;
+}
+body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
+  background-color: #e7eef3;
 }
 /* 용현 푸터 끝*/
 /* 김어진 메인 시작 (포스트잇) */
