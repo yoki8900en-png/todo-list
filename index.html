@@ -7,8 +7,11 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+/>
   </head>
   <body>
     <!-- 혜정(배경) 시작 -->
@@ -27,7 +30,7 @@
           <span class="title-date">TODAY / 오늘의 날짜</span>
         </section>
         <section class="title-bottom">
-          <h2>My To-Do List</h2>
+          <h1>My To-Do List</h1>
           <span class="date-box">
             <div class="date-info">
               <span class="date-year" id="currentYear">2026</span>
@@ -449,8 +452,8 @@
 
       <!-- 새 할일 모달 -->
       <!-- 수정하기 버튼을 누르면 이것을 베이스로 텍스트/액션을 바꿔서 사용할 예정 -->
-      <dialog class="modal" id="create-modal">
-        <form method="dialog" id="create-form">
+      <section class="modal" id="create-modal">
+        <form method="dialog" class="modal-panel" id="create-form">
           <button class="icon-close" type="button" data-close aria-label="닫기">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -467,27 +470,29 @@
           </button>
           <p class="eyebrow">A NEW NOTE</p>
           <h2 id="create-title">새 할 일</h2>
-          <p id="create-intro">작은 계획을 한 장의 포스트잇에 담아보세요.</p>
+          <p id="modal-intro">작은 계획을 한 장의 포스트잇에 담아보세요.</p>
           <div class="form-body">
             <label class="field">
-              <p>
-                할 일
-                <em
-                  ><svg
-                    width="6"
-                    height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M2.6504 0C2.74986 0 2.84524 0.0395088 2.91557 0.109835C2.9859 0.180161 3.0254 0.275544 3.0254 0.375V2.3505L4.73615 1.36275C4.77882 1.33774 4.82601 1.32141 4.87501 1.31471C4.92401 1.30801 4.97385 1.31107 5.02166 1.32371C5.06947 1.33635 5.11431 1.35833 5.1536 1.38837C5.19288 1.41841 5.22584 1.45592 5.25057 1.49875C5.27529 1.54158 5.29131 1.58888 5.29768 1.63792C5.30405 1.68696 5.30067 1.73678 5.28771 1.78451C5.27475 1.83224 5.25248 1.87693 5.22218 1.91602C5.19188 1.9551 5.15415 1.98781 5.11115 2.01225L3.4004 3L5.11115 3.98775C5.15415 4.01219 5.19188 4.0449 5.22218 4.08398C5.25248 4.12307 5.27475 4.16776 5.28771 4.21549C5.30067 4.26322 5.30405 4.31304 5.29768 4.36208C5.29131 4.41112 5.27529 4.45842 5.25057 4.50125C5.22584 4.54408 5.19288 4.58159 5.1536 4.61163C5.11431 4.64167 5.06947 4.66365 5.02166 4.67629C4.97385 4.68893 4.92401 4.69199 4.87501 4.68529C4.82601 4.67859 4.77882 4.66226 4.73615 4.63725L3.0254 3.6495V5.625C3.0254 5.72446 2.9859 5.81984 2.91557 5.89016C2.84524 5.96049 2.74986 6 2.6504 6C2.55095 6 2.45557 5.96049 2.38524 5.89016C2.31491 5.81984 2.2754 5.72446 2.2754 5.625V3.6495L0.564654 4.63725C0.52199 4.66226 0.4748 4.67859 0.425801 4.68529C0.376802 4.69199 0.326962 4.68893 0.279149 4.67629C0.231337 4.66365 0.186497 4.64167 0.147212 4.61163C0.107926 4.58159 0.0749709 4.54408 0.0502428 4.50125C0.0255148 4.45842 0.00950263 4.41112 0.00312815 4.36208C-0.00324633 4.31304 0.000142812 4.26322 0.0131005 4.21549C0.0260581 4.16776 0.0483283 4.12307 0.078629 4.08398C0.10893 4.0449 0.146662 4.01219 0.189654 3.98775L1.9004 3L0.189654 2.01225C0.104227 1.96217 0.0420761 1.88033 0.0167651 1.78459C-0.00854594 1.68886 0.00503751 1.587 0.0545512 1.50124C0.104065 1.41548 0.185489 1.35279 0.281055 1.32684C0.376621 1.3009 0.47857 1.31381 0.564654 1.36275L2.2754 2.3505V0.375C2.2754 0.275544 2.31491 0.180161 2.38524 0.109835C2.45557 0.0395088 2.55095 0 2.6504 0Z"
-                      fill="#DE6353"
-                    />
-                  </svg>
-                </em>
+              <p class="field-heading">
+                <span
+                  >할 일
+                  <em
+                    ><svg
+                      width="6"
+                      height="6"
+                      viewBox="0 0 6 6"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.6504 0C2.74986 0 2.84524 0.0395088 2.91557 0.109835C2.9859 0.180161 3.0254 0.275544 3.0254 0.375V2.3505L4.73615 1.36275C4.77882 1.33774 4.82601 1.32141 4.87501 1.31471C4.92401 1.30801 4.97385 1.31107 5.02166 1.32371C5.06947 1.33635 5.11431 1.35833 5.1536 1.38837C5.19288 1.41841 5.22584 1.45592 5.25057 1.49875C5.27529 1.54158 5.29131 1.58888 5.29768 1.63792C5.30405 1.68696 5.30067 1.73678 5.28771 1.78451C5.27475 1.83224 5.25248 1.87693 5.22218 1.91602C5.19188 1.9551 5.15415 1.98781 5.11115 2.01225L3.4004 3L5.11115 3.98775C5.15415 4.01219 5.19188 4.0449 5.22218 4.08398C5.25248 4.12307 5.27475 4.16776 5.28771 4.21549C5.30067 4.26322 5.30405 4.31304 5.29768 4.36208C5.29131 4.41112 5.27529 4.45842 5.25057 4.50125C5.22584 4.54408 5.19288 4.58159 5.1536 4.61163C5.11431 4.64167 5.06947 4.66365 5.02166 4.67629C4.97385 4.68893 4.92401 4.69199 4.87501 4.68529C4.82601 4.67859 4.77882 4.66226 4.73615 4.63725L3.0254 3.6495V5.625C3.0254 5.72446 2.9859 5.81984 2.91557 5.89016C2.84524 5.96049 2.74986 6 2.6504 6C2.55095 6 2.45557 5.96049 2.38524 5.89016C2.31491 5.81984 2.2754 5.72446 2.2754 5.625V3.6495L0.564654 4.63725C0.52199 4.66226 0.4748 4.67859 0.425801 4.68529C0.376802 4.69199 0.326962 4.68893 0.279149 4.67629C0.231337 4.66365 0.186497 4.64167 0.147212 4.61163C0.107926 4.58159 0.0749709 4.54408 0.0502428 4.50125C0.0255148 4.45842 0.00950263 4.41112 0.00312815 4.36208C-0.00324633 4.31304 0.000142812 4.26322 0.0131005 4.21549C0.0260581 4.16776 0.0483283 4.12307 0.078629 4.08398C0.10893 4.0449 0.146662 4.01219 0.189654 3.98775L1.9004 3L0.189654 2.01225C0.104227 1.96217 0.0420761 1.88033 0.0167651 1.78459C-0.00854594 1.68886 0.00503751 1.587 0.0545512 1.50124C0.104065 1.41548 0.185489 1.35279 0.281055 1.32684C0.376621 1.3009 0.47857 1.31381 0.564654 1.36275L2.2754 2.3505V0.375C2.2754 0.275544 2.31491 0.180161 2.38524 0.109835C2.45557 0.0395088 2.55095 0 2.6504 0Z"
+                        fill="#DE6353"
+                      />
+                    </svg>
+                  </em>
+                </span>
+                <span class="counter"><span id="title-length">0</span>/30</span>
               </p>
-              <p class="counter"><span id="title-length">0</span>/30</p>
 
               <input
                 id="task-title"
@@ -498,8 +503,12 @@
             /></label>
 
             <label class="field"
-              ><p>세부내용</p>
-              <p class="counter"><span id="description-length">0</span>/500</p>
+              ><p class="field-heading">
+                세부내용
+                <span class="counter"
+                  ><span id="description-length">0</span>/500</span
+                >
+              </p>
               <textarea
                 id="task-description"
                 name="description"
@@ -509,7 +518,7 @@
               ></textarea>
             </label>
             <label class="field"
-              ><p>카테고리</p>
+              ><p class="field-heading">카테고리</p>
               <input
                 id="task-category"
                 name="category"
@@ -523,36 +532,43 @@
               <div class="field-heading">
                 <span>완료 기간</span
                 ><label class="check-label"
-                  ><input id="no-dates" type="checkbox" checked /> 일정
-                  없음</label
-                >
+                  >일정 없음<input id="no-dates" type="checkbox" checked />
+                </label>
               </div>
               <p id="duration-intro">
                 일정이 설정되지 않은 일정은 기간순 정렬시 후순위로 내려갑니다.
               </p>
               <!-- 일정 없을 체크 해제하면 나오는 일정 표시 -->
-              <!-- <div class="date-fields">
-              <label
-                ><span class="duration dr-start">시작일</span
-                ><input type="date" id="start-date" disabled /></label
-              ><span
-                ><svg
-                  width="6"
-                  height="1"
-                  viewBox="0 0 6 1"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M-2.24113e-05 0.80603V3.05176e-05H5.77198V0.80603H-2.24113e-05Z"
-                    fill="#776D58"
-                  />
-                </svg> </span
-              ><label
-                ><span class="duration dr-due">종료일</span
-                ><input type="date" id="due-date" disabled
-              /></label>
-            </div> -->
+              <div class="date-fields">
+                <label
+                  ><span class="duration dr-start"></span
+                  ><input
+                    type="date"
+                    data-placeholder="시작일"
+                    required
+                    id="start-date" /></label
+                ><span
+                  ><svg
+                    width="6"
+                    height="1"
+                    viewBox="0 0 6 1"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M-2.24113e-05 0.80603V3.05176e-05H5.77198V0.80603H-2.24113e-05Z"
+                      fill="#776D58"
+                    />
+                  </svg> </span
+                ><label
+                  ><span class="duration dr-due"></span
+                  ><input
+                    type="date"
+                    data-placeholder="종료일"
+                    required
+                    id="due-date"
+                /></label>
+              </div>
             </div>
             <fieldset class="field choice-field">
               <legend>진행 상태</legend>
@@ -608,12 +624,12 @@
             </button>
           </div>
         </form>
-      </dialog>
+      </section>
       <!-- 새 할일 모달 끝 -->
 
       <!-- 할 일 상세 데이터 모달 -->
       <section class="modal" id="detail-modal">
-        <article class="modal-panel detail-panel">
+        <section class="modal-panel detail-panel">
           <button class="icon-close" type="button" data-close aria-label="닫기">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -628,10 +644,10 @@
               />
             </svg>
           </button>
-          <p class="">NOTE DETAIL</p>
-          <p id="detail-title"></p>
+          <p class="eyebrow">NOTE DETAIL</p>
+          <p id="detail-name"></p>
           <p class="detail-meta" id="detail-meta"></p>
-          <p id="detail-">상세 내용</p>
+          <p id="detail-title">상세 내용</p>
           <p id="detail-description"></p>
           <ul class="detail-dates">
             <li>
@@ -648,22 +664,17 @@
             </li>
           </ul>
           <div class="modal-actions">
-            <button class="button button-light" type="button" data-close>
-              닫기</button
-            ><button
-              class="button button-primary"
-              id="detail-edit"
-              type="button"
-            >
+            <button class="btn btn-light" type="button" data-close>닫기</button
+            ><button class="btn btn-primary" id="detail-edit" type="button">
               수정하기
             </button>
           </div>
-        </article>
+        </section>
       </section>
 
       <!-- 삭제 모달 -->
-      <dialog class="modal" id="delete-modal">
-        <section id="delete-panel">
+      <section class="modal" id="delete-modal">
+        <section class="modal-panel">
           <h2 class="title-delete">정말 삭제하시겠습니까?</h2>
           <p id="delete-task-name">삭제될 task 이름</p>
           <p class="help-text">삭제한 할 일은 복구할 수 없습니다.</p>
@@ -674,12 +685,12 @@
             </button>
           </div>
         </section>
-      </dialog>
+      </section>
       <!-- 삭제 모달 끝 -->
 
       <!-- 필터 모달 -->
-      <dialog class="modal" id="filter-modal">
-        <form method="dialog" id="filter-form">
+      <section class="modal" id="filter-modal">
+        <form method="dialog" class="modal-panel" id="filter-form">
           <button class="icon-close" type="button" data-close aria-label="닫기">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -696,7 +707,9 @@
           </button>
           <p class="eyebrow">FIND YOUR NOTE</p>
           <h1 class="filter-title">필터</h1>
-          <p class="filter-description">여러 조건을 함께 선택할 수 있어요.</p>
+          <p class="filter-description modal-intro">
+            여러 조건을 함께 선택할 수 있어요.
+          </p>
           <label class="field">
             <span>카테고리</span>
             <select id="filter-category">
@@ -754,12 +767,10 @@
           <div class="modal-actions">
             <button class="button button-light" type="button" id="filter-reset">
               필터 초기화</button
-            ><button class="button button-primary" type="submit">
-              적용하기
-            </button>
+            ><button class="btn btn-primary" type="submit">적용하기</button>
           </div>
         </form>
-      </dialog>
+      </section>
       <!-- 필터 모달 끝 -->
 
       <!-- 모달 영역 끝 -->

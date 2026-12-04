@@ -18,8 +18,12 @@
 
   --font-color-base: #413b2e; /* 기본 공통 폰트 */
   --font-color-light: #746950; /* 기본 공통 폰트 연한색 */
-}
 
+  --modal-border-color: #c4b798;
+  --button-color-primary: #606744;
+  --button-font-color-primariy: #fff9e6;
+  --button-color-light: #efe7ce;
+}
 body {
   box-sizing: border-box;
   color: var(--font-color-base);
@@ -277,10 +281,14 @@ body::after {
 }
 
 /* ===== 화이트 모드 ===== */
-[data-theme="theme"] {
-  --paper: #f5edd5;
-  --line: #eae3ca;
-  --margin-line: #dcc1ad;
+body:has(#white:checked) {
+  --paper: #ffffff;
+  --spine: #f5f8fa;
+  --line: #deeef4;
+  --margin-line: #f8aac0;
+  --ring-bar: #84929d;
+  --ring-hole: #b8c5ce;
+  --ring-edge: #a9b6bf;
 }
 
 /* 박혜정 배경 끝 */
@@ -330,8 +338,8 @@ header {
   color: var(--font-color-base);
 }
 
-.title-bottom h2 {
-  font-size: 62px;
+.title-bottom h1 {
+  font-size: clamp(28px, 5vw, 62px);
   color: var(--font-color-base);
   font-family: "Cormorant Garamond", serif;
 }
@@ -345,22 +353,22 @@ header {
 .date-info {
   display: flex;
   align-items: center;
-  font-size: 48px;
+  font-size: clamp(14px, 3.5vw, 48px);
 }
 
 .date-year::after,
 .date-month::after {
   content: "";
   display: inline-block;
-  width: 5px;
-  height: 5px;
+  width: clamp(2px, 0.4vw, 5px);
+  height: clamp(2px, 0.4vw, 5px);
   background-color: var(--font-color-base);
   border-radius: 50%;
   vertical-align: baseline;
 }
 
 .date-weekday {
-  font-size: 24px;
+  font-size: clamp(12px, 2vw, 24px);
   font-family: "Noto Sans KR", sans-serif;
   text-align: right;
 }
@@ -380,7 +388,7 @@ header {
     gap: 4px;
   }
 
-  .title-bottom h2 {
+  .title-bottom h1 {
     font-size: clamp(36px, 7vw, 42px);
     white-space: nowrap;
     margin: 0;
@@ -659,7 +667,8 @@ header {
   padding: 0 10px;
   border-radius: 2px;
   background-color: #faf6ea;
-  color: #413b2e;
+  border: 1px solid #b7ae92;
+  color: #746950;
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 500;
@@ -743,7 +752,7 @@ header {
 .line-btn:focus-visible,
 .search-input:focus-visible,
 .olive-primary-btn:focus-visible {
-  outline: 2px solid #413b2e;
+  outline: 2px solid #b7ae92;
   outline-offset: 2px;
 }
 
@@ -754,6 +763,100 @@ header {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+/* ===== 화이트 모드: 필터 영역 연동 ===== */
+body:has(#white:checked) .summary-filter-bar {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .achievement-text,
+body:has(#white:checked) .achievement-label,
+body:has(#white:checked) .achievement-value,
+body:has(#white:checked) .count-items,
+body:has(#white:checked) .count-item strong {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .sort-text-btn {
+  color: #7d735a;
+}
+
+body:has(#white:checked) .sort-text-btn:hover,
+body:has(#white:checked) .sort-icon {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .line-btn,
+body:has(#white:checked) .search-input {
+  background-color: #f0f4f7;
+  color: var(--font-color-base);
+  border: 1px solid #5d8fb5;
+}
+
+body:has(#white:checked) .line-btn:hover {
+  background-color: #f0f4f7;
+}
+
+body:has(#white:checked) .search-input::placeholder {
+  color: var(--font-color-light);
+}
+
+body:has(#white:checked) .popover.sort-menu {
+  border-color: #faf6ea;
+  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.1);
+}
+
+body:has(#white:checked) .sort-menu label {
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .sort-menu label:hover {
+  background-color: #f5f8fa;
+}
+
+body:has(#white:checked) .sort-menu input[type="radio"]:checked + label {
+  background-color: #f0f4f7;
+  color: var(--font-color-base);
+}
+
+body:has(#white:checked) .sort-dir-label {
+  border-top-color: #f0f4f7;
+  color: var(--font-color-base) !important;
+}
+
+body:has(#white:checked) .olive-primary-btn {
+  background-color: #5d8fb5;
+  color: #f0f4f7;
+}
+
+body:has(#white:checked) .olive-primary-btn:hover {
+  background-color: #5d8fb5;
+}
+
+/* 화이트 모드: 펼쳐진 정렬/필터 메뉴 */
+body:has(#white:checked) .popover.sort-menu {
+  background-color: #ffffff;
+  border-color: #cbd8e0;
+  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.12);
+}
+
+body:has(#white:checked) .sort-menu label {
+  color: #1f2933;
+}
+
+body:has(#white:checked) .sort-menu label:hover {
+  background-color: #f0f5f8;
+}
+
+body:has(#white:checked) .sort-menu input[type="radio"]:checked + label {
+  background-color: #deeef4;
+  color: #1f2933;
+}
+
+body:has(#white:checked) .sort-dir-label {
+  border-top-color: #e2ecf2;
+  color: #1f2933 !important;
 }
 
 /* 모바일 반응형 (767px 이하) */
@@ -813,6 +916,165 @@ header {
 }
 /* 수진(필터) */
 
+/* 용현 (모달)*/
+/* 모달 공통 */
+.modal {
+  border: 1px solid var(--modal-border-color);
+  border-radius: 3px 30px 30px 3px;
+  background-color: var(--paper);
+  max-width: min(560px, calc(100vw - 28px));
+  width: 100%;
+  max-height: calc(100vh - 28px);
+  overflow: visible;
+}
+
+.modal input[type="radio"],
+.modal input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.modal input[type="radio"],
+.modal label:has(input[type="radio"]),
+.modal input[type="checkbox"],
+.modal label:has(input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 2px 48px 2px 2px;
+  padding: 34px 36px 28px;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+}
+.modal-intro {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.icon-close {
+  position: absolute;
+  right: 22px;
+  top: 15px;
+  border: 0;
+  background: transparent;
+  font-size: 31px;
+  font-family: Arial, sans-serif;
+  font-weight: 200;
+  color: var(--muted);
+  line-height: 1;
+}
+.modal-actions {
+  align-self: end;
+  display: grid;
+  width: 50%;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 17px;
+}
+.modal-actions .btn {
+  height: 45px;
+  font-size: 13px;
+
+  border-radius: 3px;
+}
+.modal-actions .btn-light {
+  background: var(--button-color-light);
+  border: 1px solid #a89b79;
+}
+.modal-actions .btn-primary {
+  background: var(--button-color-primary);
+  color: var(--button-font-color-primariy);
+}
+.modal-actions .btn-danger {
+  background: #95523f;
+  color: var(--button-font-color-primariy);
+}
+/* 새 할일, 할일 수정 모달 인풋 부분 */
+.form-body {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  border-bottom: 1px solid #cfc2a1;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.field > span,
+.field legend,
+.field-heading {
+  font-size: 13px;
+  font-weight: 700;
+}
+.field em {
+  position: relative;
+  bottom: 8px;
+
+  color: #b65d4c;
+  font-style: normal;
+}
+.field-heading {
+  display: flex;
+  justify-content: space-between;
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]),
+.field textarea,
+.field select {
+  padding: 16px 6px 16px 16px;
+  width: 100%;
+  border: 1px solid #ad9f7dcc;
+  background: #ffffff80;
+}
+.check-label {
+  display: flex;
+  align-items: center;
+}
+#no-dates {
+  appearance: auto;
+}
+.date-fields {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.date-fields input[type="date"] {
+  -webkit-user-select: none;
+  user-select: none;
+  position: relative;
+  width: 150px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.date-fields input[type="date"]:invalid::-webkit-datetime-edit {
+  color: transparent;
+}
+.date-fields input[type="date"]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+}
+.modal .choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* 용현 (모달 끝)*/
+
 /* 용현(푸터) */
 footer {
   display: flex;
@@ -836,11 +1098,6 @@ footer {
   border-radius: 6px;
   padding: 4px;
 }
-#theme-switch input[type="radio"] {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
 #theme-switch label {
   display: flex;
   justify-content: center;
@@ -849,6 +1106,9 @@ footer {
   border-radius: 3px;
   width: 80px;
   height: 36px;
+}
+#theme-switch input[type="radio"] {
+  appearance: none;
 }
 #theme-switch input[type="radio"]:checked + label {
   background-color: #e3dabe;
