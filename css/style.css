@@ -935,11 +935,15 @@ body:has(#white:checked) .form-body {
   background: #ffffff80;
 }
 body:has(#white:checked)
+  .modal
   .field
   input:not([type="checkbox"]):not([type="radio"]),
-body:has(#white:checked) .field textarea,
-body:has(#white:checked) .field select {
+body:has(#white:checked) .modal .field textarea,
+body:has(#white:checked) .modal .field select,
+body:has(#white:checked) .modal .choice-row label,
+body:has(#white:checked) .modal .modal-actions .btn-light {
   border: 1px solid #a8cde3;
+  background: #f0f4f7;
 }
 .check-label {
   display: flex;
@@ -1075,103 +1079,50 @@ body:has(#white:checked) .field select {
   color: var(--font-color-light);
 }
 /* 화이트 테마 */
-body:has(#white:checked) #filter-modal select,
-body:has(#white:checked) #filter-modal .choice-row label,
-body:has(#white:checked) #filter-modal #filter-reset,
+body:has(#white:checked) .modal select,
+body:has(#white:checked) .modal .choice-row label,
+body:has(#white:checked) .modal #filter-reset,
 body:has(#white:checked) .modal-actions .btn-light {
   background: #f0f4f7;
   border-color: #cbd8e0;
 }
-body:has(#white:checked) #filter-modal .choice-row label:has(input:checked),
+body:has(#white:checked) .modal .choice-row label:has(input:checked),
 body:has(#white:checked) .modal-actions .btn-primary {
   background: #5d8fb5;
   border-color: #5d8fb5;
 }
 /* ===== 새 할 일 팝업: 열렸을 때만 화면 정중앙에 표시 ===== */
 
-body #create-modal.is-open {
+#create-modal.is-open {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100vw !important;
-  max-width: none !important;
-  height: 100vh !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 16px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-  background: rgba(45, 42, 34, 0.35) !important;
+  max-width: none;
+  max-height: none;
+  background: rgba(45, 42, 34, 0.35);
 }
-body #create-modal.is-open .modal-panel {
-  width: 560px !important;
-  max-width: calc(100vw - 32px) !important;
-  max-height: calc(100vh - 32px) !important;
-  box-sizing: border-box !important;
-  background: var(--paper, #f3ebd5) !important;
-  border: 1px solid #c4b798 !important;
-  border-radius: 2px 48px 2px 2px !important;
-  box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25) !important;
+#create-modal.is-open .modal-panel {
+  width: fit-content;
+  background: var(--paper);
+  border-radius: 2px 48px 2px 2px;
+  box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25) !;
 }
-body #create-modal .date-fields[hidden] {
-  display: none !important;
+#create-modal .date-fields[hidden] {
+  display: none;
 }
 /* 새 할 일 팝업: 화이트 테마 */
-body:has(#white:checked) #create-modal.is-open .modal-panel {
-  background: #ffffff !important;
-  border-color: #cbd8e0 !important;
-  box-shadow: 0 18px 40px rgba(31, 41, 51, 0.18) !important;
-}
-body:has(#white:checked) #create-modal .form-body {
-  border-top-color: #deeef4 !important;
-  border-bottom-color: #deeef4 !important;
-}
-body:has(#white:checked) #create-modal .eyebrow,
-body:has(#white:checked) #create-modal #modal-intro {
-  color: #5d8fb5 !important;
-}
-body:has(#white:checked)
-  #create-modal
-  .field
-  input:not([type="checkbox"]):not([type="radio"]),
-body:has(#white:checked) #create-modal .field textarea,
-body:has(#white:checked) #create-modal .field select,
-body:has(#white:checked) #create-modal .date-fields input[type="date"] {
-  background: #f0f4f7 !important;
-  border: 1px solid #cbd8e0 !important;
-  color: #1f2933 !important;
-}
-body:has(#white:checked) #create-modal .field input:focus-visible,
-body:has(#white:checked) #create-modal .field textarea:focus-visible {
-  outline: 2px solid #5d8fb5 !important;
-  outline-offset: 0 !important;
-}
-body:has(#white:checked) #create-modal .choice-row label {
-  background: #f0f4f7 !important;
-  border: 1px solid #cbd8e0 !important;
-  color: #5b6770 !important;
+
+body:has(#white:checked) #create-modal .choice-row label,
+body:has(#white:checked) #create-modal .modal-actions .btn-light {
+  background: #f0f4f7;
+  border: 1px solid #a8cde3;
 }
 body:has(#white:checked) #create-modal .choice-row label:has(input:checked) {
-  background: #5d8fb5 !important;
-  border-color: #5d8fb5 !important;
-  color: #ffffff !important;
-}
-body:has(#white:checked) #create-modal .modal-actions .btn-light {
-  background: #f0f4f7 !important;
-  border: 1px solid #cbd8e0 !important;
-  color: #5b6770 !important;
-}
-body:has(#white:checked) #create-modal .modal-actions .btn-primary {
-  background: #5d8fb5 !important;
-  color: #ffffff !important;
-}
-body:has(#white:checked) #create-modal #no-dates {
-  accent-color: #5d8fb5;
+  background: #5d8fb5;
+  border-color: #5d8fb5;
 }
 /* 하단 빈티지/화이트 버튼: 화이트 테마 색 */
 body:has(#white:checked) #theme-switch {
