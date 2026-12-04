@@ -432,7 +432,7 @@ header {
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  border-bottom: 1px solid #faf6ea;
+  border-bottom: 1px solid #b7ae92;
   color: #413b2e;
   font-size: 0.875rem;
 }
@@ -442,7 +442,7 @@ header {
   display: flex;
   align-items: center;
   padding: 10px 0 12px;
-  border-bottom: 1px solid #cfc5a8;
+  border-bottom: 1px solid #b7ae92;
 }
 
 .achievement-gauge {
