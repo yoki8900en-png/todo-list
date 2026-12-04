@@ -429,7 +429,10 @@ header {
 .summary-filter-bar {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #dfd7c2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  border-bottom: 1px solid #faf6ea;
   color: #413b2e;
   font-size: 0.875rem;
 }
@@ -439,16 +442,15 @@ header {
   display: flex;
   align-items: center;
   padding: 10px 0 12px;
-  border-bottom: 1px solid #dfd7c2;
+  border-bottom: 1px solid #cfc5a8;
 }
 
 .achievement-gauge {
   position: relative;
-  width: 240px;
+  width: 100%;
   max-width: 100%;
   height: 28px;
   border-radius: 3px;
-  background-color: #e4dfd3;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -472,7 +474,7 @@ header {
   gap: 8px;
   padding: 0 10px;
   color: #413b2e;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .achievement-label,
@@ -484,7 +486,6 @@ header {
 /* 2단: 좌측 카운트 + 우측 컨트롤 라인 */
 .stats-control-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -496,7 +497,7 @@ header {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  color: #746950;
+  color: #413b2e;
   font-size: 0.82rem;
 }
 
@@ -508,9 +509,22 @@ header {
 /* 우측 컨트롤 라인 */
 .filter-controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* 정렬 / 필터 / 검색 / +새할일 세로 높이·수직 정렬 통일 */
+.sort-text-btn,
+.line-btn,
+.search-input,
+.olive-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  box-sizing: border-box;
+  vertical-align: middle;
 }
 
 .popover-wrap {
@@ -531,10 +545,10 @@ header {
   align-items: center;
   gap: 5px;
   height: 32px;
-  padding: 0 4px;
+  padding: 0 6px;
   border: none;
   background: transparent;
-  color: #5a5243;
+  color: #746950;
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 500;
@@ -543,11 +557,11 @@ header {
 }
 
 .sort-text-btn:hover {
-  color: #2f2a21;
+  color: #413b2e;
 }
 
 .sort-icon {
-  color: #5a5243;
+  color: #413b2e;
   flex-shrink: 0;
 }
 
@@ -605,21 +619,21 @@ header {
 }
 
 .sort-menu label:hover {
-  background-color: #ece4ce;
+  background-color: #eae2ca;
 }
 
 .sort-menu input[type="radio"]:checked + label {
-  background-color: #e4decb;
+  background-color: #f5edd5;
   font-weight: 700;
-  color: #2f2a21;
+  color: #413b2e;
 }
 
 .sort-dir-label {
   margin-top: 4px;
   padding-top: 8px !important;
-  border-top: 1px solid #e3dcc8;
+  border-top: 1px solid #f5edd5;
   font-weight: 600;
-  color: #606744 !important;
+  color: #413b2e !important;
 }
 
 .dir-asc {
@@ -644,7 +658,6 @@ header {
   height: 32px;
   padding: 0 10px;
   border-radius: 2px;
-  border: 1px solid #b8b09c;
   background-color: #faf6ea;
   color: #413b2e;
   font-family: inherit;
@@ -669,8 +682,8 @@ header {
 }
 
 .filter-badge {
-  background-color: #606744;
-  color: #ffffff;
+  background-color: #000000;
+  color: #f2ead2;
   font-size: 0.72rem;
   padding: 1px 6px;
   border-radius: 999px;
@@ -707,8 +720,8 @@ header {
 }
 
 .olive-primary-btn {
-  height: 32px;
-  padding: 0 12px;
+  justify-content: center;
+  padding: 0 14px;
   border-radius: 2px;
   border: none;
   background-color: #606744;
@@ -716,12 +729,13 @@ header {
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .olive-primary-btn:hover {
-  background-color: #4f5536;
+  background-color: #413b2e;
 }
 
 /* 키보드 포커스 표시 */
@@ -729,7 +743,7 @@ header {
 .line-btn:focus-visible,
 .search-input:focus-visible,
 .olive-primary-btn:focus-visible {
-  outline: 2px solid #606744;
+  outline: 2px solid #413b2e;
   outline-offset: 2px;
 }
 
@@ -742,27 +756,37 @@ header {
   white-space: nowrap;
 }
 
-/* 모바일 반응형 (768px 미만) */
+/* 모바일 반응형 (767px 이하) */
 @media (max-width: 767px) {
-  .achievement-gauge {
-    width: 100%;
+  .summary-filter-bar {
+    max-width: 100%;
   }
 
   .stats-control-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
 
   .filter-controls {
+    width: 100%;
+    margin-left: 0;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .search-inline {
-    flex: 1 1 140px;
+    flex: 1 1 130px;
   }
 
   .search-input {
     width: 100%;
+  }
+
+  .olive-primary-btn {
+    margin-left: auto;
+    flex-shrink: 0;
   }
 }
 /* 수진(필터) */
