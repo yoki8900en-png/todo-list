@@ -798,8 +798,7 @@ body:has(#white:checked) .search-input::placeholder {
 }
 
 body:has(#white:checked) .popover.sort-menu {
-  background-color: #f0f4f7;
-  border-color: #f0f4f7;
+  border-color: #faf6ea;
   box-shadow: 0 8px 20px rgba(31, 41, 51, 0.1);
 }
 
