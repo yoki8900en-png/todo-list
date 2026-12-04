@@ -514,16 +514,15 @@
               ><p class="field-heading">
                 세부내용
                 <span class="counter"
-                  ><span id="description-length">0</span>/500</span
+                  ><span id="description-length">0</span>/130</span
                 >
               </p>
-              <textarea
+              <input
                 id="task-description"
                 name="description"
-                maxlength="500"
-                rows="4"
+                maxlength="130"
                 placeholder="기억해둘 내용을 적어주세요."
-              ></textarea>
+              />
             </label>
             <label class="field"
               ><p class="field-heading">카테고리</p>
@@ -579,11 +578,11 @@
                 일정이 설정되지 않은 일정은 기간순 정렬시 후순위로 내려갑니다.
               </p>
             </div>
-            <fieldset class="field choice-field">
+            <fieldset class="field progress-field">
               <span>진행 상태</span>
-              <div class="choice-row">
+              <div class="field-row progress-row">
                 <label
-                  ><input type="radio" name="status" value="in-progress" /><span
+                  ><input type="radio" name="status" value="ongoing" /><span
                     >진행 중</span
                   ></label
                 >
@@ -591,7 +590,7 @@
                   ><input
                     type="radio"
                     name="status"
-                    value="upcoming"
+                    value="scheduled"
                     checked
                   /><span>진행 예정</span></label
                 >
@@ -604,7 +603,7 @@
             </fieldset>
             <fieldset class="field choice-field">
               <span>중요도</span>
-              <div class="choice-row priority-row">
+              <div class="field-row priority-row">
                 <label
                   ><input
                     type="radio"
@@ -654,7 +653,7 @@
             </svg>
           </button>
           <p class="modal-title">할일 상세</p>
-          <p id="detail-name">발표 자료 준비하기</p>
+          <p class="target-name">발표 자료 준비하기</p>
           <p class="detail-meta" id="detail-meta">
             업무 / 우선순위 높음 / 진행중
           </p>
@@ -730,7 +729,7 @@
           </label>
           <fieldset class="field choice-field">
             <span>우선순위</span>
-            <div class="choice-row">
+            <div class="field-row priority-row">
               <label
                 ><input
                   type="checkbox"
@@ -754,17 +753,17 @@
           </fieldset>
           <fieldset class="field choice-field">
             <span>진행 상태</span>
-            <div class="choice-row">
+            <div class="field-row progress-row">
               <label
                 ><input
                   type="checkbox"
-                  value="in-progress"
+                  value="ongoing"
                   name="filter-status"
                 /><span>진행 중</span></label
               ><label
                 ><input
                   type="checkbox"
-                  value="upcoming"
+                  value="scheduled"
                   name="filter-status"
                 /><span>진행 예정</span></label
               ><label
@@ -777,13 +776,45 @@
             </div>
           </fieldset>
           <div class="modal-actions">
-            <button class="button button-light" type="button" id="filter-reset">
+            <button class="btn btn-light" type="button" id="filter-reset">
               필터 초기화</button
             ><button class="btn btn-primary" type="submit">적용하기</button>
           </div>
         </form>
       </section>
       <!-- 필터 모달 끝 -->
+
+      <!-- 상태 모달 -->
+      <section class="modal" id="status-modal">
+        <section class="modal-panel">
+          <p class="modal-title">상태 변경</p>
+          <p class="target-name">발표 자료 준비하기</p>
+          <fieldst class="field choice-field">
+            <label
+              ><input type="radio" name="status" value="ongoing" checked />
+              <p class="status-select">
+                <span>진행 중으로 변경</span
+                ><span class="status-now">현재 상태</span>
+              </p></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="status"
+                value="scheduled"
+                checked
+              /><span>진행 예정으로 변경</span
+              ><span class="status-now">현재 상태</span></label
+            >
+            <label
+              ><input type="radio" name="status" value="done" /><span
+                >완료 처리<span class="status-now">현재 상태</span></span
+              ></label
+            >
+          </fieldst>
+          <button class="btn btn-primary" type="submit">적용하기</button>
+        </section>
+      </section>
 
       <!-- 모달 영역 끝 -->
 
