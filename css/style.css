@@ -1332,6 +1332,12 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   font-size: 23px;
   font-weight: medium;
 }
+
+.todo-tab {
+  pointer-events: none;
+  color: var(--font-color-base);
+}
+
 /*세로 영역 안에 포스트잇 영역 */
 .todo-list {
   display: flex;
@@ -1344,15 +1350,16 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   padding-right: 16px;
   margin-right: -16px;
 }
+/* 포스트잇 스크롤 */
 .todo-list::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 .todo-list::-webkit-scrollbar-thumb {
-  background: #817c60;
+  background: #767676;
   border-radius: 10px;
 }
 .todo-list::-webkit-scrollbar-track {
-  background: #b6ab8c;
+  background: #0000003b;
   opacity: 30%;
   border-radius: 10px;
 }
@@ -1524,6 +1531,48 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 }
 .postit-status-select:hover {
   background-color: rgba(255, 255, 255, 0.7);
+}
+
+.postit-status-wrapper[open] .postit-status-arrow {
+  transform: rotate(180deg);
+}
+
+/* 드롭다운 목록 */
+.postit-status-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+  background-color: #ffffff95;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+/* 개별 옵션 */
+.postit-status-options li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  font-size: 11px;
+  color: var(--font-color-light);
+  cursor: pointer;
+}
+
+/* 마지막 포스트잇의 드롭다운은 위쪽으로 표시 (임시, 개선 필요) */
+.todo-list > li:last-child:not(:only-child).has-scroll .postit-status-options {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.postit-status-options li:hover {
+  background-color: rgb(255, 255, 255);
 }
 .postit-status-select option {
   font-size: 11px;
