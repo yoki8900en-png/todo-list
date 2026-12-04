@@ -11,7 +11,7 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap"
       rel="stylesheet"
-/>
+    />
   </head>
   <body>
     <!-- 혜정(배경) 시작 -->
@@ -469,8 +469,8 @@
             </svg>
           </button>
           <p class="eyebrow">A NEW NOTE</p>
-          <h2 id="create-title">새 할 일</h2>
-          <p id="modal-intro">작은 계획을 한 장의 포스트잇에 담아보세요.</p>
+          <p class="modal-title">새 할 일</p>
+          <p class="modal-intro">작은 계획을 한 장의 포스트잇에 담아보세요.</p>
           <div class="form-body">
             <label class="field">
               <p class="field-heading">
@@ -644,23 +644,27 @@
               />
             </svg>
           </button>
-          <p class="eyebrow">NOTE DETAIL</p>
-          <p id="detail-name"></p>
-          <p class="detail-meta" id="detail-meta"></p>
+          <p class="modal-title">할일 상세</p>
+          <p id="detail-name">발표 자료 준비하기</p>
+          <p class="detail-meta" id="detail-meta">
+            업무 / 우선순위 높음 / 진행중
+          </p>
           <p id="detail-title">상세 내용</p>
-          <p id="detail-description"></p>
-          <ul class="detail-dates">
+          <p id="detail-description">
+            핵심메세지 정리하고 <br />슬라이드 초안 완성하기
+          </p>
+          <ul id="detail-dates">
             <li>
               <span>등록일</span>
-              <span id="detail-created"></span>
+              <span id="detail-created">2026.12.01 09:00</span>
             </li>
             <li>
               <span>수정일</span>
-              <span id="detail-corrected"></span>
+              <span id="detail-corrected">2026.12.02 12:00</span>
             </li>
             <li>
               <span>완료일</span>
-              <span id="detail-completed"></span>
+              <span id="detail-completed">아직 완료하지 않았어요.</span>
             </li>
           </ul>
           <div class="modal-actions">
@@ -675,9 +679,9 @@
       <!-- 삭제 모달 -->
       <section class="modal" id="delete-modal">
         <section class="modal-panel">
-          <h2 class="title-delete">정말 삭제하시겠습니까?</h2>
+          <p class="modal-title">정말 삭제하시겠습니까?</p>
           <p id="delete-task-name">삭제될 task 이름</p>
-          <p class="help-text">삭제한 할 일은 복구할 수 없습니다.</p>
+          <p id="delete-warning">삭제한 할 일은 복구할 수 없습니다.</p>
           <div class="modal-actions">
             <button class="btn btn-light" type="button" data-close>취소</button>
             <button class="btn btn-danger" id="confirm-delete" data-delete>
@@ -705,8 +709,7 @@
               />
             </svg>
           </button>
-          <p class="eyebrow">FIND YOUR NOTE</p>
-          <h1 class="filter-title">필터</h1>
+          <p class="modal-title">필터</p>
           <p class="filter-description modal-intro">
             여러 조건을 함께 선택할 수 있어요.
           </p>

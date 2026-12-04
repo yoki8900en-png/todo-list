@@ -926,6 +926,11 @@ body:has(#white:checked) .sort-dir-label {
   width: 100%;
   max-height: calc(100vh - 28px);
   overflow: visible;
+  font-size: 13px;
+}
+.modal-title {
+  font-size: 26px;
+  font-weight: 600;
 }
 
 .modal input[type="radio"],
@@ -947,14 +952,14 @@ body:has(#white:checked) .sort-dir-label {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 2px 48px 2px 2px;
-  padding: 34px 36px 28px;
+  padding: 24px;
+  gap: 12px;
   max-height: calc(100vh - 28px);
   overflow-y: auto;
 }
 .modal-intro {
   font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 18px;
+  color: var(--font-color-light);
 }
 .icon-close {
   position: absolute;
@@ -971,7 +976,7 @@ body:has(#white:checked) .sort-dir-label {
 .modal-actions {
   align-self: end;
   display: grid;
-  width: 50%;
+  width: 100%;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding-top: 17px;
@@ -1001,6 +1006,7 @@ body:has(#white:checked) .sort-dir-label {
   display: flex;
   flex-direction: column;
   gap: 17px;
+  border-top: 1px solid #cfc2a1;
   border-bottom: 1px solid #cfc2a1;
 }
 .field {
@@ -1073,6 +1079,42 @@ body:has(#white:checked) .sort-dir-label {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+/* 새 할일/수정 모달 끝 */
+
+/* 할일 상세 모달 시작 */
+
+#detail-name {
+  font-size: 22px;
+  font-weight: bold;
+}
+#detail-title {
+  font-size: 12px;
+}
+#detail-description {
+  font-size: 15px;
+}
+#detail-dates {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  background: rgba(139, 128, 97, 0.07);
+}
+/* 할일 상세 모달 끝 */
+
+/* 삭제 모달 시작 */
+#delete-task-name {
+  font-size: 22px;
+  font-weight: bold;
+  color: #95523f;
+}
+#delete-warning {
+  font-size: 14px;
+
+  color: #ff383c;
+}
+/* 삭제 모달 끝 */
+
 /* 용현 (모달 끝)*/
 
 /* 용현(푸터) */
