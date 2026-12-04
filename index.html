@@ -11,7 +11,7 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap"
       rel="stylesheet"
-/>
+    />
   </head>
   <body>
     <!-- 혜정(배경) 시작 -->
@@ -344,9 +344,10 @@
 
                 <div class="postit-actions">
                   <button>수정하기</button>
-                  <div class="postit-status-wrapper">
-                    <div class="postit-status-display" aria-hidden="true">
-                      <span class="postit-status-text">상태변경</span>
+                  <details class="postit-status-wrapper">
+                    <summary class="postit-status-display">
+                      <span>상태변경</span>
+
                       <svg
                         class="postit-status-arrow"
                         width="10"
@@ -356,23 +357,18 @@
                         xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
-                          d="M0.112656 0.104609C0.262856 -0.0348696 0.506379 -0.0348696 0.656579 0.104609L5 4.13779L9.34339 0.104609C9.49362 -0.0348696 9.73715 -0.0348696 9.88739 0.104609C10.0375 0.24408 10.0375 0.470209 9.88739 0.60968L5.27196 4.89543C5.12176 5.03486 4.87824 5.03486 4.72804 4.89543L0.112656 0.60968C-0.0375519 0.470209 -0.0375519 0.24408 0.112656 0.104609Z"
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          fill="#746950"
+                          d="M0.112656 0.104609L5 4.13779L9.88739 0.104609"
+                          stroke="#746950"
                         />
                       </svg>
-                    </div>
+                    </summary>
 
-                    <select class="postit-status-select" aria-label="상태변경">
-                      <option value="" disabled selected hidden>
-                        상태변경
-                      </option>
-                      <option value="scheduled">진행 예정</option>
-                      <option value="ongoing">진행 중</option>
-                      <option value="done">완료</option>
-                    </select>
-                  </div>
+                    <ul class="postit-status-options">
+                      <li>진행 예정</li>
+                      <li>진행 중</li>
+                      <li>완료</li>
+                    </ul>
+                  </details>
                 </div>
               </div>
             </li>
