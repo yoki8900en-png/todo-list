@@ -747,7 +747,7 @@ header {
 .line-btn:focus-visible,
 .search-input:focus-visible,
 .olive-primary-btn:focus-visible {
-  outline: 2px solid #413b2e;
+  outline: 2px solid #b7ae92;
   outline-offset: 2px;
 }
 
@@ -827,6 +827,31 @@ body:has(#white:checked) .olive-primary-btn {
 
 body:has(#white:checked) .olive-primary-btn:hover {
   background-color: #5d8fb5;
+}
+
+/* 화이트 모드: 펼쳐진 정렬/필터 메뉴 */
+body:has(#white:checked) .popover.sort-menu {
+  background-color: #ffffff;
+  border-color: #cbd8e0;
+  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.12);
+}
+
+body:has(#white:checked) .sort-menu label {
+  color: #1f2933;
+}
+
+body:has(#white:checked) .sort-menu label:hover {
+  background-color: #f0f5f8;
+}
+
+body:has(#white:checked) .sort-menu input[type="radio"]:checked + label {
+  background-color: #deeef4;
+  color: #1f2933;
+}
+
+body:has(#white:checked) .sort-dir-label {
+  border-top-color: #e2ecf2;
+  color: #1f2933 !important;
 }
 
 /* 모바일 반응형 (767px 이하) */
