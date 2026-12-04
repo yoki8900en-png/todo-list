@@ -192,9 +192,131 @@ function initEvents() {
   });
 }
 
+/* ---------- 새 할 일 추가 (검색창 글자 → + 새 할 일) ---------- */
+function openCreateModal(prefillTitle = "") {
+  const modal = document.getElementById("create-modal");
+  const form = document.getElementById("create-form");
+  if (!modal || !form) return;
+
+  form.reset();
+  const titleInput = document.getElementById("task-title");
+  const counter = document.getElementById("title-length");
+  const noDates = document.getElementById("no-dates");
+
+  // 검색창에 적어둔 글자를 제목으로 가져오기 (최대 30자)
+  titleInput.value = prefillTitle.trim().slice(0, 30);
+  if (counter) counter.textContent = String(titleInput.value.length);
+
+  syncDateFields(noDates?.checked !== false);
+  modal.classList.add("is-open");
+  titleInput.focus();
+  titleInput.setSelectionRange(
+    titleInput.value.length,
+    titleInput.value.length,
+  );
+}
+
+function closeCreateModal() {
+  document.getElementById("create-modal")?.classList.remove("is-open");
+}
+
+// '일정 없음' 체크 상태에 따라 날짜 입력 활성/비활성 (비활성이면 required 검사 제외)
+function syncDateFields(noDates) {
+  document
+    .querySelectorAll("#create-modal .date-fields input")
+    .forEach((el) => {
+      el.disabled = noDates;
+    });
+  const wrap = document.querySelector("#create-modal .date-fields");
+  if (wrap) wrap.hidden = noDates;
+}
+
+function createTodoFromForm(form) {
+  const data = new FormData(form);
+  const noDates = document.getElementById("no-dates")?.checked !== false;
+  const now = new Date().toISOString();
+  const status = data.get("status") || "upcoming";
+
+  return {
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    title: String(data.get("title") || "").trim(),
+    description: String(data.get("description") || "").trim(),
+    category: String(data.get("category") || "")
+      .trim()
+      .replace(/^#+\s*/, ""),
+    status,
+    priority: data.get("priority") || "high",
+    startDate: noDates
+      ? ""
+      : document.getElementById("start-date")?.value || "",
+    dueDate: noDates ? "" : document.getElementById("due-date")?.value || "",
+    createdAt: now,
+    updatedAt: now,
+    completedAt: status === "done" ? now : "",
+  };
+}
+
+function initAddTodo() {
+  const addBtn = document.getElementById("addTodoBtn");
+  const searchKeyword = document.getElementById("searchKeyword");
+  const modal = document.getElementById("create-modal");
+  const form = document.getElementById("create-form");
+  const titleInput = document.getElementById("task-title");
+  const noDates = document.getElementById("no-dates");
+
+  // 검색창에 글자를 쓰고 Enter → 바로 새 할 일 창 열기
+  searchKeyword?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing && searchKeyword.value.trim()) {
+      e.preventDefault();
+      openCreateModal(searchKeyword.value);
+    }
+  });
+
+  addBtn?.addEventListener("click", () =>
+    openCreateModal(searchKeyword?.value || ""),
+  );
+
+  modal?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]") || e.target === modal)
+      closeCreateModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal?.classList.contains("is-open"))
+      closeCreateModal();
+  });
+
+  titleInput?.addEventListener("input", () => {
+    const counter = document.getElementById("title-length");
+    if (counter) counter.textContent = String(titleInput.value.length);
+  });
+
+  noDates?.addEventListener("change", () => syncDateFields(noDates.checked));
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const todo = createTodoFromForm(form);
+    if (!todo.title) {
+      titleInput.focus();
+      return;
+    }
+
+    todos = [todo, ...todos];
+    saveTodos(todos);
+
+    // 새 카드가 보이도록 검색어/필터 해제
+    filterQuery.keyword = "";
+    if (searchKeyword) searchKeyword.value = "";
+
+    closeCreateModal();
+    updateApp();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderTodayDate();
   initEvents();
+  initAddTodo();
   updateApp();
   saveTodos(todos);
 });
