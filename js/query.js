@@ -9,14 +9,39 @@ export function createFilterQuery() {
   return {
     keyword: "",
     category: "all",
-    priority: "all",
+    priorities: [], // ["high", "medium", "low"]
+    statuses: [], // ["in-progress", "upcoming", "done"]
     sortBy: "createdAt",
     sortDir: "desc", // "desc" | "asc"
   };
 }
 
+export function getUniqueCategories(todos = []) {
+  const set = new Set();
+  todos.forEach((item) => {
+    if (item.category && item.category !== "all") {
+      set.add(item.category);
+    }
+  });
+  return [...set];
+}
+
+export function getActiveFilterCount(query) {
+  let count = 0;
+  if (query.category && query.category !== "all") count += 1;
+  if (Array.isArray(query.priorities) && query.priorities.length > 0) {
+    count += query.priorities.length;
+  }
+  if (Array.isArray(query.statuses) && query.statuses.length > 0) {
+    count += query.statuses.length;
+  }
+  return count;
+}
+
 export function applyQuery(todos, query) {
   const kw = (query.keyword || "").trim().toLowerCase();
+  const priorities = query.priorities || [];
+  const statuses = query.statuses || [];
 
   const filtered = todos.filter((item) => {
     const matchKeyword =
@@ -25,12 +50,16 @@ export function applyQuery(todos, query) {
       (item.description && item.description.toLowerCase().includes(kw));
 
     const matchCategory =
-      query.category === "all" || item.category === query.category;
+      !query.category ||
+      query.category === "all" ||
+      item.category === query.category;
 
     const matchPriority =
-      query.priority === "all" || item.priority === query.priority;
+      priorities.length === 0 || priorities.includes(item.priority);
 
-    return matchKeyword && matchCategory && matchPriority;
+    const matchStatus = statuses.length === 0 || statuses.includes(item.status);
+
+    return matchKeyword && matchCategory && matchPriority && matchStatus;
   });
 
   const dir = query.sortDir === "asc" ? 1 : -1;
