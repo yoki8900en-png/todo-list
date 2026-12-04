@@ -1270,7 +1270,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 .ongoing-section .postit {
   background-color: #eccfb4;
 }
-.completed-section .postit {
+.scheduled-section .postit {
   background-color: #eedfa1;
 }
 .done-section .postit {
