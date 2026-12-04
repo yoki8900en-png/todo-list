@@ -277,10 +277,14 @@ body::after {
 }
 
 /* ===== 화이트 모드 ===== */
-[data-theme="theme"] {
-  --paper: #f5edd5;
-  --line: #eae3ca;
+body:has(#white:checked) {
+  --paper: #ffffff;
+  --spine: #f5f8fa;
+  --line: #deeef4;
   --margin-line: #dcc1ad;
+  --ring-bar: #bcc5cb;
+  --ring-hole: #a5b1b9;
+  --ring-edge: #919ca4;
 }
 
 /* 박혜정 배경 끝 */
