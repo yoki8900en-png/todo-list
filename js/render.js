@@ -61,11 +61,13 @@ export function renderSummaryBar(allTodos, query) {
 }
 
 export function renderColumns(visibleTodos) {
-  const ongoingList = document.querySelector(".ongoing-section .todo-list");
-  const scheduledList = document.querySelector(".scheduled-section .todo-list");
+  const inProgressList = document.querySelector(
+    ".inProgress-section .todo-list",
+  );
+  const todoList = document.querySelector(".todo-section .todo-list");
   const doneList = document.querySelector(".done-section .todo-list");
 
-  if (!ongoingList || !scheduledList || !doneList) return;
+  if (!inProgressList || !todoList || !doneList) return;
 
   const grouped = {
     inProgress: visibleTodos.filter((item) => item.status === "inProgress"),
@@ -73,8 +75,8 @@ export function renderColumns(visibleTodos) {
     done: visibleTodos.filter((item) => item.status === "done"),
   };
 
-  fillColumn(ongoingList, grouped.inProgress, "진행 중", "inProgress");
-  fillColumn(scheduledList, grouped.todo, "진행 예정", "todo");
+  fillColumn(inProgressList, grouped.inProgress, "진행 중", "inProgress");
+  fillColumn(todoList, grouped.todo, "진행 예정", "todo");
   fillColumn(doneList, grouped.done, "완료", "done");
 }
 
