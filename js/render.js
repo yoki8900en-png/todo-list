@@ -24,9 +24,11 @@ export function renderTodayDate(now = new Date()) {
 
 export function renderSummaryBar(allTodos, query) {
   const total = allTodos.length;
-  const todoCount = allTodos.filter((item) => item.status === "todo").length;
-  const inProgressCount = allTodos.filter(
-    (item) => item.status === "inProgress",
+  const scheduledCount = allTodos.filter(
+    (item) => item.status === "scheduled",
+  ).length;
+  const ongoingCount = allTodos.filter(
+    (item) => item.status === "ongoing",
   ).length;
   const doneCount = allTodos.filter((item) => item.status === "done").length;
 
@@ -41,13 +43,13 @@ export function renderSummaryBar(allTodos, query) {
   if (rateEl) rateEl.textContent = `${rate}%`;
 
   const allEl = document.getElementById("countAll");
-  const todoEl = document.getElementById("countTodo");
-  const progressCountEl = document.getElementById("countInProgress");
+  const todoEl = document.getElementById("countScheduled");
+  const progressCountEl = document.getElementById("countOngoing");
   const doneEl = document.getElementById("countDone");
 
   if (allEl) allEl.textContent = String(total);
-  if (todoEl) todoEl.textContent = String(todoCount);
-  if (progressCountEl) progressCountEl.textContent = String(inProgressCount);
+  if (todoEl) todoEl.textContent = String(scheduledCount);
+  if (progressCountEl) progressCountEl.textContent = String(ongoingCount);
   if (doneEl) doneEl.textContent = String(doneCount);
 
   const badgeEl = document.getElementById("activeFilterBadge");
@@ -68,13 +70,13 @@ export function renderColumns(visibleTodos) {
   if (!ongoingList || !scheduledList || !doneList) return;
 
   const grouped = {
-    inProgress: visibleTodos.filter((item) => item.status === "inProgress"),
-    todo: visibleTodos.filter((item) => item.status === "todo"),
+    ongoing: visibleTodos.filter((item) => item.status === "ongoing"),
+    scheduled: visibleTodos.filter((item) => item.status === "scheduled"),
     done: visibleTodos.filter((item) => item.status === "done"),
   };
 
-  fillColumn(ongoingList, grouped.inProgress, "진행 중", "inProgress");
-  fillColumn(scheduledList, grouped.todo, "진행 예정", "todo");
+  fillColumn(ongoingList, grouped.ongoing, "진행 중", "ongoing");
+  fillColumn(scheduledList, grouped.scheduled, "진행 예정", "scheduled");
   fillColumn(doneList, grouped.done, "완료", "done");
 }
 
@@ -149,8 +151,8 @@ function fillColumn(listEl, items, statusLabel, currentStatus) {
     select.setAttribute("aria-label", "상태 변경");
 
     [
-      { value: "todo", text: "진행 예정" },
-      { value: "inProgress", text: "진행 중" },
+      { value: "scheduled", text: "진행 예정" },
+      { value: "ongoing", text: "진행 중" },
       { value: "done", text: "완료" },
     ].forEach((opt) => {
       const optionEl = document.createElement("option");
