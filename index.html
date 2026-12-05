@@ -230,17 +230,25 @@
       <div class="todo-tabs">
         <button
           type="button"
-          class="todo-tab active"
+          class="todo-tab inProgress-button active"
           data-target="inProgress-section"
         >
           진행 중
         </button>
 
-        <button type="button" class="todo-tab" data-target="todo-section">
+        <button
+          type="button"
+          class="todo-tab todo-button"
+          data-target="todo-section"
+        >
           진행 예정
         </button>
 
-        <button type="button" class="todo-tab" data-target="done-section">
+        <button
+          type="button"
+          class="todo-tab done-button"
+          data-target="done-section"
+        >
           진행 완료
         </button>
       </div>
@@ -520,7 +528,7 @@
           <h2>완료</h2>
           <ul class="todo-list">
             <li class="empty-list">
-              <h3>예정된 일이 없어요</h3>
+              <h3>완료한 일이 없어요</h3>
               <p>작은 일 하나부터 완료해볼까요?</p>
               <span>진행 상태를 완료로 바꾸면 이곳에 표시돼요.</span>
             </li>
