@@ -1128,6 +1128,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 .todo-column {
   width: 400px;
   height: 100%;
+  margin-bottom: 100px;
 }
 .todo-column h2 {
   padding: 10px 0;
@@ -1145,7 +1146,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   overflow: hidden;
   overflow-y: auto;
   padding-top: 10px;
-  height: 530px;
   padding-right: 16px;
   margin-right: -16px;
 }
@@ -1429,7 +1429,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 400px));
     justify-content: center;
-    gap: 10px;
+    gap: 20px 10px;
   }
 
   /* 1300미만에서부터 보여지는 탭 */
@@ -1450,8 +1450,26 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
 
   .todo-tab.active {
-    border-bottom: 3px solid #606744;
     color: var(--font-color-base);
+  }
+
+  .inProgress-button.active {
+    border-bottom: 3px solid #cb6d4e;
+  }
+  .todo-button.active {
+    border-bottom: 3px solid #ebcb4a;
+  }
+  .done-button.active {
+    border-bottom: 3px solid #609364;
+  }
+}
+
+/* 너비 1000부터 다시 목록을 1열로 바꿈 */
+@media (max-width: 1000px) {
+  .todo-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 }
 /* 김어진 메인 끝 (포스트잇) */

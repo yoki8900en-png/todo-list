@@ -170,13 +170,3 @@ function fillColumn(listEl, items, statusLabel, currentStatus) {
   });
 }
 //* 수진 (필터 ) */
-
-// 김어진
-// 상태 변경 옵션을 클릭하면 자동으로 닫힘
-document.addEventListener("click", (event) => {
-  const item = event.target.closest(".postit-status-options li");
-
-  if (!item) return;
-
-  item.closest("details").removeAttribute("open");
-});

@@ -357,7 +357,18 @@ function updateCurrentDate() {
 updateCurrentDate();
 
 /* 수현 (바디 상단 ) 끝 */
+
 // 김어진 - 포스트잇 목록
+
+// 상태 변경 옵션을 클릭하면 자동으로 닫힘
+document.addEventListener("click", (event) => {
+  const item = event.target.closest(".postit-status-options li");
+
+  if (!item) return;
+
+  item.closest("details").removeAttribute("open");
+});
+
 // 탭 키로 상태 목록을 변경하는 js
 const todoTabs = document.querySelectorAll(".todo-tab");
 const todoColumns = document.querySelectorAll(".todo-column");
