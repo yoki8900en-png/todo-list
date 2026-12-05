@@ -359,17 +359,7 @@ updateCurrentDate();
 /* 수현 (바디 상단 ) 끝 */
 
 // 김어진 - 포스트잇 목록
-
-// 상태 변경 옵션을 클릭하면 자동으로 닫힘
-document.addEventListener("click", (event) => {
-  const item = event.target.closest(".postit-status-options li");
-
-  if (!item) return;
-
-  item.closest("details").removeAttribute("open");
-});
-
-// 탭 키로 상태 목록을 변경하는 js
+// 탭으로 상태 목록을 변경하는 js
 const todoTabs = document.querySelectorAll(".todo-tab");
 const todoColumns = document.querySelectorAll(".todo-column");
 
@@ -394,4 +384,61 @@ todoTabs.forEach((tab) => {
     // 선택한 섹션에 active 추가
     document.querySelector(`.${target}`).classList.add("active");
   });
+});
+
+// 포스트잇 상태 바꾸기
+// 상태 변경 이벤트
+document.addEventListener("click", (e) => {
+  // 드롭다운의 상태 항목을 클릭했는지 확인
+  const option = e.target.closest(".postit-status-options li");
+
+  if (!option) return;
+
+  // 선택한 상태
+  const selectedStatus = option.textContent.trim();
+
+  // 상태별 목록 선택자
+  const statusLists = {
+    "진행 예정": ".todo-section",
+    "진행 중": ".inProgress-section",
+    완료: ".done-section",
+  };
+
+  const targetSelector = statusLists[selectedStatus];
+
+  if (!targetSelector) return;
+
+  // 클릭한 드롭다운
+  const details = option.closest(".postit-status-wrapper");
+
+  // 포스트잇이 들어 있는 li 찾기
+  const li = details.closest("li");
+
+  if (!li) return;
+
+  // 이동할 ul 찾기
+  // 상태 클래스가 ul 자체에 있는 경우와
+  // 부모 요소에 있는 경우 모두 대응
+  const targetSection = document.querySelector(targetSelector);
+
+  const targetUl = targetSection.matches("ul")
+    ? targetSection
+    : targetSection.querySelector(".todo-list");
+
+  if (!targetUl) return;
+
+  // 포스트잇 내부 상태 텍스트 변경
+  const statusText = li.querySelector(".postit-status-txt");
+
+  if (statusText) {
+    statusText.textContent = selectedStatus;
+  }
+
+  // 포스트잇 이동
+  if (li.parentElement !== targetUl) {
+    targetUl.appendChild(li);
+  }
+
+  // 드롭다운 닫기
+  details.open = false;
 });
