@@ -1123,10 +1123,11 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   display: flex;
   justify-content: center;
   gap: 20px;
+  align-items: flex-start;
 }
 /*상태별 세로 영역 */
 .todo-column {
-  width: 400px;
+  width: max-content;
   height: 100%;
   margin-bottom: 100px;
 }
@@ -1146,8 +1147,15 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   overflow: hidden;
   overflow-y: auto;
   padding-top: 10px;
-  padding-right: 16px;
-  margin-right: -16px;
+  padding-right: 4px;
+  margin-right: -4px;
+  align-items: flex-start;
+  width: max-content;
+  scrollbar-gutter: stable;
+}
+
+.todo-list > li {
+  flex-shrink: 0;
 }
 /* 포스트잇 스크롤 */
 .todo-list::-webkit-scrollbar {
@@ -1211,6 +1219,12 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   justify-content: space-between;
   box-shadow: 2px 4px 10px rgba(80, 55, 35, 0.2);
 }
+
+/* 완료 목록에 있는 포스트잇의 제목에 줄긋기 */
+.done-section li:not(.empty-list) h3 {
+  text-decoration: line-through;
+}
+
 /* 포스트잇 테이프 */
 .postit::after {
   content: "";
@@ -1245,7 +1259,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 }
 .postit-tag {
   font-size: 11px;
-  font-weight: mideum;
+  font-weight: bold;
   color: #606443;
 }
 .postit h3 {
@@ -1346,15 +1360,16 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 /* 드롭다운 목록 */
 .postit-status-options {
   position: absolute;
-  top: calc(100% + 4px);
+  top: auto;
+  bottom: calc(100% + 4px);
   left: 0;
   width: 100%;
   box-sizing: border-box;
   padding: 4px 0;
   margin: 0;
   list-style: none;
-  background-color: #ffffff95;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background-color: rgb(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255);
   border-radius: 4px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
   z-index: 100;
@@ -1369,12 +1384,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   font-size: 11px;
   color: var(--font-color-light);
   cursor: pointer;
-}
-
-/* 마지막 포스트잇의 드롭다운은 위쪽으로 표시 (임시, 개선 필요) */
-.todo-list > li:last-child:not(:only-child).has-scroll .postit-status-options {
-  top: auto;
-  bottom: calc(100% + 4px);
 }
 
 .postit-status-options li:hover {
@@ -1409,10 +1418,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   /* 분류명을 숨기고 탭키가 분류명의 역할을 동시에 함 */
   .todo-column h2 {
     display: none;
-  }
-
-  .todo-column {
-    width: 100%;
   }
 
   /* 기본적으로 모든 목록 숨기기 */
@@ -1461,6 +1466,11 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
   .done-button.active {
     border-bottom: 3px solid #609364;
+  }
+
+  /* 목록이 하나만 표시되는 상태부터는 상태 버튼을 누르면 모달창을 띄우게 하기 위해 드롭다운 박스 숨김 */
+  .postit-status-options {
+    display: none;
   }
 }
 
