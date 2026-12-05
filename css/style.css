@@ -90,69 +90,7 @@ body::after {
 .notebook {
   max-width: 1440px;
   margin: 0 auto;
-  /* position: relative;
-  min-height: 100vh;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(
-      to right,
-      var(--spine) 0 var(--spine-w),
-      var(--paper) var(--spine-w) var(--margin-x),
-      transparent var(--margin-x)
-    ),
-    linear-gradient(
-      to bottom,
-      var(--paper) 0 var(--line-start),
-      transparent var(--line-start)
-    ),
-    linear-gradient(to bottom, var(--line) 0 1px, transparent 1px);
-  background-size:
-    auto,
-    auto,
-    100% var(--line-gap);
-  background-position:
-    0 0,
-    0 0,
-    0 var(--line-start);
-  padding: 30px 60px 30px calc(var(--margin-x) + 30px); */
 }
-/*
-.notebook::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 44px;
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      to bottom,
-      transparent calc(50% - 2.5px),
-      var(--ring-bar) calc(50% - 2.5px) calc(50% + 2.5px),
-      transparent calc(50% + 2.5px)
-    ),
-    radial-gradient(
-      circle at 34px 50%,
-      var(--ring-hole) 0 7px,
-      var(--ring-edge) 7px 8.5px,
-      transparent 9px
-    );
-  background-size:
-    34px var(--ring-gap),
-    44px var(--ring-gap);
-  background-repeat: repeat-y;
-  background-position: 0 var(--ring-top);
-}
-.notebook::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--margin-x);
-  border-left: 1px solid var(--margin-line);
-  pointer-events: none;
-} */
 /* ===== 모바일 ===== */
 @media (max-width: 768px) {
   :root {
@@ -213,55 +151,7 @@ body::after {
   }
   .notebook {
     margin: 0 auto;
-    /* background-image:
-      linear-gradient(
-        to bottom,
-        var(--spine) 0 var(--spine-h),
-        var(--line) var(--spine-h) calc(var(--spine-h) + 1px),
-        transparent calc(var(--spine-h) + 1px)
-      ),
-      linear-gradient(to bottom, var(--line) 0 1px, transparent 1px);
-    background-size:
-      auto,
-      100% var(--line-gap);
-    background-position:
-      0 0,
-      0 var(--line-start);
-    padding: calc(var(--spine-h) + 20px) 24px 30px 30px; */
   }
-  /* .notebook::before {
-    bottom: auto;
-    right: 0;
-    width: auto;
-    height: 36px;
-    background-image:
-      linear-gradient(
-        to right,
-        transparent calc(50% - 2.5px),
-        var(--ring-bar) calc(50% - 2.5px) calc(50% + 2.5px),
-        transparent calc(50% + 2.5px)
-      ),
-      radial-gradient(
-        circle at 50% 26px,
-        var(--ring-hole) 0 7px,
-        var(--ring-edge) 7px 8.5px,
-        transparent 9px
-      );
-    background-size:
-      var(--ring-gap) 26px,
-      var(--ring-gap) 36px;
-    background-repeat: repeat-x;
-    background-position: 0 0;
-  } */
-  /* .notebook::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--spine-h) + 1px);
-    bottom: 0;
-    left: var(--margin-x);
-    border-left: 1px solid var(--margin-line);
-    pointer-events: none;
-  } */
 }
 /* ===== 화이트 모드 ===== */
 body:has(#white:checked) {
@@ -809,21 +699,12 @@ body:has(#white:checked) .sort-dir-label {
 /* 모달 공통 */
 .modal {
   /* display: none; */
-  border: 1px solid var(--modal-border-color);
-  background-color: var(--paper);
-  max-width: min(560px, calc(100vw - 28px));
-  width: 100%;
-  max-height: calc(100vh - 28px);
-  overflow: visible;
+  gap: 20px;
+  width: fit-content;
+  background: var(--paper, #f3ebd5);
+  border-radius: 2px 34px 2px 2px;
+  box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25);
   font-size: 13px;
-}
-#filter-modal.is-open {
-  display: block;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 16px 40px rgba(65, 59, 46, 0.22);
 }
 .modal-title {
   font-size: 24px;
@@ -844,13 +725,6 @@ body:has(#white:checked) .sort-dir-label {
   display: flex;
   flex-direction: column;
   position: relative;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 2px 48px 2px 2px;
-  padding: 24px;
-  gap: 12px;
-  max-height: calc(100vh - 28px);
-  overflow-y: auto;
 }
 .modal-intro {
   font-size: 13px;
@@ -957,21 +831,79 @@ body:has(#white:checked) .modal .modal-actions .btn-light {
   align-items: center;
   gap: 10px;
 }
+.date-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
 .date-fields input[type="date"] {
   -webkit-user-select: none;
   user-select: none;
   position: relative;
-  width: 150px;
+  width: 100%;
+  min-width: 0;
   padding: 8px 12px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  color: #292521;
+  background: #fff;
+  -webkit-user-drag: none;
+  cursor: pointer;
 }
 .date-fields input[type="date"]:invalid::-webkit-datetime-edit {
   color: transparent;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
 }
-.date-fields input[type="date"]::before {
-  content: attr(data-placeholder);
+input[type="date"]:invalid {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+}
+.date-input-wrap,
+.date-input-wrap * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.date-fields input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.date-placeholder {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--font-color-light);
+  pointer-events: none;
+}
+.date-placeholder:has(+ input[type="date"]:valid) {
+  display: none;
+}
+.custom-calendar-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  color: #292521;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+body:has(#white:checked) .date-fields input[type="date"] {
+  border-color: #a8cde3;
+  background: #f0f4f7;
 }
 /* 할일 상세 모달 시작 */
 .target-name {
@@ -1001,7 +933,6 @@ body:has(#white:checked) .modal .modal-actions .btn-light {
 }
 #delete-warning {
   font-size: 14px;
-
   color: #ff383c;
 }
 /* 삭제 모달 끝 */
@@ -1030,33 +961,7 @@ body:has(#white:checked) .modal .modal-actions .btn-light {
 /* 상태 모달 끝 */
 
 /* ===== 필터 팝업: 화면 정중앙 (Figma 빈티지 필터 팝업) ===== */
-#filter-modal {
-  display: none;
-}
-#filter-modal.is-open {
-  position: fixed;
-  inset: 0;
-  transform: none; /* 기존 translate(-50%,-50%) 제거 */
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100vw;
-  max-width: none; /* .modal 의 max-width 때문에 왼쪽에 치우치던 문제 */
-  height: 100vh;
-  max-height: none;
-  padding: 16px;
-  overflow: hidden;
-  background: rgba(45, 42, 34, 0.35);
-  box-sizing: border-box;
-}
-#filter-modal.is-open .modal-panel {
-  gap: 20px;
-  width: 320px;
-  background: var(--paper, #f3ebd5);
-  border-radius: 2px 34px 2px 2px;
-  box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25);
-}
+
 #filter-modal select {
   height: 44px;
   padding: 0 14px;
@@ -1084,18 +989,6 @@ body:has(#white:checked) .modal .modal-actions .btn-light {
   border-color: #606744;
   color: var(--button-font-color-primariy);
 }
-#filter-modal .modal-actions button {
-  height: 44px;
-  padding: 0 4px;
-  border-radius: 2px;
-  white-space: nowrap; /* '필터 초기화' 줄바꿈 방지 */
-  cursor: pointer;
-}
-#filter-modal #filter-reset {
-  background: #ece5d0;
-  border: 1px solid #d3c9aa;
-  color: var(--font-color-light);
-}
 /* 화이트 테마 */
 body:has(#white:checked) .modal select,
 body:has(#white:checked) .modal .priority-row label,
@@ -1111,23 +1004,6 @@ body:has(#white:checked) .modal-actions .btn-primary {
 }
 /* ===== 새 할 일 팝업: 열렸을 때만 화면 정중앙에 표시 ===== */
 
-#create-modal.is-open {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: none;
-  max-height: none;
-  background: rgba(45, 42, 34, 0.35);
-}
-#create-modal.is-open .modal-panel {
-  width: fit-content;
-  background: var(--paper);
-  border-radius: 2px 48px 2px 2px;
-  box-shadow: 0 18px 40px rgba(45, 42, 34, 0.25) !;
-}
 #create-modal .date-fields[hidden] {
   display: none;
 }
@@ -1171,6 +1047,31 @@ body:has(#white:checked) footer {
 }
 .modal label:has(input[value="done"]:checked) {
   border: 1px solid #b3cb73;
+}
+.modal.is-open {
+  position: fixed;
+  inset: 0;
+  transform: none; /* 기존 translate(-50%,-50%) 제거 */
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  max-width: none; /* .modal 의 max-width 때문에 왼쪽에 치우치던 문제 */
+  height: 100vh;
+  max-height: none;
+  background: rgba(45, 42, 34, 0.35);
+  overflow: hidden;
+}
+.modal.is-open .modal-panel {
+  padding: 24px;
+  gap: 20px;
+  width: fit-content;
+  background: var(--paper, #f3ebd5);
+  border-radius: 2px 34px 2px 2px;
+}
+dialog.modal::backdrop {
+  background: rgba(45, 42, 34, 0.35);
 }
 /* 용현 (모달 끝)*/
 /* 용현(푸터) */
