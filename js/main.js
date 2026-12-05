@@ -357,3 +357,30 @@ function updateCurrentDate() {
 updateCurrentDate();
 
 /* 수현 (바디 상단 ) 끝 */
+// 김어진 - 포스트잇 목록
+// 탭 키로 상태 목록을 변경하는 js
+const todoTabs = document.querySelectorAll(".todo-tab");
+const todoColumns = document.querySelectorAll(".todo-column");
+
+todoTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    // 클릭한 탭의 대상 섹션 가져오기
+    const target = tab.dataset.target;
+
+    // 모든 탭의 active 제거
+    todoTabs.forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    // 클릭한 탭에 active 추가
+    tab.classList.add("active");
+
+    // 모든 섹션의 active 제거
+    todoColumns.forEach((column) => {
+      column.classList.remove("active");
+    });
+
+    // 선택한 섹션에 active 추가
+    document.querySelector(`.${target}`).classList.add("active");
+  });
+});

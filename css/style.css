@@ -1236,11 +1236,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   font-weight: medium;
 }
 
-.todo-tab {
-  pointer-events: none;
-  color: var(--font-color-base);
-}
-
 /*세로 영역 안에 포스트잇 영역 */
 .todo-list {
   display: flex;
@@ -1502,5 +1497,60 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 /* 스크롤이 감지되었을 때 */
 .todo-column-bottom.show {
   display: flex;
+}
+
+/* 1300 이상에서는 숨겨지는 탭 */
+.todo-tabs {
+  display: none;
+}
+/* 1300미만에서 3개의 구역으로 나뉘는 포스트잇을 하나만 표시하게 함 */
+@media (max-width: 1300px) {
+  /* 분류명을 숨기고 탭키가 분류명의 역할을 동시에 함 */
+  .todo-column h2 {
+    display: none;
+  }
+
+  .todo-column {
+    width: 100%;
+  }
+
+  /* 기본적으로 모든 목록 숨기기 */
+  .todo-container > .todo-column {
+    display: none;
+  }
+
+  /* active가 붙은 목록만 표시 */
+  .todo-container > .todo-column.active {
+    display: block;
+  }
+
+  .todo-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 400px));
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* 1300미만에서부터 보여지는 탭 */
+  .todo-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .todo-tab {
+    font-size: 23px;
+    font-weight: bold;
+    color: #938c7d;
+    padding: 10px 0px;
+    margin-bottom: 10px;
+    border-bottom: 3px solid #00000036;
+    cursor: pointer;
+  }
+
+  .todo-tab.active {
+    border-bottom: 3px solid #606744;
+    color: var(--font-color-base);
+  }
 }
 /* 김어진 메인 끝 (포스트잇) */
