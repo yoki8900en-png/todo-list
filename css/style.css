@@ -19,6 +19,7 @@
   --button-color-primary: #606744;
   --button-font-color-primariy: #fff9e6;
   --button-color-light: #efe7ce;
+  --empty-box-color: rgb(255, 255, 255, 0.5);
 }
 body {
   box-sizing: border-box;
@@ -164,6 +165,7 @@ body:has(#white:checked) {
   --ring-bar: #84929d;
   --ring-hole: #b8c5ce;
   --ring-edge: #a9b6bf;
+  --empty-box-color: rgb(240, 244, 247, 0.5);
 }
 /* 박혜정 배경 끝 */
 /* 용현(헤더) */
@@ -172,6 +174,8 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: solid 1px #cfc5a8;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 .header-title {
   font-family:
@@ -184,6 +188,11 @@ header {
 }
 /* 용현(헤더 끝) */
 /* 수현(바디 상단 시작) */
+.top-section {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
 .title-top {
   display: flex;
   justify-content: space-between;
@@ -1205,7 +1214,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 .empty-list {
   width: 397px;
   height: 215px;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: var(--empty-box-color);
   border: 2px dashed #b9ad8c;
   padding: 0px 20px;
   display: none;
