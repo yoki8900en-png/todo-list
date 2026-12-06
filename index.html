@@ -465,7 +465,6 @@
           </button>
           <p class="eyebrow">A NEW NOTE</p>
           <p class="modal-title">새 할 일</p>
-          <p class="modal-intro">작은 계획을 한 장의 포스트잇에 담아보세요.</p>
           <div class="form-body">
             <label class="field">
               <p class="field-heading">
@@ -620,9 +619,6 @@
                   </svg>
                 </label>
               </div>
-              <p id="duration-intro">
-                시작일과 종료일을 선택하거나 일정 없음을 체크하세요.
-              </p>
             </div>
             <fieldset class="field progress-field">
               <span>진행 상태</span>
@@ -764,39 +760,12 @@
             </svg>
           </button>
           <p class="modal-title">필터</p>
-          <p class="filter-description modal-intro">
-            여러 조건을 함께 선택할 수 있어요.
-          </p>
           <label class="field">
             <span>카테고리</span>
             <select id="filter-category">
               <option value="all">전체 카테고리</option>
             </select>
           </label>
-          <fieldset class="field choice-field">
-            <span>우선순위</span>
-            <div class="field-row priority-row">
-              <label
-                ><input
-                  type="checkbox"
-                  value="high"
-                  name="filter-priority"
-                /><span>높음</span></label
-              ><label
-                ><input
-                  type="checkbox"
-                  value="medium"
-                  name="filter-priority"
-                /><span>보통</span></label
-              ><label
-                ><input
-                  type="checkbox"
-                  value="low"
-                  name="filter-priority"
-                /><span>낮음</span></label
-              >
-            </div>
-          </fieldset>
           <fieldset class="field choice-field">
             <span>진행 상태</span>
             <div class="field-row progress-row">
@@ -821,6 +790,31 @@
               >
             </div>
           </fieldset>
+          <fieldset class="field choice-field">
+            <span>우선순위</span>
+            <div class="field-row priority-row">
+              <label
+                ><input
+                  type="checkbox"
+                  value="high"
+                  name="filter-priority"
+                /><span>높음</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  value="medium"
+                  name="filter-priority"
+                /><span>보통</span></label
+              ><label
+                ><input
+                  type="checkbox"
+                  value="low"
+                  name="filter-priority"
+                /><span>낮음</span></label
+              >
+            </div>
+          </fieldset>
+
           <div class="modal-actions">
             <button class="btn btn-light" type="button" id="filter-reset">
               필터 초기화</button
@@ -830,45 +824,11 @@
       </dialog>
       <!-- 필터 모달 끝 -->
 
-      <!-- 상태 모달 -->
-      <dialog class="modal" id="status-modal">
-        <div class="modal-panel">
-          <p class="modal-title">상태 변경</p>
-          <p class="target-name">발표 자료 준비하기</p>
-          <fieldst class="field choice-field">
-            <label class="status-option"
-              ><input type="radio" name="next-status" value="inProgress" />
-              <p class="status-select">
-                <span>진행 중으로 변경</span
-                ><span class="status-now" hidden>현재 상태</span>
-              </p></label
-            >
-            <label class="status-option"
-              ><input type="radio" name="next-status" value="todo" /><span
-                >진행 예정으로 변경</span
-              ><span class="status-now" hidden>현재 상태</span></label
-            >
-            <label class="status-option"
-              ><input type="radio" name="next-status" value="done" /><span
-                >완료 처리<span class="status-now" hidden>현재 상태</span></span
-              ></label
-            >
-          </fieldst>
-          <div class="modal-actions">
-            <button class="btn btn-light" type="button" data-close>취소</button>
-            <button class="btn btn-primary" id="apply-status" type="button">
-              적용하기
-            </button>
-          </div>
-        </div>
-      </dialog>
-
       <!-- 모달 영역 끝 -->
 
       <!-- 푸터영역 -->
       <footer>
         <!-- 용현(푸터) -->
-        <p>차곡차곡 쌓이는 나의 기록</p>
         <form id="theme-switch">
           <input
             type="radio"
