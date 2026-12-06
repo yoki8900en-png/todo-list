@@ -1428,13 +1428,13 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   display: flex;
 }
 
-/* 1300 이상에서는 숨겨지는 탭 */
+/* 1300 초과에서는 숨겨지는 탭 */
 .todo-tabs {
   display: none;
 }
-/* 1300미만에서 3개의 구역으로 나뉘는 포스트잇을 하나만 표시하게 함 */
+/* 1300이하에서 3개의 구역으로 나뉘는 포스트잇을 하나만 표시하게 함 */
 @media (max-width: 1300px) {
-  /* 분류명을 숨기고 탭키가 분류명의 역할을 동시에 함 */
+  /* 분류명을 숨기고 탭 버튼이 분류명의 역할을 동시에 함 */
   .todo-column h2 {
     display: none;
   }
@@ -1456,7 +1456,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
     gap: 20px 10px;
   }
 
-  /* 1300미만에서부터 보여지는 탭 */
+  /* 1300px부터 보여지는 탭 */
   .todo-tabs {
     display: flex;
     justify-content: center;
@@ -1485,11 +1485,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
   .done-button.active {
     border-bottom: 3px solid #609364;
-  }
-
-  /* 목록이 하나만 표시되는 상태부터는 상태 버튼을 누르면 모달창을 띄우게 하기 위해 드롭다운 박스 숨김 */
-  .postit-status-options {
-    display: none;
   }
 }
 
