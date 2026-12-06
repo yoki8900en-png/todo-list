@@ -13,8 +13,8 @@
   --line-start: 112px;
   --ring-gap: 122px;
   --ring-top: 13px;
-  --font-color-base: #413b2e; /* 기본 공통 폰트 */
-  --font-color-light: #746950; /* 기본 공통 폰트 연한색 */
+  --font-color-base: #413b2e;
+  --font-color-light: #746950;
   --modal-border-color: #c4b798;
   --button-color-primary: #606744;
   --button-font-color-primariy: #fff9e6;
@@ -23,9 +23,8 @@
 body {
   box-sizing: border-box;
   color: var(--font-color-base);
-  /* 이전 .notebook에 있던 코드입니다. */
-  /* 배경이미지 */
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   background-color: var(--paper);
   background-image:
@@ -59,6 +58,7 @@ body::before {
   left: 0;
   width: 44px;
   pointer-events: none;
+  z-index: -1;
   background-image:
     linear-gradient(
       to bottom,
@@ -81,6 +81,7 @@ body::before {
 body::after {
   content: "";
   position: absolute;
+  z-index: -1;
   top: 0;
   bottom: 0;
   left: var(--margin-x);
@@ -143,6 +144,7 @@ body::after {
   body::after {
     content: "";
     position: absolute;
+    z-index: -1;
     top: calc(var(--spine-h) + 1px);
     bottom: 0;
     left: var(--margin-x);
