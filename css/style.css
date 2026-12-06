@@ -1506,6 +1506,11 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
     padding: 20px 10px 10px;
   }
 
+  .empty-list {
+    width: 300px;
+    height: 250px;
+  }
+
   .todo-tab {
     font-size: 18px;
     font-weight: bold;
