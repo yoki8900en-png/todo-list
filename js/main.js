@@ -17,6 +17,7 @@ const STATUS_ALIAS = {
   ongoing: "inProgress",
   completed: "done",
 };
+const STATUS_LABEL = { todo: "진행 예정", inProgress: "진행 중", done: "완료" };
 function normalizeTodos(list) {
   return list.map((item) => {
     const mapped = STATUS_ALIAS[item.status] || item.status;
@@ -28,6 +29,106 @@ function normalizeTodos(list) {
 let todos = normalizeTodos(loadTodos());
 const filterQuery = createFilterQuery();
 
+/*  수진 추가 : 필터·정렬·검색 상태 저장/복원 */
+const VIEW_KEY = "little_notes_view_v1";
+
+function saveView() {
+  try {
+    localStorage.setItem(VIEW_KEY, JSON.stringify(filterQuery));
+  } catch (error) {
+    console.warn("보기 상태 저장 오류:", error);
+  }
+}
+
+function restoreView() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(VIEW_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      Object.assign(filterQuery, {
+        keyword: String(saved.keyword || ""),
+        category: saved.category || "all",
+        priorities: Array.isArray(saved.priorities) ? saved.priorities : [],
+        statuses: Array.isArray(saved.statuses) ? saved.statuses : [],
+        sortBy: saved.sortBy || filterQuery.sortBy,
+        sortDir: saved.sortDir === "asc" ? "asc" : "desc",
+      });
+    }
+  } catch (error) {
+    console.warn("보기 상태 불러오기 오류:", error);
+  }
+
+  // 사라진 카테고리가 저장돼 있으면 전체로 되돌림
+  if (!getUniqueCategories(todos).includes(filterQuery.category)) {
+    filterQuery.category = "all";
+  }
+
+  const search = document.getElementById("searchKeyword");
+  if (search) search.value = filterQuery.keyword;
+
+  const sortRadio = document.querySelector(
+    `input[name="sortBy"][value="${filterQuery.sortBy}"]`,
+  );
+  if (sortRadio) sortRadio.checked = true;
+  else filterQuery.sortBy = "createdAt";
+
+  const asc = document.getElementById("sortAsc");
+  if (asc instanceof HTMLInputElement)
+    asc.checked = filterQuery.sortDir === "asc";
+}
+
+/*  수진 추가 : 추가 완료 알림(토스트) */
+function showToast(message) {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+/*  수진 추가 : 팝업 키보드 사용성 (Tab 가두기 + 닫으면 포커스 복귀) */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+let lastOpener = null;
+
+function rememberOpener() {
+  lastOpener = document.activeElement;
+}
+
+function restoreFocus() {
+  if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
+  lastOpener = null;
+}
+
+function trapTab(e) {
+  if (e.key !== "Tab") return;
+  const modal = document.querySelector(".modal.is-open");
+  if (!modal) return;
+
+  const items = [...modal.querySelectorAll(FOCUSABLE)].filter(
+    (el) => el.getClientRects().length > 0,
+  );
+  if (items.length === 0) return;
+
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+
+  if (e.shiftKey && (active === first || !modal.contains(active))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (active === last || !modal.contains(active))) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function syncFilterBadge() {
   const badge = document.getElementById("activeFilterBadge");
   if (!badge) return;
@@ -35,6 +136,10 @@ function syncFilterBadge() {
   const count = getActiveFilterCount(filterQuery);
   badge.textContent = String(count);
   badge.hidden = count === 0;
+
+  // 수진 추가 : 필터가 걸려 있을 때만 "필터 해제" 버튼 표시
+  const clearBtn = document.getElementById("clearFilterBtn");
+  if (clearBtn) clearBtn.hidden = count === 0;
 }
 
 function populateCategoryOptions() {
@@ -83,7 +188,9 @@ function openFilterModal() {
 
   populateCategoryOptions();
   syncFilterModalFromQuery();
+  rememberOpener(); //  수진 추가
   filterModal.classList.add("is-open");
+  document.getElementById("filter-category")?.focus();
 }
 
 function closeFilterModal() {
@@ -91,17 +198,22 @@ function closeFilterModal() {
   if (!filterModal) return;
 
   filterModal.classList.remove("is-open");
+  restoreFocus(); // 수진 추가
 }
 
 function updateApp() {
   syncFilterBadge();
   renderSummaryBar(todos, filterQuery);
   const visibleTodos = applyQuery(todos, filterQuery);
+  saveView(); //  수진 추가
 
   // 저장된 데이터가 있을 때만 보드를 동적 렌더링하고,
   // 초기 빈 상태일 때는 index.html의 샘플 카드를 유지합니다.
   if (todos.length > 0) {
-    renderColumns(visibleTodos);
+    const isFiltered =
+      filterQuery.keyword.trim() !== "" ||
+      getActiveFilterCount(filterQuery) > 0;
+    renderColumns(visibleTodos, todos, isFiltered);
   }
 }
 
@@ -141,6 +253,28 @@ function initEvents() {
   filterToggleBtn?.addEventListener("click", () => {
     openFilterModal();
   });
+
+  // 수진 추가 : 필터 해제 버튼
+  if (filterToggleBtn && !document.getElementById("clearFilterBtn")) {
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.id = "clearFilterBtn";
+    clearBtn.className = "filter-clear-btn";
+    clearBtn.textContent = "필터 해제";
+    clearBtn.hidden = true;
+    filterToggleBtn.after(clearBtn);
+
+    clearBtn.addEventListener("click", () => {
+      filterQuery.category = "all";
+      filterQuery.priorities = [];
+      filterQuery.statuses = [];
+      syncFilterModalFromQuery();
+      updateApp();
+      showToast("필터를 해제했어요");
+    });
+  }
+
+  document.addEventListener("keydown", trapTab); // 수진 추가
 
   // 닫기 버튼([data-close]) 또는 모달 바깥 클릭 시 닫기
   filterModal?.addEventListener("click", (e) => {
@@ -224,6 +358,7 @@ function openCreateModal(prefillTitle = "") {
   if (counter) counter.textContent = String(titleInput.value.length);
 
   syncDateFields(noDates?.checked !== false);
+  rememberOpener(); //  수진 추가
   modal.classList.add("is-open");
   titleInput.focus();
   titleInput.setSelectionRange(
@@ -234,6 +369,7 @@ function openCreateModal(prefillTitle = "") {
 
 function closeCreateModal() {
   document.getElementById("create-modal")?.classList.remove("is-open");
+  restoreFocus(); // 수진 추가
 }
 
 // '일정 없음' 체크 상태에 따라 날짜 입력 활성/비활성 (비활성이면 required 검사 제외)
@@ -326,11 +462,16 @@ function initAddTodo() {
 
     closeCreateModal();
     updateApp();
+
+    //  수진 추가 : 추가 완료 알림
+    const where = STATUS_LABEL[todo.status] || "진행 예정";
+    showToast(`"${todo.title}" 추가됐어요 · ${where} 칸에서 확인하세요`);
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   renderTodayDate();
+  restoreView(); //   수진 추가
   initEvents();
   initAddTodo();
   updateApp();

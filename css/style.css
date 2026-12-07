@@ -20,7 +20,6 @@
   --button-font-color-primariy: #fff9e6;
   --button-color-light: #efe7ce;
   --empty-box-color: rgb(255, 255, 255, 0.5);
-  --border-line-color: #b0a68a;
 }
 body {
   box-sizing: border-box;
@@ -168,7 +167,6 @@ body:has(#white:checked) {
   --ring-hole: #b8c5ce;
   --ring-edge: #a9b6bf;
   --empty-box-color: rgb(240, 244, 247, 0.5);
-  --border-line-color: #a8cde3;
 }
 /* 박혜정 배경 끝 */
 /* 용현(헤더) */
@@ -771,6 +769,61 @@ body:has(#white:checked) .sort-dir-label {
   color: var(--font-color-light);
 }
 
+/*  수진 추가 : 필터 해제 버튼 */
+.filter-clear-btn {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--font-color-light);
+  font-family: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filter-clear-btn[hidden] {
+  display: none;
+}
+.filter-clear-btn:hover {
+  color: var(--font-color-base);
+}
+.filter-clear-btn:focus-visible {
+  outline: 2px solid var(--ui-border);
+  outline-offset: 2px;
+}
+
+/*  수진 추가 : 추가 완료 알림 */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  z-index: 10000;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 3px;
+  background: var(--ui-accent);
+  color: #fff9e6;
+  font-size: 13px;
+  box-shadow: 0 8px 20px rgba(45, 42, 34, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 767px) {
+  #toast {
+    bottom: 90px; /* 하단 고정 푸터 위 */
+  }
+}
+
 /* 새 할 일 팝업: 입력칸이 팝업 밖으로 삐져나오지 않게 */
 .modal .field input:not([type="checkbox"]):not([type="radio"]),
 .modal .field textarea,
@@ -1230,7 +1283,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 }
 .todo-column h2 {
   padding: 10px 0;
-  border-bottom: 2px solid var(--border-line-color);
+  border-bottom: 1px solid #b7ae92;
   margin-bottom: 10px;
   font-size: 23px;
   font-weight: medium;
@@ -1282,7 +1335,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   width: 397px;
   height: 215px;
   background-color: var(--empty-box-color);
-  border: 2px dashed var(--border-line-color);
+  border: 2px dashed #b9ad8c;
   padding: 0px 20px;
   display: none;
   user-select: none;
