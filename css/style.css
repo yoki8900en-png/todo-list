@@ -177,6 +177,9 @@ header {
   max-width: 1240px;
   margin: 0 auto;
 }
+body:has(#white:checked) header {
+  border-bottom: solid 1px #a8cde3;
+}
 .header-title {
   font-family:
     Cormorant Garamond,
