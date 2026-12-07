@@ -50,6 +50,7 @@ body {
     0 0,
     0 var(--line-start);
   padding: 30px 60px 30px calc(var(--margin-x) + 30px);
+  font-family: "Noto Sans KR", Inter;
 }
 body::before {
   content: "";
@@ -229,6 +230,7 @@ header {
   display: flex;
   align-items: center;
   font-size: clamp(14px, 3.5vw, 48px);
+  gap: 7px;
 }
 .date-year::after,
 .date-month::after {
@@ -239,6 +241,7 @@ header {
   background-color: var(--font-color-base);
   border-radius: 50%;
   vertical-align: baseline;
+  transform: translate(2px, 0px);
 }
 .date-weekday {
   font-size: clamp(12px, 2vw, 24px);
@@ -274,6 +277,7 @@ header {
   }
   .date-info {
     font-size: 13px;
+    font-family: "Noto Sans KR";
   }
   .date-weekday {
     font-size: 13px;
