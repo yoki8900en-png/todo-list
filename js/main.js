@@ -240,7 +240,51 @@ function setTodos(nextTodos) {
   saveTodos(todos);
   updateApp();
 }
+function openDetailModal(todo) {
+  const modal = document.getElementById("detail-modal");
 
+  if (!modal || modal.open) return;
+
+  const priorityLabel = {
+    high: "높음",
+    medium: "보통",
+    low: "낮음",
+  };
+
+  // 상세보기 중인 할 일의 ID 저장
+  modal.dataset.id = todo.id;
+
+  // 할 일 제목
+  modal.querySelector(".target-name").textContent = todo.title;
+
+  // 카테고리, 우선순위, 진행 상태
+  document.getElementById("detail-meta").textContent =
+    `${todo.category || "기타"} / 우선순위 ${priorityLabel[todo.priority]} / ${STATUS_LABEL[todo.status]}`;
+
+  // 상세 내용
+  document.getElementById("detail-description").textContent =
+    todo.description || "상세 내용이 없어요.";
+
+  // 등록일
+  document.getElementById("detail-created").textContent = new Date(
+    todo.createdAt,
+  ).toLocaleString("ko-KR");
+
+  // 수정일
+  document.getElementById("detail-corrected").textContent = new Date(
+    todo.updatedAt,
+  ).toLocaleString("ko-KR");
+
+  // 완료일
+  document.getElementById("detail-completed").textContent = todo.completedAt
+    ? new Date(todo.completedAt).toLocaleString("ko-KR")
+    : "아직 완료하지 않았어요.";
+
+  // 상세보기 모달 열기
+  modal.showModal();
+
+  modal.querySelector("[data-close]")?.focus();
+}
 function initEvents() {
   const sortMenu = document.getElementById("sortMenu");
   const sortAscCheckbox = document.getElementById("sortAsc");
@@ -435,6 +479,74 @@ function initEvents() {
 
   // 삭제 모달 끝
 
+  //상세보기 모달
+
+  todoContainer?.addEventListener("click", (e) => {
+    // 클릭한 포스트잇 찾기
+    const card = e.target.closest(".postit[data-id]");
+
+    if (!card) return;
+
+    // 삭제, 수정, 상태변경 클릭 시 상세보기 제외
+    if (
+      e.target.closest(
+        '[data-action="delete"], [data-action="edit"], .postit-status-wrapper',
+      )
+    ) {
+      return;
+    }
+
+    // 원본 데이터에서 해당 할 일 찾기
+    const targetTodo = todos.find((item) => item.id === card.dataset.id);
+
+    if (!targetTodo) return;
+
+    // 상세보기 모달 열기
+    openDetailModal(targetTodo);
+  });
+
+  const detailModal = document.getElementById("detail-modal");
+
+  detailModal?.addEventListener("click", (e) => {
+    // 닫기 버튼 또는 모달 바깥 클릭
+    if (e.target.closest("[data-close]") || e.target === detailModal) {
+      detailModal.close();
+    }
+  });
+
+  let detailPreviousOverflow = "";
+
+  // 모달이 열리기 전 스크롤 상태 저장
+  todoContainer?.addEventListener("click", () => {
+    if (!detailModal?.open) return;
+
+    if (document.body.style.overflow !== "hidden") {
+      detailPreviousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+    }
+  });
+
+  // 모달이 닫힐 때 초기화
+  detailModal?.addEventListener("close", () => {
+    document.body.style.overflow = detailPreviousOverflow;
+    delete detailModal.dataset.id;
+  });
+
+  document.getElementById("detail-edit")?.addEventListener("click", () => {
+    const detailModal = document.getElementById("detail-modal");
+
+    const targetTodo = todos.find((item) => item.id === detailModal.dataset.id);
+
+    if (!targetTodo) return;
+
+    // 상세보기 모달이 닫힌 후 수정 모달 열기
+    detailModal.addEventListener("close", () => openEditModal(targetTodo), {
+      once: true,
+    });
+
+    detailModal.close();
+  });
+
   // 포스트잇 상태변경
   todoContainer?.addEventListener("click", (e) => {
     const option = e.target.closest(".postit-status-options [data-status]");
@@ -604,7 +716,20 @@ function initAddTodo() {
   addBtn?.addEventListener("click", () =>
     openCreateModal(searchKeyword?.value || ""),
   );
+  document.getElementById("detail-edit")?.addEventListener("click", () => {
+    const detailModal = document.getElementById("detail-modal");
 
+    const targetTodo = todos.find((item) => item.id === detailModal.dataset.id);
+
+    if (!targetTodo) return;
+
+    // 상세보기 모달이 닫힌 후 수정 모달 열기
+    detailModal.addEventListener("close", () => openEditModal(targetTodo), {
+      once: true,
+    });
+
+    detailModal.close();
+  });
   document.addEventListener("click", (e) => {
     const editButton = e.target.closest('[data-action="edit"]');
     if (!editButton) return;
