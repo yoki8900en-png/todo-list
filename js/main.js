@@ -458,3 +458,61 @@ document.addEventListener("click", (e) => {
   // 드롭다운 닫기
   details.open = false;
 });
+
+//수정하기 버튼 이벤트
+let editingTodoId = null;
+
+document.addEventListener("click", (e) => {
+  const editButton = e.target.closest('[data-action="edit"]');
+
+  if (!editButton) return;
+
+  const li = editButton.closest("li");
+  editingTodoId = li?.dataset.id;
+
+  const modal = document.querySelector("#create-modal");
+
+  modal.querySelector(".eyebrow").textContent = "NOTE EDIT";
+  modal.querySelector(".modal-title").textContent = "할 일 수정";
+  modal.querySelector("#save-task").textContent = "수정하기";
+
+  modal.showModal();
+});
+
+form?.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const todo = createTodoFromForm(form);
+
+  if (!todo.title) {
+    titleInput.focus();
+    return;
+  }
+
+  const saveButton = document.querySelector("#save-task");
+
+  if (saveButton.textContent.trim() === "수정하기") {
+    // 수정하기 버튼이면 선택한 Todo 수정
+    todos = updateTodo(todos, editingTodoId, todo);
+  } else {
+    // 추가하기 버튼이면 새 Todo 생성
+    todos = [todo, ...todos];
+  }
+
+  saveTodos(todos);
+
+  filterQuery.keyword = "";
+  if (searchKeyword) searchKeyword.value = "";
+
+  closeCreateModal();
+
+  // 수정 모드 초기화
+  editingTodoId = null;
+
+  const modal = document.querySelector("#create-modal");
+  modal.querySelector(".eyebrow").textContent = "A NEW NOTE";
+  modal.querySelector(".modal-title").textContent = "새 할 일";
+  saveButton.textContent = "추가하기";
+
+  updateApp();
+});
