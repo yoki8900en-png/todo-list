@@ -1374,6 +1374,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 2px 4px 10px rgba(80, 55, 35, 0.2);
+  cursor: pointer;
 }
 
 /* 완료 목록에 있는 포스트잇의 제목에 줄긋기 */
@@ -1656,7 +1657,3 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
 }
 /* 김어진 메인 끝 (포스트잇) */
-
-.postit {
-  cursor: pointer;
-}
