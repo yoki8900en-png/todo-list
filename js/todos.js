@@ -13,6 +13,8 @@ export function createTodo(todos, data) {
     category: data.category || "etc",
     priority: data.priority || "medium",
     status: "todo",
+    periodStart: null,
+    periodEnd: null,
     createdAt: now,
     updatedAt: now,
     completedAt: null,
@@ -34,6 +36,8 @@ export function updateTodo(todos, id, patch) {
       description: (patch.description || "").trim(),
       category: patch.category ?? item.category,
       priority: patch.priority ?? item.priority,
+      periodStart: patch.periodStart ?? item.periodStart,
+      periodEnd: patch.periodEnd ?? item.periodEnd,
       updatedAt: now,
     };
   });

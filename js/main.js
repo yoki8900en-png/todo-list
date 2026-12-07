@@ -354,8 +354,6 @@ function openCreateModal(prefillTitle = "") {
   const noDates = document.getElementById("no-dates");
 
   // 검색창에 적어둔 글자를 제목으로 가져오기 (최대 30자)
-  titleInput.value = prefillTitle.trim().slice(0, 30);
-  if (counter) counter.textContent = String(titleInput.value.length);
 
   syncDateFields(noDates?.checked !== false);
   rememberOpener(); //  수진 추가
@@ -410,19 +408,11 @@ function createTodoFromForm(form) {
 
 function initAddTodo() {
   const addBtn = document.getElementById("addTodoBtn");
-  const searchKeyword = document.getElementById("searchKeyword");
   const modal = document.getElementById("create-modal");
   const form = document.getElementById("create-form");
   const titleInput = document.getElementById("task-title");
+  const detailInput = document.getElementById("task-description");
   const noDates = document.getElementById("no-dates");
-
-  // 검색창에 글자를 쓰고 Enter → 바로 새 할 일 창 열기
-  searchKeyword?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.isComposing && searchKeyword.value.trim()) {
-      e.preventDefault();
-      openCreateModal(searchKeyword.value);
-    }
-  });
 
   addBtn?.addEventListener("click", () =>
     openCreateModal(searchKeyword?.value || ""),
@@ -442,7 +432,10 @@ function initAddTodo() {
     const counter = document.getElementById("title-length");
     if (counter) counter.textContent = String(titleInput.value.length);
   });
-
+  detailInput?.addEventListener("input", () => {
+    const counter = document.getElementById("description-length");
+    if (counter) counter.textContent = String(detailInput.value.length);
+  });
   noDates?.addEventListener("change", () => syncDateFields(noDates.checked));
 
   form?.addEventListener("submit", (e) => {
