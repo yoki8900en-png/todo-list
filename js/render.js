@@ -52,7 +52,12 @@ export function renderSummaryBar(allTodos, query) {
   if (doneEl) doneEl.textContent = String(doneCount);
 }
 
-export function renderColumns(visibleTodos) {
+// ★ 수진 추가 (1): allTodos / isFiltered 를 받아 "검색 결과 없음" 안내를 구분
+export function renderColumns(
+  visibleTodos,
+  allTodos = visibleTodos,
+  isFiltered = false,
+) {
   const inProgressList = document.querySelector(
     ".inProgress-section .todo-list",
   );
@@ -67,9 +72,25 @@ export function renderColumns(visibleTodos) {
     done: visibleTodos.filter((item) => item.status === "done"),
   };
 
-  fillColumn(inProgressList, grouped.inProgress, "진행 중", "inProgress");
-  fillColumn(todoList, grouped.todo, "진행 예정", "todo");
-  fillColumn(doneList, grouped.done, "완료", "done");
+  // 이 칸에 원래 할 일이 있는데 필터/검색 때문에 비었다면 true
+  const hiddenByFilter = (status) =>
+    isFiltered && allTodos.some((item) => item.status === status);
+
+  fillColumn(
+    inProgressList,
+    grouped.inProgress,
+    "진행 중",
+    "inProgress",
+    hiddenByFilter("inProgress"),
+  );
+  fillColumn(
+    todoList,
+    grouped.todo,
+    "진행 예정",
+    "todo",
+    hiddenByFilter("todo"),
+  );
+  fillColumn(doneList, grouped.done, "완료", "done", hiddenByFilter("done"));
 }
 
 const EMPTY_TEXT = {
@@ -107,11 +128,23 @@ function formatCardDate(item) {
     : `${created.getFullYear()}.${fmt(created)}`;
 }
 
-function fillColumn(listEl, items, statusLabel, currentStatus) {
+function fillColumn(
+  listEl,
+  items,
+  statusLabel,
+  currentStatus,
+  noResult = false,
+) {
   listEl.innerHTML = "";
 
   if (items.length === 0) {
-    const empty = EMPTY_TEXT[currentStatus];
+    const empty = noResult
+      ? {
+          title: "검색 결과가 없어요",
+          desc: "다른 검색어나 필터로 찾아보세요.",
+          hint: "필터 해제 버튼으로 조건을 한 번에 풀 수 있어요.",
+        }
+      : EMPTY_TEXT[currentStatus];
     const emptyLi = document.createElement("li");
     emptyLi.className = "empty-list";
 
