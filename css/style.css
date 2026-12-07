@@ -765,6 +765,9 @@ body:has(#white:checked) .sort-dir-label {
 .postit-actions .postit-status-select:hover {
   background-color: rgba(255, 255, 255, 0.7);
 }
+.postit-actions li .opt-button {
+  border: none;
+}
 
 /* 렌더링된 포스트잇의 중요도 글자 크기 (날짜와 같게) */
 .postit-priority {
@@ -1656,26 +1659,4 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 
 .postit {
   cursor: pointer;
-}
-.postit-priority {
-  display: flex;
-  align-items: center;
-  min-height: 24px;
-}
-@media (max-width: 450px) {
-  .todo-column,
-  .todo-list {
-    width: 100%;
-    min-width: 0;
-  }
-  .postit,
-  .empty-list {
-    width: min(397px, 100%);
-  }
-  .todo-tabs {
-    gap: 12px;
-  }
-  .todo-tab {
-    font-size: 17px;
-  }
 }

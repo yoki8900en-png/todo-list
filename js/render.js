@@ -194,17 +194,17 @@ function fillColumn(
 
     top.append(tag, closeBtn);
 
-    const info = document.createElement("div");
-    info.className = "postit-info";
+    // const info = document.createElement("div");
+    // info.className = "postit-info";
 
-    const dateText = document.createElement("span");
-    dateText.textContent = formatCardDate(item);
+    // const dateText = document.createElement("span");
+    // dateText.textContent = formatCardDate(item);
 
-    const priority = document.createElement("div");
-    priority.className = "postit-priority";
-    priority.textContent = PRIORITY_LABEL[item.priority] || "";
+    // const priority = document.createElement("div");
+    // priority.className = "postit-priority";
+    // priority.textContent = PRIORITY_LABEL[item.priority] || "";
 
-    info.append(dateText, priority);
+    // info.append(dateText, priority);
 
     const content = document.createElement("div");
     content.className = "postit-content";
@@ -333,18 +333,40 @@ function fillColumn(
     const postitStatusOptions = document.createElement("ul");
     postitStatusOptions.className = "postit-status-options";
 
-    const firstStatusOption = document.createElement("li");
-    firstStatusOption.textContent = "진행 중";
-    const secondStatusOption = document.createElement("li");
-    secondStatusOption.textContent = "진행 예정";
-    const thirdStatusOption = document.createElement("li");
-    thirdStatusOption.textContent = "완료";
+    const statusOptions = [
+      { value: "inProgress", text: "진행 중" },
+      { value: "todo", text: "진행 예정" },
+      { value: "done", text: "완료" },
+    ];
 
-    postitStatusOptions.append(
-      firstStatusOption,
-      secondStatusOption,
-      thirdStatusOption,
-    );
+    statusOptions.forEach(({ value, text }) => {
+      const option = document.createElement("li");
+
+      const optButton = document.createElement("button");
+      optButton.className = "opt-button";
+      optButton.type = "button";
+      optButton.dataset.status = value;
+      optButton.textContent = text;
+
+      if (value === currentStatus) {
+        optButton.setAttribute("aria-current", "true");
+      }
+
+      option.append(optButton);
+      postitStatusOptions.append(option);
+    });
+    // const firstStatusOption = document.createElement("li");
+    // firstStatusOption.textContent = "진행 중";
+    // const secondStatusOption = document.createElement("li");
+    // secondStatusOption.textContent = "진행 예정";
+    // const thirdStatusOption = document.createElement("li");
+    // thirdStatusOption.textContent = "완료";
+
+    // postitStatusOptions.append(
+    //   firstStatusOption,
+    //   secondStatusOption,
+    //   thirdStatusOption,
+    // );
 
     postitStatusWrapper.append(postitStatusDisplay, postitStatusOptions);
     // const select = document.createElement("select");
