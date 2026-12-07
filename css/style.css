@@ -1155,21 +1155,21 @@ body:has(#white:checked) footer {
 }
 .modal label:has(input[value="inProgress"]:checked) {
   border: 2px solid #d79b63;
-  background-color: #fca554;
+  background-color: #f9c3ae;
 }
 .modal label:has(input[value="todo"]) {
   background-color: #efe0a2;
 }
 .modal label:has(input[value="todo"]:checked) {
   border: 2px solid #d2b43c;
-  background-color: #f2d250;
+  background-color: #f5dd7f;
 }
 .modal label:has(input[value="done"]) {
   background-color: #d7dfc1;
 }
 .modal label:has(input[value="done"]:checked) {
   border: 2px solid #b3cb73;
-  background-color: #ccfb4c;
+  background-color: #bfe194;
 }
 
 .modal.is-open {
