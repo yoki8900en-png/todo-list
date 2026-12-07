@@ -765,6 +765,9 @@ body:has(#white:checked) .sort-dir-label {
 .postit-actions .postit-status-select:hover {
   background-color: rgba(255, 255, 255, 0.7);
 }
+.postit-actions li .opt-button {
+  border: none;
+}
 
 /* 렌더링된 포스트잇의 중요도 글자 크기 (날짜와 같게) */
 .postit-priority {

@@ -1,6 +1,6 @@
 //* 수진 (필터 ) */
 import { loadTodos, saveTodos } from "./storage.js";
-import { changeTodoStatus, deleteTodo } from "./todos.js";
+import { deleteTodo, updateTodoStatus } from "./todos.js";
 import {
   applyQuery,
   createFilterQuery,
@@ -209,6 +209,7 @@ function updateApp() {
 
   // 저장된 데이터가 있을 때만 보드를 동적 렌더링하고,
   // 초기 빈 상태일 때는 index.html의 샘플 카드를 유지합니다.
+  // 고칠 점 :
   if (todos.length > 0) {
     const isFiltered =
       filterQuery.keyword.trim() !== "" ||
@@ -330,14 +331,47 @@ function initEvents() {
     updateApp();
   });
 
-  todoContainer?.addEventListener("change", (e) => {
-    const select = e.target.closest('[data-action="status"]');
-    if (!select) return;
-    const card = select.closest("[data-id]");
+  // todoContainer?.addEventListener("change", (e) => {
+  //   const select = e.target.closest('[data-action="status"]');
+  //   if (!select) return;
+  //   const card = select.closest("[data-id]");
+  //   if (!card) return;
+
+  //   todos = changeTodoStatus(todos, card.dataset.id, select.value);
+  //   saveTodos(todos);
+  //   updateApp();
+  // });
+
+  //포스트잇 상태변경
+  todoContainer?.addEventListener("click", (e) => {
+    const option = e.target.closest(".postit-status-options [data-status]");
+
+    if (!option) return;
+
+    // 클릭한 포스트잇 찾기
+    const card = option.closest(".postit[data-id]");
+
     if (!card) return;
 
-    todos = changeTodoStatus(todos, card.dataset.id, select.value);
+    const id = card.dataset.id;
+    const nextStatus = option.dataset.status;
+
+    // 원본 데이터 변경
+    const updatedTodos = updateTodoStatus(todos, id, nextStatus);
+
+    // 드롭다운 닫기
+    const details = option.closest("details");
+    if (details) details.open = false;
+
+    // 동일한 상태를 선택했으면 종료
+    if (updatedTodos === todos) return;
+
+    todos = updatedTodos;
+
+    // 전체 데이터를 Local Storage에 저장
     saveTodos(todos);
+
+    // 포스트잇과 통계 다시 렌더링
     updateApp();
   });
 }
@@ -534,119 +568,4 @@ todoTabs.forEach((tab) => {
     // 선택한 섹션에 active 추가
     document.querySelector(`.${target}`).classList.add("active");
   });
-});
-
-// 포스트잇 상태 바꾸기
-// 상태 변경 이벤트
-document.addEventListener("click", (e) => {
-  // 드롭다운의 상태 항목을 클릭했는지 확인
-  const option = e.target.closest(".postit-status-options li");
-
-  if (!option) return;
-
-  // 선택한 상태
-  const selectedStatus = option.textContent.trim();
-
-  // 상태별 목록 선택자
-  const statusLists = {
-    "진행 예정": ".todo-section",
-    "진행 중": ".inProgress-section",
-    완료: ".done-section",
-  };
-
-  const targetSelector = statusLists[selectedStatus];
-
-  if (!targetSelector) return;
-
-  // 클릭한 드롭다운
-  const details = option.closest(".postit-status-wrapper");
-
-  // 포스트잇이 들어 있는 li 찾기
-  const li = details.closest("li");
-
-  if (!li) return;
-
-  // 이동할 ul 찾기
-  // 상태 클래스가 ul 자체에 있는 경우와
-  // 부모 요소에 있는 경우 모두 대응
-  const targetSection = document.querySelector(targetSelector);
-
-  const targetUl = targetSection.matches("ul")
-    ? targetSection
-    : targetSection.querySelector(".todo-list");
-
-  if (!targetUl) return;
-
-  // 포스트잇 내부 상태 텍스트 변경
-  const statusText = li.querySelector(".postit-status-txt");
-
-  if (statusText) {
-    statusText.textContent = selectedStatus;
-  }
-
-  // 포스트잇 이동
-  if (li.parentElement !== targetUl) {
-    targetUl.appendChild(li);
-  }
-
-  // 드롭다운 닫기
-  details.open = false;
-});
-
-//수정하기 버튼 이벤트
-let editingTodoId = null;
-
-document.addEventListener("click", (e) => {
-  const editButton = e.target.closest('[data-action="edit"]');
-
-  if (!editButton) return;
-
-  const li = editButton.closest("li");
-  editingTodoId = li?.dataset.id;
-
-  const modal = document.querySelector("#create-modal");
-
-  modal.querySelector(".eyebrow").textContent = "NOTE EDIT";
-  modal.querySelector(".modal-title").textContent = "할 일 수정";
-  modal.querySelector("#save-task").textContent = "수정하기";
-
-  modal.showModal();
-});
-
-form?.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const todo = createTodoFromForm(form);
-
-  if (!todo.title) {
-    titleInput.focus();
-    return;
-  }
-
-  const saveButton = document.querySelector("#save-task");
-
-  if (saveButton.textContent.trim() === "수정하기") {
-    // 수정하기 버튼이면 선택한 Todo 수정
-    todos = updateTodo(todos, editingTodoId, todo);
-  } else {
-    // 추가하기 버튼이면 새 Todo 생성
-    todos = [todo, ...todos];
-  }
-
-  saveTodos(todos);
-
-  filterQuery.keyword = "";
-  if (searchKeyword) searchKeyword.value = "";
-
-  closeCreateModal();
-
-  // 수정 모드 초기화
-  editingTodoId = null;
-
-  const modal = document.querySelector("#create-modal");
-  modal.querySelector(".eyebrow").textContent = "A NEW NOTE";
-  modal.querySelector(".modal-title").textContent = "새 할 일";
-  saveButton.textContent = "추가하기";
-
-  updateApp();
 });
