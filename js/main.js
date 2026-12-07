@@ -25,7 +25,7 @@ function getInitialTodos() {
     const initial = createTodo([], {
       title: "Todo List 시작하기",
       description:
-        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 115자)",
+        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 120자)",
       category: "첫방문",
       priority: "medium",
       status: "inProgress",
@@ -307,14 +307,14 @@ function initEvents() {
       updateApp();
     }
   });
-  // 정렬 드롭다운의 부모 details 요소 가져오기
-  const sortDetails = sortMenu?.closest("details");
-
-  // 정렬 드롭다운 외부 클릭 시 닫기
   document.addEventListener("click", (e) => {
-    if (sortDetails?.open && !sortDetails.contains(e.target)) {
-      sortDetails.open = false;
-    }
+    const openDropdowns = document.querySelectorAll("details[open]");
+
+    openDropdowns.forEach((dropdown) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.open = false;
+      }
+    });
   });
 
   if (sortAscCheckbox instanceof HTMLInputElement) {
@@ -706,16 +706,7 @@ function initAddTodo() {
     restoreFocus();
   }
 
-  searchKeyword?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.isComposing && searchKeyword.value.trim()) {
-      e.preventDefault();
-      openCreateModal(searchKeyword.value);
-    }
-  });
-
-  addBtn?.addEventListener("click", () =>
-    openCreateModal(searchKeyword?.value || ""),
-  );
+  addBtn?.addEventListener("click", () => openCreateModal(""));
   document.getElementById("detail-edit")?.addEventListener("click", () => {
     const detailModal = document.getElementById("detail-modal");
 
