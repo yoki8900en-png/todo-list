@@ -431,12 +431,15 @@ function createTodoFromForm(form) {
     status,
     priority: data.get("priority") || "high",
     startDate: noDates
-      ? ""
-      : document.getElementById("start-date")?.value || "",
-    dueDate: noDates ? "" : document.getElementById("due-date")?.value || "",
+      ? null
+      : document.getElementById("start-date")?.value || null,
+    dueDate: noDates
+      ? null
+      : document.getElementById("due-date")?.value || null,
+
     createdAt: now,
     updatedAt: now,
-    completedAt: status === "done" ? now : "",
+    completedAt: status === "done" ? now : null,
   };
 }
 

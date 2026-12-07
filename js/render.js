@@ -114,19 +114,6 @@ const EMPTY_TEXT = {
 const PRIORITY_LABEL = { high: "높음", medium: "보통", low: "낮음" };
 
 // 마감일이 있으면 "~ 12.10", 없으면 등록일(오늘이면 "오늘")
-function formatCardDate(item) {
-  const fmt = (d) =>
-    `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
-  if (item.dueDate) {
-    const due = new Date(item.dueDate);
-    if (!Number.isNaN(due.getTime())) return `~ ${fmt(due)}`;
-  }
-  const created = new Date(item.createdAt);
-  if (Number.isNaN(created.getTime())) return "";
-  return created.toDateString() === new Date().toDateString()
-    ? "오늘"
-    : `${created.getFullYear()}.${fmt(created)}`;
-}
 
 function fillColumn(
   listEl,
@@ -221,11 +208,11 @@ function fillColumn(
     info.className = "postit-info";
 
     const infoSpan = document.createElement("span");
-    console.log(item.id, item.periodEnd);
-    if (item.periodEnd === undefined) {
+    console.log(item.id, item.dueDate);
+    if (item.dueDate === "") {
       infoSpan.textContent = "완료기한: 없음";
     } else {
-      const targetDate = new Date(item.periodEnd);
+      const targetDate = new Date(item.dueDate);
 
       targetDate.setHours(0, 0, 0, 0);
       const today = new Date();

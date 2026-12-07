@@ -13,8 +13,8 @@ export function createTodo(todos, data) {
     category: data.category || "etc",
     priority: data.priority || "medium",
     status: "todo",
-    periodStart: null,
-    periodEnd: null,
+    startDate: null,
+    dueDate: null,
     createdAt: now,
     updatedAt: now,
     completedAt: null,
@@ -36,25 +36,12 @@ export function updateTodo(todos, id, patch) {
       description: (patch.description || "").trim(),
       category: patch.category ?? item.category,
       priority: patch.priority ?? item.priority,
-      periodStart: patch.periodStart ?? item.periodStart,
-      periodEnd: patch.periodEnd ?? item.periodEnd,
+      startDate: patch.startDate ?? item.startDate,
+      dueDate: patch.dueDate ?? item.dueDate,
       updatedAt: now,
     };
   });
 }
-
-// export function updateTodoStatus(todos, id, nextStatus) {
-//   const now = new Date().toISOString();
-//   return todos.map((item) => {
-//     if (item.id !== id) return item;
-//     return {
-//       ...item,
-//       status: nextStatus,
-//       updatedAt: now,
-//       completedAt: nextStatus === "done" ? now : null,
-//     };
-//   });
-// }
 export function updateTodoStatus(todos, id, nextStatus) {
   // 올바른 상태값인지 검사
   if (!["todo", "inProgress", "done"].includes(nextStatus)) {
