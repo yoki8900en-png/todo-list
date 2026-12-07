@@ -263,6 +263,15 @@ function initEvents() {
       updateApp();
     }
   });
+  // 정렬 드롭다운의 부모 details 요소 가져오기
+  const sortDetails = sortMenu?.closest("details");
+
+  // 정렬 드롭다운 외부 클릭 시 닫기
+  document.addEventListener("click", (e) => {
+    if (sortDetails?.open && !sortDetails.contains(e.target)) {
+      sortDetails.open = false;
+    }
+  });
 
   if (sortAscCheckbox instanceof HTMLInputElement) {
     filterQuery.sortDir = sortAscCheckbox.checked ? "asc" : "desc";
@@ -342,15 +351,89 @@ function initEvents() {
     updateApp();
     closeFilterModal();
   });
+  //x버튼 누를때 바로 삭제
+  // todoContainer?.addEventListener("click", (e) => {
+  //   const deleteBtn = e.target.closest('[data-action="delete"]');
+  //   if (!deleteBtn) return;
+  //   const card = deleteBtn.closest("[data-id]");
+  //   if (!card) return;
 
+  //   setTodos(deleteTodo(todos, card.dataset.id));
+  // });
+
+  // 삭제 버튼 눌렀을 때 삭제 모달 팝업
+
+  const deleteModal = document.getElementById("delete-modal");
+  const deleteTaskName = document.getElementById("delete-task-name");
+  const confirmDelete = document.getElementById("confirm-delete");
+
+  // 삭제할 할 일의 ID를 기억하는 변수
+  let deletingTodoId = null;
+  let previousOverflow = "";
+
+  // 포스트잇 X 버튼 클릭
   todoContainer?.addEventListener("click", (e) => {
     const deleteBtn = e.target.closest('[data-action="delete"]');
     if (!deleteBtn) return;
-    const card = deleteBtn.closest("[data-id]");
+
+    const card = deleteBtn.closest(".postit[data-id]");
     if (!card) return;
 
-    setTodos(deleteTodo(todos, card.dataset.id));
+    const targetTodo = todos.find((item) => item.id === card.dataset.id);
+    if (!targetTodo || deleteModal.open) return;
+
+    // 삭제할 데이터의 ID 기억
+    deletingTodoId = targetTodo.id;
+
+    // 삭제 모달에 할 일 제목 표시
+    deleteTaskName.textContent = targetTodo.title;
+
+    // 삭제 모달 열기
+    previousOverflow = document.body.style.overflow;
+    deleteModal.showModal();
+
+    // 배경 스크롤 방지
+    document.body.style.overflow = "hidden";
+
+    // 실수로 삭제하지 않도록 취소 버튼에 포커스
+    deleteModal.querySelector("[data-close]")?.focus();
   });
+
+  // 모달 내부의 삭제하기 버튼 클릭
+  confirmDelete?.addEventListener("click", () => {
+    if (!deletingTodoId) return;
+
+    const targetTodo = todos.find((item) => item.id === deletingTodoId);
+
+    if (!targetTodo) return;
+
+    // 실제 데이터 삭제 및 화면 갱신
+    setTodos(deleteTodo(todos, deletingTodoId));
+
+    // 삭제 모달 닫기
+    deleteModal.close();
+
+    // 삭제된 카드 대신 새 할 일 버튼으로 포커스 이동
+    document.getElementById("addTodoBtn")?.focus();
+
+    // 삭제 완료 메시지
+    showToast(`"${targetTodo.title}" 삭제됐어요`);
+  });
+
+  // 취소 버튼 또는 모달 바깥 클릭
+  deleteModal?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]") || e.target === deleteModal) {
+      deleteModal.close();
+    }
+  });
+
+  // 모달이 닫혔을 때 초기화 (ESC 포함)
+  deleteModal?.addEventListener("close", () => {
+    deletingTodoId = null;
+    document.body.style.overflow = previousOverflow;
+  });
+
+  // 삭제 모달 끝
 
   // 포스트잇 상태변경
   todoContainer?.addEventListener("click", (e) => {
