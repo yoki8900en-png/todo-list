@@ -30,7 +30,8 @@ export function renderSummaryBar(allTodos, query) {
   ).length;
   const doneCount = allTodos.filter((item) => item.status === "done").length;
 
-  const rate = total === 0 ? 0 : Math.round((doneCount / total) * 1000) / 10;
+  // 달성률 = 완료 ÷ 전체 (정수로 반올림). 전부 완료해야 100%
+  const rate = total === 0 ? 0 : Math.round((doneCount / total) * 100);
 
   const progressEl = document.getElementById("achievementProgress");
   const fillEl = document.getElementById("achievementFill");
@@ -49,18 +50,14 @@ export function renderSummaryBar(allTodos, query) {
   if (todoEl) todoEl.textContent = String(todoCount);
   if (progressCountEl) progressCountEl.textContent = String(inProgressCount);
   if (doneEl) doneEl.textContent = String(doneCount);
-
-  const badgeEl = document.getElementById("activeFilterBadge");
-  if (badgeEl && query) {
-    let activeCount = 0;
-    if (query.category !== "all") activeCount += 1;
-    if (query.priority !== "all") activeCount += 1;
-    badgeEl.textContent = String(activeCount);
-    badgeEl.hidden = activeCount === 0;
-  }
 }
 
-export function renderColumns(visibleTodos) {
+// ★ 수진 추가 (1): allTodos / isFiltered 를 받아 "검색 결과 없음" 안내를 구분
+export function renderColumns(
+  visibleTodos,
+  allTodos = visibleTodos,
+  isFiltered = false,
+) {
   const inProgressList = document.querySelector(
     ".inProgress-section .todo-list",
   );
@@ -75,25 +72,92 @@ export function renderColumns(visibleTodos) {
     done: visibleTodos.filter((item) => item.status === "done"),
   };
 
-  fillColumn(inProgressList, grouped.inProgress, "진행 중", "inProgress");
-  fillColumn(todoList, grouped.todo, "진행 예정", "todo");
-  fillColumn(doneList, grouped.done, "완료", "done");
+  // 이 칸에 원래 할 일이 있는데 필터/검색 때문에 비었다면 true
+  const hiddenByFilter = (status) =>
+    isFiltered && allTodos.some((item) => item.status === status);
+
+  fillColumn(
+    inProgressList,
+    grouped.inProgress,
+    "진행 중",
+    "inProgress",
+    hiddenByFilter("inProgress"),
+  );
+  fillColumn(
+    todoList,
+    grouped.todo,
+    "진행 예정",
+    "todo",
+    hiddenByFilter("todo"),
+  );
+  fillColumn(doneList, grouped.done, "완료", "done", hiddenByFilter("done"));
 }
 
-function fillColumn(listEl, items, statusLabel, currentStatus) {
+const EMPTY_TEXT = {
+  inProgress: {
+    title: "진행 중인 일이 없어요",
+    desc: "중요도가 높은 것부터 시작해 보세요.",
+    hint: "진행 상태를 진행 중으로 선택하면 이곳에 표시돼요.",
+  },
+  todo: {
+    title: "아직 예정된 일이 없어요",
+    desc: "새로운 계획을 천천히 적어보세요.",
+    hint: "진행 상태를 '진행 예정'으로 바꾸면 이곳에 표시돼요.",
+  },
+  done: {
+    title: "완료한 일이 없어요",
+    desc: "작은 일 하나부터 완료해볼까요?",
+    hint: "진행 상태를 완료로 바꾸면 이곳에 표시돼요.",
+  },
+};
+
+const PRIORITY_LABEL = { high: "높음", medium: "보통", low: "낮음" };
+
+// 마감일이 있으면 "~ 12.10", 없으면 등록일(오늘이면 "오늘")
+function formatCardDate(item) {
+  const fmt = (d) =>
+    `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  if (item.dueDate) {
+    const due = new Date(item.dueDate);
+    if (!Number.isNaN(due.getTime())) return `~ ${fmt(due)}`;
+  }
+  const created = new Date(item.createdAt);
+  if (Number.isNaN(created.getTime())) return "";
+  return created.toDateString() === new Date().toDateString()
+    ? "오늘"
+    : `${created.getFullYear()}.${fmt(created)}`;
+}
+
+function fillColumn(
+  listEl,
+  items,
+  statusLabel,
+  currentStatus,
+  noResult = false,
+) {
   listEl.innerHTML = "";
 
   if (items.length === 0) {
+    const empty = noResult
+      ? {
+          title: "검색 결과가 없어요",
+          desc: "다른 검색어나 필터로 찾아보세요.",
+          hint: "필터 해제 버튼으로 조건을 한 번에 풀 수 있어요.",
+        }
+      : EMPTY_TEXT[currentStatus];
     const emptyLi = document.createElement("li");
-    emptyLi.className = "none-box";
+    emptyLi.className = "empty-list";
 
     const h3 = document.createElement("h3");
-    h3.textContent = `아직 ${statusLabel} 일이 없어요`;
+    h3.textContent = empty.title;
 
     const p = document.createElement("p");
-    p.textContent = "새로운 할 일을 추가하거나 상태를 변경해 보세요.";
+    p.textContent = empty.desc;
 
-    emptyLi.append(h3, p);
+    const span = document.createElement("span");
+    span.textContent = empty.hint;
+
+    emptyLi.append(h3, p, span);
     listEl.append(emptyLi);
     return;
   }
@@ -129,6 +193,18 @@ function fillColumn(listEl, items, statusLabel, currentStatus) {
                   </svg>`;
 
     top.append(tag, closeBtn);
+
+    const info = document.createElement("div");
+    info.className = "postit-info";
+
+    const dateText = document.createElement("span");
+    dateText.textContent = formatCardDate(item);
+
+    const priority = document.createElement("div");
+    priority.className = "postit-priority";
+    priority.textContent = PRIORITY_LABEL[item.priority] || "";
+
+    info.append(dateText, priority);
 
     const content = document.createElement("div");
     content.className = "postit-content";

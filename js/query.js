@@ -44,10 +44,14 @@ export function applyQuery(todos, query) {
   const statuses = query.statuses || [];
 
   const filtered = todos.filter((item) => {
-    const matchKeyword =
-      !kw ||
-      (item.title && item.title.toLowerCase().includes(kw)) ||
-      (item.description && item.description.toLowerCase().includes(kw));
+    // ★ 수진 추가 (5): "#업무"처럼 #로 시작하면 카테고리(태그)로 검색
+    const isTagSearch = kw.startsWith("#");
+    const tagKw = isTagSearch ? kw.slice(1).trim() : "";
+    const matchKeyword = isTagSearch
+      ? !tagKw || (item.category && item.category.toLowerCase().includes(tagKw))
+      : !kw ||
+        (item.title && item.title.toLowerCase().includes(kw)) ||
+        (item.description && item.description.toLowerCase().includes(kw));
 
     const matchCategory =
       !query.category ||
