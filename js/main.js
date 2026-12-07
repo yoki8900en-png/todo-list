@@ -1,6 +1,6 @@
 //* 수진 (필터 ) */
 import { loadTodos, saveTodos } from "./storage.js";
-import { deleteTodo, updateTodo, updateTodoStatus } from "./todos.js";
+import { createTodo, deleteTodo, updateTodo } from "./todos.js";
 import {
   applyQuery,
   createFilterQuery,
@@ -19,15 +19,35 @@ const STATUS_ALIAS = {
 };
 const STATUS_LABEL = { todo: "진행 예정", inProgress: "진행 중", done: "완료" };
 
-function normalizeTodos(list) {
-  return list.map((item) => {
-    const mapped = STATUS_ALIAS[item.status] || item.status;
-    const valid = ["todo", "inProgress", "done"].includes(mapped);
-    return { ...item, status: valid ? mapped : "todo" };
+function getInitialTodos() {
+  const saved = loadTodos();
+  if (saved === null) {
+    const initial = createTodo([], {
+      title: "Todo List 시작하기",
+      description:
+        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 115자)",
+      category: "첫방문",
+      priority: "medium",
+      status: "inProgress",
+    });
+    saveTodos(initial);
+    return initial;
+  }
+
+  // 이전버전의 상태와 날짜필드를 읽을 때 한번만 사용
+  return saved.map(({ periodStart, periodEnd, ...item }) => {
+    const status = STATUS_ALIAS[item.status] || item.status;
+    const { startDate = periodStart ?? null, dueDate = periodEnd ?? null } =
+      item;
+    return {
+      ...item,
+      status: Object.hasOwn(STATUS_LABEL, status) ? status : "todo",
+      startDate,
+      dueDate,
+    };
   });
 }
-
-let todos = normalizeTodos(loadTodos());
+let todos = getInitialTodos();
 const filterQuery = createFilterQuery();
 let editingTodoId = null;
 
@@ -219,6 +239,12 @@ function updateApp() {
   }
 }
 
+function setTodos(nextTodos) {
+  todos = nextTodos;
+  saveTodos(todos);
+  updateApp();
+}
+
 function initEvents() {
   const sortMenu = document.getElementById("sortMenu");
   const sortAscCheckbox = document.getElementById("sortAsc");
@@ -327,9 +353,7 @@ function initEvents() {
     const card = deleteBtn.closest("[data-id]");
     if (!card) return;
 
-    todos = deleteTodo(todos, card.dataset.id);
-    saveTodos(todos);
-    updateApp();
+    setTodos(deleteTodo(todos, card.dataset.id));
   });
 
   // 포스트잇 상태변경
@@ -343,16 +367,12 @@ function initEvents() {
     const id = card.dataset.id;
     const nextStatus = option.dataset.status;
 
-    const updatedTodos = updateTodoStatus(todos, id, nextStatus);
-
     const details = option.closest("details");
     if (details) details.open = false;
 
-    if (updatedTodos === todos) return;
+    if (option.getAttribute("aria-current") === "true") return;
 
-    todos = updatedTodos;
-    saveTodos(todos);
-    updateApp();
+    setTodos(updateTodo(todos, id, { status: nextStatus }));
   });
 }
 
@@ -367,37 +387,19 @@ function syncDateFields(noDates) {
   if (wrap) wrap.hidden = noDates;
 }
 
-function createTodoFromForm(form) {
+function readTodoForm(form) {
   const data = new FormData(form);
-  const noDates = document.getElementById("no-dates")?.checked !== false;
-  const now = new Date().toISOString();
-  const status = data.get("status") || "todo";
-
   return {
-    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-    title: String(data.get("title") || "").trim(),
-    description: String(data.get("description") || "").trim(),
-    category: String(data.get("category") || "")
+    title: data.get("title").trim(),
+    description: data.get("description").trim(),
+    category: data
+      .get("category")
       .trim()
       .replace(/^#+\s*/, ""),
-    status,
-    priority: data.get("priority") || "high",
-    periodStart: noDates
-      ? null
-      : document.getElementById("start-date")?.value || null,
-    periodEnd: noDates
-      ? null
-      : document.getElementById("due-date")?.value || null,
-    startDate: noDates
-      ? null
-      : document.getElementById("start-date")?.value || null,
-    dueDate: noDates
-      ? null
-      : document.getElementById("due-date")?.value || null,
-
-    createdAt: now,
-    updatedAt: now,
-    completedAt: status === "done" ? now : null,
+    status: data.get("status"),
+    priority: data.get("priority"),
+    startDate: data.get("startDate"),
+    dueDate: data.get("dueDate"),
   };
 }
 
@@ -488,15 +490,14 @@ function initAddTodo() {
     );
     if (statusRadio) statusRadio.checked = true;
 
-    const endDateVal = todo.periodEnd || todo.dueDate || "";
-    const hasDates = Boolean(todo.periodStart || todo.startDate || endDateVal);
+    const hasDates = Boolean(todo.startDate || todo.dueDate);
     if (noDates) noDates.checked = !hasDates;
     syncDateFields(!hasDates);
 
     const startInput = document.getElementById("start-date");
     const dueInput = document.getElementById("due-date");
-    if (startInput) startInput.value = todo.periodStart || todo.startDate || "";
-    if (dueInput) dueInput.value = endDateVal;
+    if (startInput) startInput.value = todo.startDate || "";
+    if (dueInput) dueInput.value = todo.dueDate || "";
 
     rememberOpener();
     modal.classList.add("is-open");
@@ -558,29 +559,27 @@ function initAddTodo() {
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const draft = createTodoFromForm(form);
+
+    const draft = readTodoForm(form);
     if (!draft.title) {
       titleInput.focus();
       return;
     }
 
     if (editingTodoId) {
-      todos = updateTodo(todos, editingTodoId, draft);
-      saveTodos(todos);
+      setTodos(updateTodo(todos, editingTodoId, draft));
       closeCreateModal();
-      updateApp();
       showToast(`"${draft.title}" 수정됐어요`);
       return;
     }
 
-    todos = [draft, ...todos];
-    saveTodos(todos);
+    saveTodos(createTodo(todos, draft));
 
     filterQuery.keyword = "";
     if (searchKeyword) searchKeyword.value = "";
 
     closeCreateModal();
-    updateApp();
+    setTodos(createTodo(todos, draft));
 
     const where = STATUS_LABEL[draft.status] || "진행 예정";
     showToast(`"${draft.title}" 추가됐어요 · ${where} 칸에서 확인하세요`);
@@ -593,36 +592,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initEvents();
   initAddTodo();
   updateApp();
-  saveTodos(todos);
+  saveTodos();
 });
-//* 수진 (필터 ) */
-
-/* 수현 (바디 상단 ) 시작 */
-function updateCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  const weekdays = [
-    "일요일",
-    "월요일",
-    "화요일",
-    "수요일",
-    "목요일",
-    "금요일",
-    "토요일",
-  ];
-  const weekday = weekdays[today.getDay()];
-
-  document.getElementById("currentYear").textContent = year;
-  document.getElementById("currentMonth").textContent = month;
-  document.getElementById("currentDay").textContent = day;
-  document.getElementById("currentWeekday").textContent = weekday;
-}
-
-updateCurrentDate();
-/* 수현 (바디 상단 ) 끝 */
-
 // 김어진 - 포스트잇 목록
 const todoTabs = document.querySelectorAll(".todo-tab");
 const todoColumns = document.querySelectorAll(".todo-column");
@@ -641,54 +612,4 @@ todoTabs.forEach((tab) => {
     });
     document.querySelector(`.${target}`).classList.add("active");
   });
-});
-
-// 포스트잇 상태 바꾸기 (UI 이동 + 데이터 저장 통합)
-document.addEventListener("click", (e) => {
-  const option = e.target.closest(".postit-status-options li");
-  if (!option) return;
-
-  const selectedStatus = option.textContent.trim();
-  const statusLists = {
-    "진행 예정": ".todo-section",
-    "진행 중": ".inProgress-section",
-    완료: ".done-section",
-  };
-  const statusMap = {
-    "진행 예정": "todo",
-    "진행 중": "inProgress",
-    완료: "done",
-  };
-
-  const targetSelector = statusLists[selectedStatus];
-  if (!targetSelector) return;
-
-  const details = option.closest(".postit-status-wrapper");
-  const li = details?.closest("li");
-  if (!li) return;
-
-  const targetSection = document.querySelector(targetSelector);
-  const targetUl = targetSection?.matches("ul")
-    ? targetSection
-    : targetSection?.querySelector(".todo-list");
-  if (!targetUl) return;
-
-  const statusText = li.querySelector(".postit-status-txt");
-  if (statusText) {
-    statusText.textContent = selectedStatus;
-  }
-
-  if (li.parentElement !== targetUl) {
-    targetUl.appendChild(li);
-  }
-
-  if (details) details.open = false;
-
-  const nextStatus = option.dataset.status || statusMap[selectedStatus];
-  const todoId = li.dataset.id;
-  if (todoId && nextStatus) {
-    todos = updateTodoStatus(todos, todoId, nextStatus);
-    saveTodos(todos);
-    updateApp();
-  }
 });
