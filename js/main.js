@@ -230,13 +230,9 @@ function updateApp() {
   saveView();
 
   // 저장된 데이터가 있을 때만 보드를 동적 렌더링하고,
-  // 초기 빈 상태일 때는 index.html의 샘플 카드를 유지합니다.
-  if (todos.length > 0) {
-    const isFiltered =
-      filterQuery.keyword.trim() !== "" ||
-      getActiveFilterCount(filterQuery) > 0;
-    renderColumns(visibleTodos, todos, isFiltered);
-  }
+  const isFiltered =
+    filterQuery.keyword.trim() !== "" || getActiveFilterCount(filterQuery) > 0;
+  renderColumns(visibleTodos, todos, isFiltered);
 }
 
 function setTodos(nextTodos) {
