@@ -9,7 +9,23 @@ import {
 } from "./query.js";
 import { renderColumns, renderSummaryBar, renderTodayDate } from "./render.js";
 
-let todos = loadTodos();
+// 예전에 저장된 상태값(upcoming 등)이 있어도 보드에서 사라지지 않게 정리
+const STATUS_ALIAS = {
+  upcoming: "todo",
+  scheduled: "todo",
+  "in-progress": "inProgress",
+  ongoing: "inProgress",
+  completed: "done",
+};
+function normalizeTodos(list) {
+  return list.map((item) => {
+    const mapped = STATUS_ALIAS[item.status] || item.status;
+    const valid = ["todo", "inProgress", "done"].includes(mapped);
+    return { ...item, status: valid ? mapped : "todo" };
+  });
+}
+
+let todos = normalizeTodos(loadTodos());
 const filterQuery = createFilterQuery();
 
 function syncFilterBadge() {
@@ -235,7 +251,7 @@ function createTodoFromForm(form) {
   const data = new FormData(form);
   const noDates = document.getElementById("no-dates")?.checked !== false;
   const now = new Date().toISOString();
-  const status = data.get("status") || "upcoming";
+  const status = data.get("status") || "todo";
 
   return {
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),

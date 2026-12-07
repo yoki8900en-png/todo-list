@@ -30,7 +30,8 @@ export function renderSummaryBar(allTodos, query) {
   ).length;
   const doneCount = allTodos.filter((item) => item.status === "done").length;
 
-  const rate = total === 0 ? 0 : Math.round((doneCount / total) * 1000) / 10;
+  // 달성률 = 완료 ÷ 전체 (정수로 반올림). 전부 완료해야 100%
+  const rate = total === 0 ? 0 : Math.round((doneCount / total) * 100);
 
   const progressEl = document.getElementById("achievementProgress");
   const fillEl = document.getElementById("achievementFill");
@@ -49,15 +50,6 @@ export function renderSummaryBar(allTodos, query) {
   if (todoEl) todoEl.textContent = String(todoCount);
   if (progressCountEl) progressCountEl.textContent = String(inProgressCount);
   if (doneEl) doneEl.textContent = String(doneCount);
-
-  const badgeEl = document.getElementById("activeFilterBadge");
-  if (badgeEl && query) {
-    let activeCount = 0;
-    if (query.category !== "all") activeCount += 1;
-    if (query.priority !== "all") activeCount += 1;
-    badgeEl.textContent = String(activeCount);
-    badgeEl.hidden = activeCount === 0;
-  }
 }
 
 export function renderColumns(visibleTodos) {
@@ -80,20 +72,59 @@ export function renderColumns(visibleTodos) {
   fillColumn(doneList, grouped.done, "완료", "done");
 }
 
+const EMPTY_TEXT = {
+  inProgress: {
+    title: "진행 중인 일이 없어요",
+    desc: "중요도가 높은 것부터 시작해 보세요.",
+    hint: "진행 상태를 진행 중으로 선택하면 이곳에 표시돼요.",
+  },
+  todo: {
+    title: "아직 예정된 일이 없어요",
+    desc: "새로운 계획을 천천히 적어보세요.",
+    hint: "진행 상태를 '진행 예정'으로 바꾸면 이곳에 표시돼요.",
+  },
+  done: {
+    title: "완료한 일이 없어요",
+    desc: "작은 일 하나부터 완료해볼까요?",
+    hint: "진행 상태를 완료로 바꾸면 이곳에 표시돼요.",
+  },
+};
+
+const PRIORITY_LABEL = { high: "높음", medium: "보통", low: "낮음" };
+
+// 마감일이 있으면 "~ 12.10", 없으면 등록일(오늘이면 "오늘")
+function formatCardDate(item) {
+  const fmt = (d) =>
+    `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  if (item.dueDate) {
+    const due = new Date(item.dueDate);
+    if (!Number.isNaN(due.getTime())) return `~ ${fmt(due)}`;
+  }
+  const created = new Date(item.createdAt);
+  if (Number.isNaN(created.getTime())) return "";
+  return created.toDateString() === new Date().toDateString()
+    ? "오늘"
+    : `${created.getFullYear()}.${fmt(created)}`;
+}
+
 function fillColumn(listEl, items, statusLabel, currentStatus) {
   listEl.innerHTML = "";
 
   if (items.length === 0) {
+    const empty = EMPTY_TEXT[currentStatus];
     const emptyLi = document.createElement("li");
-    emptyLi.className = "none-box";
+    emptyLi.className = "empty-list";
 
     const h3 = document.createElement("h3");
-    h3.textContent = `아직 ${statusLabel} 일이 없어요`;
+    h3.textContent = empty.title;
 
     const p = document.createElement("p");
-    p.textContent = "새로운 할 일을 추가하거나 상태를 변경해 보세요.";
+    p.textContent = empty.desc;
 
-    emptyLi.append(h3, p);
+    const span = document.createElement("span");
+    span.textContent = empty.hint;
+
+    emptyLi.append(h3, p, span);
     listEl.append(emptyLi);
     return;
   }
@@ -119,16 +150,28 @@ function fillColumn(listEl, items, statusLabel, currentStatus) {
 
     top.append(tag, closeBtn);
 
+    const info = document.createElement("div");
+    info.className = "postit-info";
+
+    const dateText = document.createElement("span");
+    dateText.textContent = formatCardDate(item);
+
+    const priority = document.createElement("div");
+    priority.className = "postit-priority";
+    priority.textContent = PRIORITY_LABEL[item.priority] || "";
+
+    info.append(dateText, priority);
+
     const content = document.createElement("div");
     content.className = "postit-content";
 
-    const h4 = document.createElement("h4");
-    h4.textContent = item.title;
+    const h3 = document.createElement("h3");
+    h3.textContent = item.title;
 
     const desc = document.createElement("p");
     desc.textContent = item.description || "";
 
-    content.append(h4, desc);
+    content.append(h3, desc);
 
     const bottom = document.createElement("div");
     bottom.className = "postit-bottom";
@@ -165,7 +208,7 @@ function fillColumn(listEl, items, statusLabel, currentStatus) {
     actions.append(editBtn, select);
     bottom.append(statusBadge, actions);
 
-    li.append(top, content, bottom);
+    li.append(top, content, info, bottom);
     listEl.append(li);
   });
 }
