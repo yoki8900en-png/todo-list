@@ -1371,6 +1371,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 2px 4px 10px rgba(80, 55, 35, 0.2);
+  cursor: pointer;
 }
 
 /* 완료 목록에 있는 포스트잇의 제목에 줄긋기 */
@@ -1653,29 +1654,3 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
 }
 /* 김어진 메인 끝 (포스트잇) */
-
-.postit {
-  cursor: pointer;
-}
-.postit-priority {
-  display: flex;
-  align-items: center;
-  min-height: 24px;
-}
-@media (max-width: 450px) {
-  .todo-column,
-  .todo-list {
-    width: 100%;
-    min-width: 0;
-  }
-  .postit,
-  .empty-list {
-    width: min(397px, 100%);
-  }
-  .todo-tabs {
-    gap: 12px;
-  }
-  .todo-tab {
-    font-size: 17px;
-  }
-}
