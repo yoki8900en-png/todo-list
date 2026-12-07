@@ -1,4 +1,4 @@
-//* 수진 (필터 ) *//
+//* 수진 (필터 ) */
 const STORAGE_KEY = "little_notes_todos_v1";
 
 export function generateTodoId() {
@@ -16,7 +16,8 @@ export function loadTodos() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item) => item && typeof item === "object");
   } catch (error) {
     console.warn("LocalStorage 불러오기 오류:", error);
     return [];
@@ -25,9 +26,21 @@ export function loadTodos() {
 
 export function saveTodos(todos) {
   try {
+    if (!Array.isArray(todos)) {
+      console.warn("LocalStorage 저장 오류: 배열 형태가 아닙니다.");
+      return;
+    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
   } catch (error) {
     console.warn("LocalStorage 저장 오류:", error);
+  }
+}
+
+export function clearTodos() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.warn("LocalStorage 삭제 오류:", error);
   }
 }
 //* 수진 (필터 ) */
