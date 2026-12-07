@@ -715,6 +715,7 @@ body:has(#white:checked) .sort-dir-label {
   font-size: 13px;
 }
 .modal-title {
+  color: var(--font-color-base);
   font-size: 24px;
   font-weight: 500;
 }
@@ -790,6 +791,7 @@ body:has(#white:checked) .form-body {
 .field > span,
 .field legend,
 .field-heading {
+  color: var(--font-color-base);
   font-size: 13px;
   font-weight: 700;
 }
@@ -945,29 +947,6 @@ body:has(#white:checked) .date-fields input[type="date"] {
 }
 /* 삭제 모달 끝 */
 
-/* 상태 모달 시작 */
-#status-modal {
-  width: 300px;
-}
-
-#status-modal label {
-  padding: 15px;
-  border-radius: 3px;
-}
-
-#status-modal input {
-  display: flex;
-  justify-content: space-between;
-}
-
-#status-modal .btn-primary {
-  height: 45px;
-  border-radius: 3px;
-  background-color: var(--button-color-primary);
-  color: var(--button-font-color-primariy);
-}
-/* 상태 모달 끝 */
-
 /* ===== 필터 팝업: 화면 정중앙 (Figma 빈티지 필터 팝업) ===== */
 
 #filter-modal select {
@@ -995,6 +974,8 @@ body:has(#white:checked) .date-fields input[type="date"] {
 .priority-row label:has(input:checked) {
   background: #606744;
   border-color: #606744;
+}
+.priority-row label:has(input:checked) span {
   color: var(--button-font-color-primariy);
 }
 /* 화이트 테마 */
@@ -1043,18 +1024,21 @@ body:has(#white:checked) footer {
 }
 .modal label:has(input[value="inProgress"]:checked) {
   border: 2px solid #d79b63;
+  background-color: #fca554;
 }
 .modal label:has(input[value="todo"]) {
   background-color: #efe0a2;
 }
 .modal label:has(input[value="todo"]:checked) {
   border: 2px solid #d2b43c;
+  background-color: #f2d250;
 }
 .modal label:has(input[value="done"]) {
   background-color: #d7dfc1;
 }
 .modal label:has(input[value="done"]:checked) {
   border: 2px solid #b3cb73;
+  background-color: #ccfb4c;
 }
 
 .modal.is-open {
@@ -1081,6 +1065,19 @@ body:has(#white:checked) footer {
 }
 dialog.modal::backdrop {
   background: rgba(45, 42, 34, 0.35);
+}
+
+dialog.modal[open] {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2px 34px 2px 2px;
+  width: min(500px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+}
+dialog.modal[open] > .modal-panel {
+  padding: 24px;
+  gap: 15px;
 }
 /* 용현 (모달 끝)*/
 /* 용현(푸터) */
@@ -1530,3 +1527,29 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
 }
 /* 김어진 메인 끝 (포스트잇) */
+
+.postit {
+  cursor: pointer;
+}
+.postit-priority {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+@media (max-width: 450px) {
+  .todo-column,
+  .todo-list {
+    width: 100%;
+    min-width: 0;
+  }
+  .postit,
+  .empty-list {
+    width: min(397px, 100%);
+  }
+  .todo-tabs {
+    gap: 12px;
+  }
+  .todo-tab {
+    font-size: 17px;
+  }
+}
