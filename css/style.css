@@ -1194,6 +1194,9 @@ body:has(#white:checked) footer {
   background: var(--paper, #f3ebd5);
   border-radius: 2px 34px 2px 2px;
 }
+dialog.modal {
+  border: none;
+}
 dialog.modal::backdrop {
   background: rgba(45, 42, 34, 0.35);
 }
