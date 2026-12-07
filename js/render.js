@@ -192,11 +192,12 @@ function fillColumn(
     info.className = "postit-info";
 
     const infoSpan = document.createElement("span");
-    const endDateValue = item.periodEnd || item.dueDate || "";
-    if (!endDateValue) {
+    console.log(item.id, item.dueDate);
+    if (item.dueDate === "") {
       infoSpan.textContent = "완료기한: 없음";
     } else {
-      const targetDate = new Date(endDateValue);
+      const targetDate = new Date(item.dueDate);
+
       targetDate.setHours(0, 0, 0, 0);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
