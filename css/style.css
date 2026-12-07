@@ -360,6 +360,7 @@ body:has(#white:checked) {
   overflow: hidden;
   display: flex;
   align-items: center;
+  background: rgb(226, 226, 226);
 }
 .achievement-fill {
   position: absolute;
@@ -401,6 +402,7 @@ body:has(#white:checked) {
   color: var(--font-color-base);
   font-size: 0.82rem;
 }
+
 .count-item strong {
   color: var(--font-color-base);
   font-weight: 700;
@@ -632,6 +634,9 @@ body:has(#white:checked) .achievement-value,
 body:has(#white:checked) .count-items,
 body:has(#white:checked) .count-item strong {
   color: var(--font-color-base);
+}
+body:has(#white:checked) .achievement-gauge {
+  background: rgba(0, 0, 0, 0.1);
 }
 body:has(#white:checked) .sort-text-btn {
   color: var(--font-color-light);
