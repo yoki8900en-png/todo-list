@@ -14,7 +14,7 @@ export function generateTodoId() {
 export function loadTodos() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
+    if (raw === null) return null;
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((item) => item && typeof item === "object");

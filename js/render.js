@@ -193,10 +193,13 @@ function fillColumn(
 
     const infoSpan = document.createElement("span");
     console.log(item.id, item.dueDate);
-    if (item.dueDate === "") {
+    if (!item.dueDate) {
       infoSpan.textContent = "완료기한: 없음";
     } else {
-      const targetDate = new Date(item.dueDate);
+      // 날짜만 입력한 경우 자정으로 해석
+      const targetDate = new Date(
+        item.dueDate.length === 10 ? item.dueDate + "T00:00:00" : item.dueDate,
+      );
 
       targetDate.setHours(0, 0, 0, 0);
       const today = new Date();
@@ -329,18 +332,6 @@ function fillColumn(
       option.append(optButton);
       postitStatusOptions.append(option);
     });
-    // const firstStatusOption = document.createElement("li");
-    // firstStatusOption.textContent = "진행 중";
-    // const secondStatusOption = document.createElement("li");
-    // secondStatusOption.textContent = "진행 예정";
-    // const thirdStatusOption = document.createElement("li");
-    // thirdStatusOption.textContent = "완료";
-
-    // postitStatusOptions.append(
-    //   firstStatusOption,
-    //   secondStatusOption,
-    //   thirdStatusOption,
-    // );
 
     postitStatusWrapper.append(postitStatusDisplay, postitStatusOptions);
 
