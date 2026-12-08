@@ -16,7 +16,7 @@ export function createTodo(todos, data) {
     startDate: data.startDate || null,
     dueDate: data.dueDate || null,
     createdAt: now,
-    updatedAt: now,
+    updatedAt: null,
     completedAt: status === "done" ? now : null,
   };
 
