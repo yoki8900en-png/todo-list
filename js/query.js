@@ -10,7 +10,7 @@ export function createFilterQuery() {
     keyword: "",
     category: "all",
     priorities: [], // ["high", "medium", "low"]
-    statuses: [], // ["in-progress", "upcoming", "done"]
+    statuses: [], // ["inProgress", "todo", "done"]
     sortBy: "createdAt",
     sortDir: "desc", // "desc" | "asc"
   };
