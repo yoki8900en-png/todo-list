@@ -901,7 +901,28 @@ body:has(#white:checked) .sort-dir-label {
   background: #95523f;
   color: var(--button-font-color-primariy);
 }
+/* 모달이 열렸을때 뒷 화면 스크롤 락 */
+body:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+dialog.modal {
+  border: none;
+}
+dialog.modal::backdrop {
+  background: rgba(45, 42, 34, 0.35);
+}
 
+dialog.modal[open] {
+  margin: auto;
+  overflow-y: auto;
+  border-radius: 2px 34px 2px 2px;
+  width: min(500px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+}
+dialog.modal[open] > .modal-panel {
+  padding: 24px;
+  gap: 15px;
+}
 /* 새 할일, 할일 수정 모달 */
 
 .form-body {
@@ -1187,47 +1208,6 @@ body:has(#white:checked) footer {
   background-color: #bfe194;
 }
 
-.modal.is-open {
-  position: fixed;
-  inset: 0;
-  transform: none; /* 기존 translate(-50%,-50%) 제거 */
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100vw;
-  max-width: none; /* .modal 의 max-width 때문에 왼쪽에 치우치던 문제 */
-  height: 100vh;
-  max-height: none;
-  background: rgba(45, 42, 34, 0.35);
-  overflow: hidden;
-}
-.modal.is-open .modal-panel {
-  padding: 24px;
-  gap: 15px;
-  width: 500px;
-  background: var(--paper, #f3ebd5);
-  border-radius: 2px 34px 2px 2px;
-}
-dialog.modal {
-  border: none;
-}
-dialog.modal::backdrop {
-  background: rgba(45, 42, 34, 0.35);
-}
-
-dialog.modal[open] {
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 2px 34px 2px 2px;
-  width: min(500px, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-}
-dialog.modal[open] > .modal-panel {
-  padding: 24px;
-  gap: 15px;
-}
 /* 용현 (모달 끝)*/
 /* 용현(푸터) */
 footer {
@@ -1268,9 +1248,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   background-color: #e7eef3;
 }
 @media (max-width: 767px) {
-  .modal.is-open .modal-panel {
-    width: 300px;
-  }
   #theme-switch {
     position: relative;
     bottom: 0;

@@ -72,6 +72,38 @@ export function renderColumns(
     done: visibleTodos.filter((item) => item.status === "done"),
   };
 
+  const columnLabels = [
+    {
+      className: "inProgress-section",
+      label: "진행 중",
+      count: grouped.inProgress.length,
+    },
+    {
+      className: "todo-section",
+      label: "진행 예정",
+      count: grouped.todo.length,
+    },
+    {
+      className: "done-section",
+      label: "완료",
+      count: grouped.done.length,
+    },
+  ];
+
+  columnLabels.forEach(({ className, label, count }) => {
+    const heading = document.querySelector(`.${className} h2`);
+
+    const tab = document.querySelector(`.todo-tab[data-target="${className}"]`);
+
+    if (heading) {
+      heading.textContent = `${label} (${count})`;
+    }
+
+    if (tab) {
+      tab.textContent = `${label} (${count})`;
+    }
+  });
+
   // 이 칸에 원래 할 일이 있는데 필터/검색 때문에 비었다면 true
   const hiddenByFilter = (status) =>
     isFiltered && allTodos.some((item) => item.status === status);
