@@ -340,10 +340,6 @@ function fillColumn(
       dateInfo.append(updatedDate);
     }
 
-    // const statusBadge = document.createElement("span");
-    // statusBadge.className = "postit-status-txt";
-    // statusBadge.textContent = statusLabel;
-
     const actions = document.createElement("div");
     actions.className = "postit-actions";
 
