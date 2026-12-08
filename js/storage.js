@@ -45,20 +45,38 @@ export function loadTodos() {
 
 export function saveTodos(todos) {
   try {
+    // 배열 형태인지 검사
     if (!Array.isArray(todos)) {
       console.warn("LocalStorage 저장 오류: 배열 형태가 아닙니다.");
-      return;
+      return false;
     }
+
+    // LocalStorage 저장
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+
+    return true;
   } catch (error) {
     console.warn("LocalStorage 저장 오류:", error);
+
+    if (error.name === "QuotaExceededError") {
+      alert(
+        "저장 공간이 부족합니다. 기존 데이터를 정리한 후 다시 시도해주세요.",
+      );
+    } else {
+      alert("할 일 저장에 실패했습니다. 잠시 후 다시 시도해주세요.");
+    }
+
+    return false;
   }
 }
 
 export function clearTodos() {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    return true;
   } catch (error) {
     console.warn("LocalStorage 삭제 오류:", error);
+    alert("할 일 삭제에 실패했습니다. 다시 시도해주세요.");
+    return false;
   }
 }

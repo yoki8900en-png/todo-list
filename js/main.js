@@ -215,9 +215,14 @@ function updateApp() {
 }
 
 function setTodos(nextTodos) {
+  const saved = saveTodos(nextTodos);
+
+  if (!saved) return false;
+
   todos = nextTodos;
-  saveTodos(todos);
   updateApp();
+
+  return true;
 }
 // 날짜가 없거나 잘못된 값이면 "-" (Invalid Date 방지)
 function formatDateTime(value) {
@@ -609,9 +614,11 @@ function initAddTodo() {
 
   function setModalHeader({ eyebrowText, titleText, buttonText }) {
     if (!modal) return;
+
     const eyebrow = modal.querySelector(".eyebrow");
     const modalTitle = modal.querySelector(".modal-title");
     const saveBtn = modal.querySelector("#save-task");
+
     if (eyebrow) eyebrow.textContent = eyebrowText;
     if (modalTitle) modalTitle.textContent = titleText;
     if (saveBtn) saveBtn.textContent = buttonText;
@@ -622,6 +629,7 @@ function initAddTodo() {
 
     editingTodoId = null;
     form.reset();
+
     setModalHeader({
       eyebrowText: "A NEW NOTE",
       titleText: "새 할 일",
@@ -637,14 +645,17 @@ function initAddTodo() {
     syncDateFields(noDates?.checked !== false);
     modal.showModal();
     titleInput.focus();
+
     titleInput.setSelectionRange(
       titleInput.value.length,
       titleInput.value.length,
     );
   }
+
   function closeCreateModal() {
     editingTodoId = null;
     modal.close();
+
     setModalHeader({
       eyebrowText: "A NEW NOTE",
       titleText: "새 할 일",
@@ -661,11 +672,13 @@ function initAddTodo() {
       buttonText: "추가하기",
     });
   });
+
   function openEditModal(todo) {
     if (!modal || !form || !titleInput || !todo) return;
 
     editingTodoId = todo.id;
     form.reset();
+
     setModalHeader({
       eyebrowText: "NOTE EDIT",
       titleText: "할 일 수정",
@@ -673,11 +686,15 @@ function initAddTodo() {
     });
 
     titleInput.value = todo.title || "";
-    if (detailInput) detailInput.value = todo.description || "";
+
+    if (detailInput) {
+      detailInput.value = todo.description || "";
+    }
 
     const titleCounter = document.getElementById("title-length");
-    if (titleCounter)
+    if (titleCounter) {
       titleCounter.textContent = String(titleInput.value.length);
+    }
 
     const descCounter = document.getElementById("description-length");
     if (descCounter) {
@@ -698,11 +715,14 @@ function initAddTodo() {
     if (statusRadio) statusRadio.checked = true;
 
     const hasDates = Boolean(todo.startDate || todo.dueDate);
+
     if (noDates) noDates.checked = !hasDates;
+
     syncDateFields(!hasDates);
 
     const startInput = document.getElementById("start-date");
     const dueInput = document.getElementById("due-date");
+
     if (startInput) startInput.value = todo.startDate || "";
     if (dueInput) dueInput.value = todo.dueDate || "";
 
@@ -711,16 +731,19 @@ function initAddTodo() {
   }
 
   addBtn?.addEventListener("click", () => openCreateModal());
-  openEditTodo = openEditModal; // initEvents 의 카드 클릭 핸들러에서 사용
+
+  openEditTodo = openEditModal;
 
   modal?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-close]") || e.target === modal)
+    if (e.target.closest("[data-close]") || e.target === modal) {
       closeCreateModal();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal?.classList.contains("is-open"))
+    if (e.key === "Escape" && modal?.classList.contains("is-open")) {
       closeCreateModal();
+    }
   });
 
   titleInput?.addEventListener("input", () => {
@@ -733,16 +756,20 @@ function initAddTodo() {
     if (counter) counter.textContent = String(detailInput.value.length);
   });
 
-  noDates?.addEventListener("change", () => syncDateFields(noDates.checked));
+  noDates?.addEventListener("change", () => {
+    syncDateFields(noDates.checked);
+  });
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const draft = readTodoForm(form);
+
     if (!draft.title) {
       titleInput.focus();
       return;
     }
+
     if (draft.startDate && draft.dueDate && draft.startDate > draft.dueDate) {
       showToast("종료일은 시작일보다 빠를 수 없어요.");
 
@@ -751,17 +778,27 @@ function initAddTodo() {
       return;
     }
 
+    // 수정하기
     if (editingTodoId) {
-      setTodos(updateTodo(todos, editingTodoId, draft));
+      const saved = setTodos(updateTodo(todos, editingTodoId, draft));
+
+      if (!saved) return;
+
       closeCreateModal();
       showToast(`"${draft.title}" 수정됐어요`);
+
       return;
     }
 
+    // 추가하기
+    const saved = setTodos(createTodo(todos, draft));
+
+    if (!saved) return;
+
     closeCreateModal();
-    setTodos(createTodo(todos, draft));
 
     const where = STATUS_LABEL[draft.status] || "진행 예정";
+
     showToast(`"${draft.title}" 추가됐어요 · ${where} 칸에서 확인하세요`);
   });
 }
