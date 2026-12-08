@@ -132,43 +132,6 @@ function showToast(message, action) {
   );
 }
 
-/* 수진 추가 : 팝업 키보드 사용성 (Tab 가두기 + 닫으면 포커스 복귀) */
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-let lastOpener = null;
-
-function rememberOpener() {
-  lastOpener = document.activeElement;
-}
-
-function restoreFocus() {
-  if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
-  lastOpener = null;
-}
-
-function trapTab(e) {
-  if (e.key !== "Tab") return;
-  const modal = document.querySelector(".modal.is-open");
-  if (!modal) return;
-
-  const items = [...modal.querySelectorAll(FOCUSABLE)].filter(
-    (el) => el.getClientRects().length > 0,
-  );
-  if (items.length === 0) return;
-
-  const first = items[0];
-  const last = items[items.length - 1];
-  const active = document.activeElement;
-
-  if (e.shiftKey && (active === first || !modal.contains(active))) {
-    e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && (active === last || !modal.contains(active))) {
-    e.preventDefault();
-    first.focus();
-  }
-}
-
 function syncFilterBadge() {
   const badge = document.getElementById("activeFilterBadge");
   if (!badge) return;
@@ -228,8 +191,7 @@ function openFilterModal() {
 
   populateCategoryOptions();
   syncFilterModalFromQuery();
-  rememberOpener();
-  filterModal.classList.add("is-open");
+  filterModal.showModal();
   document.getElementById("filter-category")?.focus();
 }
 
@@ -237,8 +199,7 @@ function closeFilterModal() {
   const filterModal = document.getElementById("filter-modal");
   if (!filterModal) return;
 
-  filterModal.classList.remove("is-open");
-  restoreFocus();
+  filterModal.close();
 }
 
 function updateApp() {
@@ -410,8 +371,6 @@ function initEvents() {
       showToast("필터를 해제했어요");
     });
   }
-
-  document.addEventListener("keydown", trapTab);
 
   filterModal?.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]") || e.target === filterModal) {
@@ -605,7 +564,6 @@ function readTodoForm(form) {
 
 function initAddTodo() {
   const addBtn = document.getElementById("addTodoBtn");
-  const searchKeyword = document.getElementById("searchKeyword");
   const modal = document.getElementById("create-modal");
   const form = document.getElementById("create-form");
   const titleInput = document.getElementById("task-title");
@@ -622,7 +580,7 @@ function initAddTodo() {
     if (saveBtn) saveBtn.textContent = buttonText;
   }
 
-  function openCreateModal(prefillTitle = "") {
+  function openCreateModal() {
     if (!modal || !form || !titleInput) return;
 
     editingTodoId = null;
@@ -633,27 +591,39 @@ function initAddTodo() {
       buttonText: "추가하기",
     });
 
-    const trimmed = String(prefillTitle || "")
-      .trim()
-      .slice(0, 30);
-    titleInput.value = trimmed;
-
     const titleCounter = document.getElementById("title-length");
-    if (titleCounter) titleCounter.textContent = String(trimmed.length);
+    if (titleCounter) titleCounter.textContent = "0";
 
     const descCounter = document.getElementById("description-length");
     if (descCounter) descCounter.textContent = "0";
 
     syncDateFields(noDates?.checked !== false);
-    rememberOpener();
-    modal.classList.add("is-open");
+    modal.showModal();
     titleInput.focus();
     titleInput.setSelectionRange(
       titleInput.value.length,
       titleInput.value.length,
     );
   }
+  function closeCreateModal() {
+    editingTodoId = null;
+    modal.close();
+    setModalHeader({
+      eyebrowText: "A NEW NOTE",
+      titleText: "새 할 일",
+      buttonText: "추가하기",
+    });
+  }
 
+  modal?.addEventListener("close", () => {
+    editingTodoId = null;
+
+    setModalHeader({
+      eyebrowText: "A NEW NOTE",
+      titleText: "새 할 일",
+      buttonText: "추가하기",
+    });
+  });
   function openEditModal(todo) {
     if (!modal || !form || !titleInput || !todo) return;
 
@@ -699,20 +669,8 @@ function initAddTodo() {
     if (startInput) startInput.value = todo.startDate || "";
     if (dueInput) dueInput.value = todo.dueDate || "";
 
-    rememberOpener();
-    modal.classList.add("is-open");
+    modal.showModal();
     titleInput.focus();
-  }
-
-  function closeCreateModal() {
-    editingTodoId = null;
-    modal?.classList.remove("is-open");
-    setModalHeader({
-      eyebrowText: "A NEW NOTE",
-      titleText: "새 할 일",
-      buttonText: "추가하기",
-    });
-    restoreFocus();
   }
 
   addBtn?.addEventListener("click", () => openCreateModal());
