@@ -1671,40 +1671,8 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
 }
 
+/* 너비 1000부터 다시 목록을 1열로 바꿈 */
 @media (max-width: 1000px) {
-  .postit {
-    width: 300px;
-    height: 250px;
-    padding: 20px 10px 10px;
-  }
-
-  .todo-list > :nth-child(odd) {
-    justify-self: end;
-  }
-
-  .todo-list > :nth-child(even) {
-    justify-self: start;
-  }
-
-  .empty-list {
-    width: 300px;
-    height: 250px;
-  }
-}
-
-/* 너비 700부터 다시 목록을 1열로 바꿈 */
-@media (max-width: 700px) {
-  .postit {
-    width: 397px;
-    height: 240px;
-    padding: 20px;
-  }
-
-  .empty-list {
-    width: 397px;
-    height: 240px;
-  }
-
   .todo-list {
     display: flex;
     flex-direction: column;
