@@ -30,9 +30,9 @@ function getInitialTodos(seed = true) {
       category: "첫방문",
       priority: "medium",
       status: "inProgress",
-    })
+    });
 
-    if(!saveTodos(initial)) return[];
+    if (!saveTodos(initial)) return [];
     return initial;
   }
 
@@ -237,13 +237,12 @@ function setTodos(change) {
   }
 
   // 변경된 데이터 저장
-    const saved = saveTodos(nextTodos);
+  const saved = saveTodos(nextTodos);
 
   if (!saved) return false;
 
   // 현재 탭 데이터 갱신
   todos = nextTodos;
-
 
   updateApp();
 
@@ -558,7 +557,8 @@ function initEvents() {
     // 상태변경 메뉴(summary 등)를 누른 경우는 상세보기 제외
     if (e.target.closest(".postit-status-wrapper")) return;
 
-    openDetailModal(todo);
+    const postitContent = e.target.closest(".postit-content");
+    if (postitContent) return openDetailModal(todo);
   });
 
   // 카드에 포커스를 두고 Enter / Space → 상세보기
@@ -865,24 +865,22 @@ function initAddTodo() {
 
     // 수정하기
     if (editingTodoId) {
-  const success = setTodos((latestTodos) => {
-    const exists = latestTodos.some(
-      (item) => item.id === editingTodoId,
-    );
+      const success = setTodos((latestTodos) => {
+        const exists = latestTodos.some((item) => item.id === editingTodoId);
 
-    if (!exists) return null;
+        if (!exists) return null;
 
-    return updateTodo(latestTodos, editingTodoId, draft);
-  });
+        return updateTodo(latestTodos, editingTodoId, draft);
+      });
 
-  // 저장 실패 시 모달을 닫지 않음
-  if (!success) return;
+      // 저장 실패 시 모달을 닫지 않음
+      if (!success) return;
 
-  closeCreateModal();
-  showToast(`"${draft.title}" 수정됐어요`);
+      closeCreateModal();
+      showToast(`"${draft.title}" 수정됐어요`);
 
-  return;
-}
+      return;
+    }
 
     const success = setTodos((latestTodos) => {
       return createTodo(latestTodos, draft);
