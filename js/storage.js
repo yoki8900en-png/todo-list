@@ -10,37 +10,96 @@ export function generateTodoId() {
   return `todo-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-export function loadTodos() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw === null) return null;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item) => {
-      const valid =
-        item &&
-        typeof item === "object" &&
-        typeof item.id === "string" &&
-        typeof item.title === "string" &&
-        item.title.trim() !== "" &&
-        typeof item.description === "string" &&
-        typeof item.category === "string" &&
-        ["high", "medium", "low"].includes(item.priority) &&
-        typeof item.status === "string" &&
-        typeof item.createdAt === "string" &&
-        typeof item.updatedAt === "string" &&
-        (item.completedAt === null || typeof item.completedAt === "string");
+const BACKUP_KEY = "little_notes_todos_corrupted_backup_v1";
+const STATUS_ALIAS = {
+  upcoming: "todo",
+  scheduled: "todo",
+  "in-progress": "inProgress",
+  ongoing: "inProgress",
+  completed: "done",
+};
 
-      if (!valid) {
-        console.warn("잘못된 할 일 데이터:", item);
-      }
-
-      return valid;
-    });
-  } catch (error) {
-    console.warn("LocalStorage 불러오기 오류:", error);
-    return [];
+// 기존 백업과 원본이 다르면 별도 키에 보관
+function backupTodos(raw) {
+  let key = BACKUP_KEY;
+  let index = 1;
+  let backup = localStorage.getItem(key);
+  while (backup !== null) {
+    if (backup === raw) return;
+    key = BACKUP_KEY + "_" + index++;
+    backup = localStorage.getItem(key);
   }
+  localStorage.setItem(key, raw);
+}
+
+function normalizeTodos(items) {
+  const ids = new Set();
+  const todos = [];
+
+  for (const item of items) {
+    // 제목이 없는 항목은 원본 백업에만 보관
+    if (typeof item?.title !== "string" || !item.title.trim()) continue;
+
+    let id = typeof item.id === "number" ? String(item.id) : item.id;
+    if (typeof id !== "string" || !id.trim() || ids.has(id)) {
+      id = generateTodoId();
+    }
+    ids.add(id);
+
+    const status = typeof item.status === "string"
+      ? STATUS_ALIAS[item.status] || item.status
+      : "todo";
+    const { periodStart, periodEnd, ...todo } = item;
+    const { startDate = periodStart, dueDate = periodEnd } = todo;
+    todos.push({
+      ...todo,
+      id,
+      description: typeof item.description === "string" ? item.description : "",
+      category: typeof item.category === "string" && item.category.trim()
+        ? item.category : "기타",
+      priority: ["high", "medium", "low"].includes(item.priority)
+        ? item.priority : "medium",
+      status: ["todo", "inProgress", "done"].includes(status) ? status : "todo",
+      startDate: typeof startDate === "string" ? startDate : null,
+      dueDate: typeof dueDate === "string" ? dueDate : null,
+      createdAt: typeof item.createdAt === "string" ? item.createdAt : null,
+      updatedAt: typeof item.updatedAt === "string" ? item.updatedAt : null,
+      completedAt: typeof item.completedAt === "string" ? item.completedAt : null,
+    });
+  }
+  return todos;
+}
+
+export function loadTodos(allowReset = false) {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw === null) return null;
+
+  let items;
+  try {
+    items = JSON.parse(raw);
+  } catch {
+    items = null;
+  }
+
+  const todos = Array.isArray(items) ? normalizeTodos(items) : [];
+  const normalized = JSON.stringify(todos);
+  if (JSON.stringify(items) === normalized) return todos;
+
+  // 백업 실패 시 예외가 발생해 원본 저장 단계로 넘어가지 않음
+  backupTodos(raw);
+  if (todos.length === 0) {
+    const reset = allowReset && confirm(
+      "목록을 읽을 수 없어 원본을 백업했어요. 빈 목록으로 시작할까요? 취소하면 원본을 유지하고 저장을 중단해요.",
+    );
+    if (!reset) throw new Error("손상된 목록 보존");
+  }
+
+  // 새로 발급한 ID를 다음 조회에서도 그대로 사용
+  localStorage.setItem(STORAGE_KEY, normalized);
+  if (todos.length > 0 && todos.length < items.length) {
+    alert("제목이 있는 할 일만 복구했어요. 전체 원본은 별도로 백업했어요.");
+  }
+  return todos;
 }
 
 export function saveTodos(todos) {

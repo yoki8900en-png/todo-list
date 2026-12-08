@@ -9,20 +9,14 @@ import {
 } from "./query.js";
 import { renderColumns, renderSummaryBar, renderTodayDate } from "./render.js";
 
-// 예전에 저장된 상태값(upcoming 등)이 있어도 보드에서 사라지지 않게 정리
-const STATUS_ALIAS = {
-  upcoming: "todo",
-  scheduled: "todo",
-  "in-progress": "inProgress",
-  ongoing: "inProgress",
-  completed: "done",
-};
 const STATUS_LABEL = { todo: "진행 예정", inProgress: "진행 중", done: "완료" };
 
 function getInitialTodos(seed = true) {
-  const saved = loadTodos();
-  if (saved === null) {
+  try {
+    const saved = loadTodos(seed);
+    if (saved !== null) return saved;
     if (!seed) return [];
+
     const initial = createTodo([], {
       title: "Todo List 시작하기",
       description:
@@ -34,24 +28,14 @@ function getInitialTodos(seed = true) {
 
     if (!saveTodos(initial)) return [];
     return initial;
+  } catch (error) {
+    console.warn("할 일 불러오기 실패", error);
+    showToast("원본 보호를 위해 저장을 중단했어요. 저장 공간과 데이터를 확인한 뒤 새로고침해 주세요.");
+    return null;
   }
-
-  // 이전버전의 상태와 날짜필드를 읽을 때 한번만 사용
-  return saved.map(({ periodStart, periodEnd, ...item }) => {
-    const status = STATUS_ALIAS[item.status] || item.status;
-    const { startDate = periodStart ?? null, dueDate = periodEnd ?? null } =
-      item;
-    return {
-      ...item,
-      status: Object.hasOwn(STATUS_LABEL, status) ? status : "todo",
-      startDate,
-      dueDate,
-    };
-  });
 }
-let todos = getInitialTodos();
+let todos = [];
 const filterQuery = createFilterQuery();
-let editingTodoId = null;
 let lockDetailScroll = () => {};
 let openEditTodo = () => {}; // initAddTodo 가 채워 줍니다 (수정 모달 열기)
 
@@ -220,9 +204,28 @@ function updateApp({ persistView = true } = {}) {
   renderColumns(visibleTodos, todos, isFiltered);
 }
 
-function setTodos(change) {
+// 같은 저장소를 쓰는 탭끼리 순서대로 실행
+function withTodoLock(task) {
+  if (!navigator.locks) return task();
+  return navigator.locks.request(STORAGE_KEY, task);
+}
+
+async function setTodos(change, dialog) {
+  // 저장 대기 중 중복 제출과 창 닫기 방지
+  if (dialog?.inert) return false;
+  if (dialog) dialog.inert = true;
+
+  try {
+    return await withTodoLock(() => saveChanges(change));
+  } finally {
+    if (dialog) dialog.inert = false;
+  }
+}
+
+function saveChanges(change) {
   // Local Storage에서 최신 데이터 조회
   const latestTodos = getInitialTodos(false);
+  if (latestTodos === null) return false;
 
   // 최신 데이터를 기준으로 등록, 수정, 삭제
   const nextTodos = change(latestTodos);
@@ -232,7 +235,7 @@ function setTodos(change) {
     todos = latestTodos;
     updateApp();
 
-    showToast("다른 탭에서 이미 변경된 할 일이에요.");
+    showToast("다른 탭에서 변경되거나 삭제됐어요. 목록을 다시 확인해 주세요.");
     return false;
   }
 
@@ -250,12 +253,14 @@ function setTodos(change) {
 }
 
 // 다른 탭의 데이터 변경 감지
-window.addEventListener("storage", (e) => {
+window.addEventListener("storage", async (e) => {
   if (e.storageArea !== localStorage) return;
 
   if (e.key === STORAGE_KEY || e.key === null) {
     // 최신 데이터 불러오기
-    todos = getInitialTodos(false);
+    const latest = await withTodoLock(() => getInitialTodos(false));
+    if (latest === null) return;
+    todos = latest;
 
     // 화면 및 통계 갱신
     updateApp({ persistView: false });
@@ -504,7 +509,7 @@ function initEvents() {
   const confirmDelete = document.getElementById("confirm-delete");
   const detailModal = document.getElementById("detail-modal");
 
-  let deletingTodoId = null;
+  let deletingTodo = null;
   let previousOverflow = "";
   let detailPreviousOverflow = "";
 
@@ -512,7 +517,7 @@ function initEvents() {
 
   function openDeleteModal(todo) {
     if (!todo || deleteModal.open) return;
-    deletingTodoId = todo.id;
+    deletingTodo = todo;
     deleteTaskName.textContent = todo.title;
     previousOverflow = document.body.style.overflow;
     deleteModal.showModal();
@@ -572,24 +577,24 @@ function initEvents() {
   });
 
   // ===== 삭제 모달 =====
-  confirmDelete?.addEventListener("click", () => {
+  confirmDelete?.addEventListener("click", async () => {
     let targetTodo;
     let oldIndex;
 
-    const id = deletingTodoId;
+    if (!deletingTodo) return;
+    const { id, updatedAt } = deletingTodo;
 
-    if (!id) return;
-
-    const success = setTodos((latestTodos) => {
+    const success = await setTodos((latestTodos) => {
       // 최신 데이터에서 삭제할 할 일 찾기
       oldIndex = latestTodos.findIndex((item) => item.id === id);
 
       if (oldIndex === -1) return null;
 
       targetTodo = latestTodos[oldIndex];
+      if (targetTodo.updatedAt !== updatedAt) return null;
 
       return deleteTodo(latestTodos, id);
-    });
+    }, deleteModal);
 
     if (!success) return;
 
@@ -600,8 +605,8 @@ function initEvents() {
     showToast(`"${targetTodo.title}" 삭제됐어요`, {
       label: "되돌리기",
 
-      onClick: () => {
-        const restored = setTodos((latestTodos) => {
+      onClick: async () => {
+        const restored = await setTodos((latestTodos) => {
           // 다른 탭에서 이미 복구했는지 확인
           if (latestTodos.some((item) => item.id === targetTodo.id)) {
             return null;
@@ -629,7 +634,7 @@ function initEvents() {
 
   // 닫혔을 때 초기화 (ESC 포함)
   deleteModal?.addEventListener("close", () => {
-    deletingTodoId = null;
+    deletingTodo = null;
     document.body.style.overflow = previousOverflow;
   });
 
@@ -690,6 +695,7 @@ function readTodoForm(form) {
 }
 
 function initAddTodo() {
+  let editingTodo = null;
   const addBtn = document.getElementById("addTodoBtn");
   const modal = document.getElementById("create-modal");
   const form = document.getElementById("create-form");
@@ -712,7 +718,7 @@ function initAddTodo() {
   function openCreateModal() {
     if (!modal || !form || !titleInput) return;
 
-    editingTodoId = null;
+    editingTodo = null;
     form.reset();
 
     setModalHeader({
@@ -738,7 +744,7 @@ function initAddTodo() {
   }
 
   function closeCreateModal() {
-    editingTodoId = null;
+    editingTodo = null;
     modal.close();
 
     setModalHeader({
@@ -749,7 +755,7 @@ function initAddTodo() {
   }
 
   modal?.addEventListener("close", () => {
-    editingTodoId = null;
+    editingTodo = null;
 
     setModalHeader({
       eyebrowText: "A NEW NOTE",
@@ -761,7 +767,7 @@ function initAddTodo() {
   function openEditModal(todo) {
     if (!modal || !form || !titleInput || !todo) return;
 
-    editingTodoId = todo.id;
+    editingTodo = todo;
     form.reset();
 
     setModalHeader({
@@ -845,8 +851,9 @@ function initAddTodo() {
     syncDateFields(noDates.checked);
   });
 
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!modal.open) return;
 
     const draft = readTodoForm(form);
 
@@ -863,32 +870,24 @@ function initAddTodo() {
       return;
     }
 
-    // 수정하기
-    if (editingTodoId) {
-      const success = setTodos((latestTodos) => {
-        const exists = latestTodos.some((item) => item.id === editingTodoId);
+    const original = editingTodo;
+    const success = await setTodos((latestTodos) => {
+      if (!original) return createTodo(latestTodos, draft);
 
-        if (!exists) return null;
+      // 수정창을 연 뒤 다른 탭에서 바꾼 내용 보호
+      const latest = latestTodos.find((item) => item.id === original.id);
+      if (!latest || latest.updatedAt !== original.updatedAt) return null;
 
-        return updateTodo(latestTodos, editingTodoId, draft);
-      });
-
-      // 저장 실패 시 모달을 닫지 않음
-      if (!success) return;
-
-      closeCreateModal();
-      showToast(`"${draft.title}" 수정됐어요`);
-
-      return;
-    }
-
-    const success = setTodos((latestTodos) => {
-      return createTodo(latestTodos, draft);
-    });
+      return updateTodo(latestTodos, original.id, draft);
+    }, modal);
 
     if (!success) return;
 
     closeCreateModal();
+    if (original) {
+      showToast(`"${draft.title}" 수정됐어요`);
+      return;
+    }
 
     const where = STATUS_LABEL[draft.status] || "진행 예정";
 
@@ -896,7 +895,11 @@ function initAddTodo() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  todos = (await withTodoLock(() => getInitialTodos())) ?? [];
+  document.addEventListener("cancel", (event) => {
+    if (event.target.inert) event.preventDefault();
+  }, true);
   renderTodayDate();
   restoreView();
   initEvents();
