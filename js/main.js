@@ -223,6 +223,12 @@ function setTodos(nextTodos) {
 function formatDateTime(value) {
   const date = new Date(value);
   return value && !Number.isNaN(date.getTime())
+    ? date.toLocaleString("ko-KR")
+    : "-";
+}
+function formatDate(value) {
+  const date = new Date(value);
+  return value && !Number.isNaN(date.getTime())
     ? date.toLocaleDateString()
     : "-";
 }
@@ -253,12 +259,12 @@ function openDetailModal(todo) {
     todo.description || "상세 내용이 없어요.";
 
   // 시작일
-  document.getElementById("detail-start-date").textContent = formatDateTime(
+  document.getElementById("detail-start-date").textContent = formatDate(
     todo.startDate,
   );
 
   // 완료기한
-  document.getElementById("detail-due-date").textContent = formatDateTime(
+  document.getElementById("detail-due-date").textContent = formatDate(
     todo.dueDate,
   );
 

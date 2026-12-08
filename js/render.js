@@ -332,17 +332,13 @@ function fillColumn(
       completedDate.textContent = `완료일: ${formatDate(item.completedAt)}`;
 
       dateInfo.append(completedDate);
-    } else if (item.updatedAt !== item.createdAt) {
+    } else if (item.updatedAt !== item.createdAt && item.updatedAt !== null) {
       const updatedDate = document.createElement("p");
 
       updatedDate.textContent = `수정일: ${formatDate(item.updatedAt)}`;
 
       dateInfo.append(updatedDate);
     }
-
-    // const statusBadge = document.createElement("span");
-    // statusBadge.className = "postit-status-txt";
-    // statusBadge.textContent = statusLabel;
 
     const actions = document.createElement("div");
     actions.className = "postit-actions";
