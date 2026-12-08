@@ -9,20 +9,14 @@ import {
 } from "./query.js";
 import { renderColumns, renderSummaryBar, renderTodayDate } from "./render.js";
 
-// 예전에 저장된 상태값(upcoming 등)이 있어도 보드에서 사라지지 않게 정리
-const STATUS_ALIAS = {
-  upcoming: "todo",
-  scheduled: "todo",
-  "in-progress": "inProgress",
-  ongoing: "inProgress",
-  completed: "done",
-};
 const STATUS_LABEL = { todo: "진행 예정", inProgress: "진행 중", done: "완료" };
 
 function getInitialTodos(seed = true) {
-  const saved = loadTodos();
-  if (saved === null) {
+  try {
+    const saved = loadTodos(seed);
+    if (saved !== null) return saved;
     if (!seed) return [];
+
     const initial = createTodo([], {
       title: "Todo List 시작하기",
       description:
@@ -34,20 +28,11 @@ function getInitialTodos(seed = true) {
 
     if (!saveTodos(initial)) return [];
     return initial;
+  } catch (error) {
+    console.warn("할 일 불러오기 실패", error);
+    showToast("원본 보호를 위해 저장을 중단했어요. 저장 공간과 데이터를 확인한 뒤 새로고침해 주세요.");
+    return null;
   }
-
-  // 이전버전의 상태와 날짜필드를 읽을 때 한번만 사용
-  return saved.map(({ periodStart, periodEnd, ...item }) => {
-    const status = STATUS_ALIAS[item.status] || item.status;
-    const { startDate = periodStart ?? null, dueDate = periodEnd ?? null } =
-      item;
-    return {
-      ...item,
-      status: Object.hasOwn(STATUS_LABEL, status) ? status : "todo",
-      startDate,
-      dueDate,
-    };
-  });
 }
 let todos = [];
 const filterQuery = createFilterQuery();
@@ -240,6 +225,7 @@ async function setTodos(change, dialog) {
 function saveChanges(change) {
   // Local Storage에서 최신 데이터 조회
   const latestTodos = getInitialTodos(false);
+  if (latestTodos === null) return false;
 
   // 최신 데이터를 기준으로 등록, 수정, 삭제
   const nextTodos = change(latestTodos);
@@ -267,12 +253,14 @@ function saveChanges(change) {
 }
 
 // 다른 탭의 데이터 변경 감지
-window.addEventListener("storage", (e) => {
+window.addEventListener("storage", async (e) => {
   if (e.storageArea !== localStorage) return;
 
   if (e.key === STORAGE_KEY || e.key === null) {
     // 최신 데이터 불러오기
-    todos = getInitialTodos(false);
+    const latest = await withTodoLock(() => getInitialTodos(false));
+    if (latest === null) return;
+    todos = latest;
 
     // 화면 및 통계 갱신
     updateApp({ persistView: false });
@@ -908,7 +896,7 @@ function initAddTodo() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  todos = await withTodoLock(() => getInitialTodos());
+  todos = (await withTodoLock(() => getInitialTodos())) ?? [];
   document.addEventListener("cancel", (event) => {
     if (event.target.inert) event.preventDefault();
   }, true);
