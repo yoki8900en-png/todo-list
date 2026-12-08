@@ -312,6 +312,39 @@ function openDetailModal(todo) {
 
   modal.querySelector("[data-close]")?.focus();
 }
+function initMobileStickyControls() {
+  const filterControls = document.querySelector(".filter-controls");
+  const todoTabs = document.querySelector(".todo-tabs");
+
+  if (!filterControls || !todoTabs) return;
+
+  // 기존 부모 요소 저장
+  const originalParent = filterControls.parentElement;
+
+  // 상단 고정 영역 생성
+  const stickyArea = document.createElement("div");
+  stickyArea.className = "mobile-sticky-controls";
+
+  // 진행 상태 탭 앞에 고정 영역 삽입
+  todoTabs.before(stickyArea);
+  stickyArea.append(todoTabs);
+
+  const mobileMedia = window.matchMedia("(max-width: 767px)");
+
+  function updateLayout() {
+    if (mobileMedia.matches) {
+      // 모바일: 정렬, 필터, 검색, 새 할 일을 탭과 함께 배치
+      stickyArea.prepend(filterControls);
+    } else {
+      // PC: 기존 위치로 복귀
+      originalParent.append(filterControls);
+    }
+  }
+
+  updateLayout();
+
+  mobileMedia.addEventListener("change", updateLayout);
+}
 function initEvents() {
   const sortMenu = document.getElementById("sortMenu");
   const sortAscCheckbox = document.getElementById("sortAsc");
@@ -420,7 +453,6 @@ function initEvents() {
     updateApp();
     closeFilterModal();
   });
-
 
   // ===== 카드 영역 클릭: 리스너 하나에서 data-action 으로 나눠 처리 =====
   const deleteModal = document.getElementById("delete-modal");
@@ -742,7 +774,9 @@ document.addEventListener("DOMContentLoaded", () => {
   restoreView();
   initEvents();
   initAddTodo();
+  initMobileStickyControls();
   updateApp();
+  saveTodos();
 });
 // 김어진 - 포스트잇 목록
 const todoTabs = document.querySelectorAll(".todo-tab");

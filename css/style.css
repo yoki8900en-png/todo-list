@@ -390,13 +390,13 @@ body:has(#white:checked) {
 .stats-control-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0 12px;
 }
 .count-items {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
   color: var(--font-color-base);
@@ -1289,7 +1289,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
     bottom: 0px;
     background-color: var(--paper);
     z-index: 999;
-    border-top: 1px solid #b7ae92;
+    border-top: 1px solid var(--ui-border);
   }
 }
 /* 용현 푸터 끝*/
@@ -1713,4 +1713,35 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 #detail-dates li > span:first-child {
   min-width: 48px;
   color: var(--font-color-light);
+}
+.mobile-sticky-controls {
+  display: contents;
+}
+
+/* 모바일 상단 고정 영역 */
+@media (max-width: 767px) {
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-sticky-controls {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+
+    width: 100%;
+    padding: 10px 0 0;
+    background-color: var(--paper);
+  }
+
+  .mobile-sticky-controls .filter-controls {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  .mobile-sticky-controls .todo-tabs {
+    margin-top: 5px;
+    background-color: var(--paper);
+  }
 }
