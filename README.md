@@ -47,35 +47,21 @@
 2. VS Code Live Server 또는 로컬 정적 서버로 실행합니다.
 
 ## 8. 폴더 구조
-
+```
 todo-list/
 ├── css/
-│  ├── reset.css
-│  └── style.css
+│  ├── reset.css : 브라우저별 기본 스타일 초기화
+│  └── style.css : 전체 디자인 및 레이아웃 스타일
 ├── js/
-│  ├── main.js
-│  ├── query.js
-│  ├── render.js
-│  ├── storage.js
-│  └── todos.js
-├── index.html
+│  ├── main.js : 애플리케이션 초기화 및 이벤트 관리
+│  ├── query.js : 검색, 필터, 정렬 기능
+│  ├── render.js : 할 일 목록 및 화면 렌더링
+│  ├── storage.js : localStorage 데이터 저장 및 불러오기
+│  └── todos.js : 할 일 데이터 생성 및 관리
+├── index.html : 웹 애플리케이션의 기본 HTML 구조
 └── README.md
+```
 
-index.html: 웹 애플리케이션의 기본 HTML 구조
-
-css/reset.css: 브라우저별 기본 스타일 초기화
-
-css/style.css: 전체 디자인 및 레이아웃 스타일
-
-js/main.js: 애플리케이션 초기화 및 이벤트 관리
-
-js/query.js: 검색, 필터, 정렬 기능
-
-js/render.js: 할 일 목록 및 화면 렌더링
-
-js/storage.js: localStorage 데이터 저장 및 불러오기
-
-js/todos.js: 할 일 데이터 생성 및 관리
 
 ## 9. 데이터 구조 및 저장 방식
 
