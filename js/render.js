@@ -1,4 +1,4 @@
-//* 수진 (필터 ) */
+//* 수진 (화면 오늘 날짜 및 통계) */
 export function renderTodayDate(now = new Date()) {
   const yearEl = document.getElementById("currentYear");
   const monthEl = document.getElementById("currentMonth");
@@ -111,6 +111,9 @@ const EMPTY_TEXT = {
   },
 };
 
+//* 수진 (필터 ) */
+
+// 용현 포스트잇 생성
 function fillColumn(
   listEl,
   items,
@@ -146,9 +149,10 @@ function fillColumn(
   }
 
   items.forEach((item) => {
-    const li = document.createElement("li");
-    li.className = "postit";
-    li.dataset.id = item.id;
+    const postit = document.createElement("li");
+    postit.className = "postit";
+    postit.dataset.id = item.id;
+    postit.tabIndex = 0;
 
     const top = document.createElement("div");
     top.className = "postit-top";
@@ -180,19 +184,18 @@ function fillColumn(
     const content = document.createElement("div");
     content.className = "postit-content";
 
-    const h3 = document.createElement("h3");
-    h3.textContent = item.title;
+    const postitTitle = document.createElement("h3");
+    postitTitle.textContent = item.title;
 
-    const desc = document.createElement("p");
-    desc.textContent = item.description || "";
+    const postitDesc = document.createElement("p");
+    postitDesc.textContent = item.description || "";
 
-    content.append(h3, desc);
+    content.append(postitTitle, postitDesc);
 
     const info = document.createElement("div");
     info.className = "postit-info";
 
     const infoSpan = document.createElement("span");
-    console.log(item.id, item.dueDate);
     if (!item.dueDate) {
       infoSpan.textContent = "완료기한: 없음";
     } else {
@@ -256,17 +259,14 @@ function fillColumn(
       `;
     switch (item.priority) {
       case "high": {
-        console.log("high");
         count = 2;
         break;
       }
       case "medium": {
-        console.log("medium");
         count = 1;
         break;
       }
       default: {
-        console.log("low");
         count = 0;
       }
     }
@@ -342,8 +342,8 @@ function fillColumn(
     actions.append(editBtn, postitStatusWrapper);
     bottom.append(statusBadge, actions);
 
-    li.append(top, content, info, bottom);
-    listEl.append(li);
+    postit.append(top, content, info, bottom);
+    listEl.append(postit);
   });
 }
-//* 수진 (필터 ) */
+// 용현 포스트잇 생성 끝

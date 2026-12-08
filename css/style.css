@@ -605,16 +605,19 @@ body:has(#white:checked) {
   white-space: nowrap;
   cursor: pointer;
 }
-.olive-primary-btn:hover {
-  background-color: var(--ui-accent-hover);
-}
+
 /* 키보드 포커스 표시 */
 .sort-text-btn:focus-visible,
-.line-btn:focus-visible,
 .search-input:focus-visible,
-.olive-primary-btn:focus-visible {
+.btn:focus-visible {
   outline: 2px solid var(--ui-border);
   outline-offset: 2px;
+}
+.btn-primary:hover {
+  background-color: var(--ui-accent-hover);
+}
+.btn-light:hover {
+  background: var(--button-font-color-primariy);
 }
 .sr-only {
   position: absolute;
@@ -797,10 +800,6 @@ body:has(#white:checked) .sort-dir-label {
 .filter-clear-btn:hover {
   color: var(--font-color-base);
 }
-.filter-clear-btn:focus-visible {
-  outline: 2px solid var(--ui-border);
-  outline-offset: 2px;
-}
 
 /*  수진 추가 : 추가 완료 알림 */
 #toast {
@@ -890,15 +889,15 @@ body:has(#white:checked) .sort-dir-label {
   height: 45px;
   border-radius: 3px;
 }
-.modal-actions .btn-light {
+.btn-light {
   background: var(--button-color-light);
   border: 1px solid #a89b79;
 }
-.modal-actions .btn-primary {
+.btn-primary {
   background: var(--button-color-primary);
   color: var(--button-font-color-primariy);
 }
-.modal-actions .btn-danger {
+.btn-danger {
   background: #95523f;
   color: var(--button-font-color-primariy);
 }
@@ -1087,8 +1086,24 @@ body:has(#white:checked) .date-fields input[type="date"] {
 #filter-modal select {
   height: 44px;
   padding: 0 14px;
-  background-color: var(--ui-chip-bg);
   font-size: 12px;
+  background: white;
+}
+
+#filter-category {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  appearance: base-select;
+}
+#filter-category option {
+  padding: 0 5px 0;
+}
+#filter-category::picker(select) {
+  appearance: base-select;
+  width: anchor-size(width);
+  min-width: anchor-size(width);
+  max-width: anchor-size(width);
 }
 .field-row {
   display: grid;
@@ -1344,7 +1359,7 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 /* 포스트잇이 없을 때 보여주는 박스 */
 .empty-list {
   width: 397px;
-  height: 215px;
+  height: 240px;
   background-color: var(--empty-box-color);
   border: 2px dashed var(--ui-border);
   padding: 0px 20px;

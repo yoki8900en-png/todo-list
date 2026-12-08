@@ -96,7 +96,7 @@
             <details class="popover-wrap" name="toolbar-pop">
               <summary
                 id="sortToggleBtn"
-                class="sort-text-btn"
+                class="btn sort-text-btn"
                 aria-label="정렬 기준 및 방향 변경"
               >
                 <svg
@@ -187,7 +187,7 @@
             <button
               type="button"
               id="filterToggleBtn"
-              class="line-btn"
+              class="btn line-btn"
               aria-label="필터 열기"
             >
               <span>필터</span>
@@ -204,7 +204,11 @@
                 autocomplete="off"
               />
             </div>
-            <button type="button" id="addTodoBtn" class="olive-primary-btn">
+            <button
+              type="button"
+              id="addTodoBtn"
+              class="btn btn-primary olive-primary-btn"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -325,13 +329,13 @@
               ><p class="field-heading">
                 세부내용
                 <span class="counter"
-                  ><span id="description-length">0</span>/120</span
+                  ><span id="description-length">0</span>/128</span
                 >
               </p>
               <input
                 id="task-description"
                 name="description"
-                maxlength="120"
+                maxlength="128"
                 placeholder="기억해둘 내용을 적어주세요."
               />
             </label>
@@ -343,7 +347,7 @@
                 maxlength="24"
                 placeholder="# 분류 주제를 추가해주세요"
               />
-              <span id="category-help">예: #업무 #독서 #일상</span></label
+              <span id="category-help">예: 업무 / 독서 / 일상</span></label
             >
 
             <div class="field">

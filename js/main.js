@@ -25,7 +25,7 @@ function getInitialTodos() {
     const initial = createTodo([], {
       title: "Todo List 시작하기",
       description:
-        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 120자)",
+        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 128자)",
       category: "첫방문",
       priority: "medium",
       status: "inProgress",
@@ -353,14 +353,12 @@ function initEvents() {
 
   document.addEventListener("keydown", trapTab);
 
-  // 닫기 버튼([data-close]) 또는 모달 바깥 클릭 시 닫기
   filterModal?.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]") || e.target === filterModal) {
       closeFilterModal();
     }
   });
 
-  // ESC 키로 필터 팝업 닫기
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && filterModal?.classList.contains("is-open")) {
       closeFilterModal();
@@ -395,15 +393,6 @@ function initEvents() {
     updateApp();
     closeFilterModal();
   });
-  //x버튼 누를때 바로 삭제
-  // todoContainer?.addEventListener("click", (e) => {
-  //   const deleteBtn = e.target.closest('[data-action="delete"]');
-  //   if (!deleteBtn) return;
-  //   const card = deleteBtn.closest("[data-id]");
-  //   if (!card) return;
-
-  //   setTodos(deleteTodo(todos, card.dataset.id));
-  // });
 
   // 삭제 버튼 눌렀을 때 삭제 모달 팝업
 
@@ -411,7 +400,6 @@ function initEvents() {
   const deleteTaskName = document.getElementById("delete-task-name");
   const confirmDelete = document.getElementById("confirm-delete");
 
-  // 삭제할 할 일의 ID를 기억하는 변수
   let deletingTodoId = null;
   let previousOverflow = "";
 
@@ -424,54 +412,37 @@ function initEvents() {
     if (!card) return;
 
     const targetTodo = todos.find((item) => item.id === card.dataset.id);
+
     if (!targetTodo || deleteModal.open) return;
-
-    // 삭제할 데이터의 ID 기억
     deletingTodoId = targetTodo.id;
-
-    // 삭제 모달에 할 일 제목 표시
     deleteTaskName.textContent = targetTodo.title;
-
-    // 삭제 모달 열기
     previousOverflow = document.body.style.overflow;
     deleteModal.showModal();
 
-    // 배경 스크롤 방지
     document.body.style.overflow = "hidden";
-
-    // 실수로 삭제하지 않도록 취소 버튼에 포커스
     deleteModal.querySelector("[data-close]")?.focus();
   });
 
   // 모달 내부의 삭제하기 버튼 클릭
   confirmDelete?.addEventListener("click", () => {
     if (!deletingTodoId) return;
-
     const targetTodo = todos.find((item) => item.id === deletingTodoId);
 
     if (!targetTodo) return;
 
-    // 실제 데이터 삭제 및 화면 갱신
     setTodos(deleteTodo(todos, deletingTodoId));
-
-    // 삭제 모달 닫기
     deleteModal.close();
 
-    // 삭제된 카드 대신 새 할 일 버튼으로 포커스 이동
     document.getElementById("addTodoBtn")?.focus();
-
-    // 삭제 완료 메시지
     showToast(`"${targetTodo.title}" 삭제됐어요`);
   });
 
-  // 취소 버튼 또는 모달 바깥 클릭
   deleteModal?.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]") || e.target === deleteModal) {
       deleteModal.close();
     }
   });
 
-  // 모달이 닫혔을 때 초기화 (ESC 포함)
   deleteModal?.addEventListener("close", () => {
     deletingTodoId = null;
     document.body.style.overflow = previousOverflow;
@@ -480,14 +451,10 @@ function initEvents() {
   // 삭제 모달 끝
 
   //상세보기 모달
-
   todoContainer?.addEventListener("click", (e) => {
-    // 클릭한 포스트잇 찾기
     const card = e.target.closest(".postit[data-id]");
-
     if (!card) return;
 
-    // 삭제, 수정, 상태변경 클릭 시 상세보기 제외
     if (
       e.target.closest(
         '[data-action="delete"], [data-action="edit"], .postit-status-wrapper',
@@ -495,20 +462,24 @@ function initEvents() {
     ) {
       return;
     }
-
-    // 원본 데이터에서 해당 할 일 찾기
     const targetTodo = todos.find((item) => item.id === card.dataset.id);
-
     if (!targetTodo) return;
 
-    // 상세보기 모달 열기
     openDetailModal(targetTodo);
+  });
+  todoContainer?.addEventListener("keydown", (e) => {
+    const card = e.target.closest(".postit[data-id]");
+    if (!card) return;
+    if (e.target !== card) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      // 기존 상세보기 클릭 이벤트 실행
+      card.click();
+    }
   });
 
   const detailModal = document.getElementById("detail-modal");
-
   detailModal?.addEventListener("click", (e) => {
-    // 닫기 버튼 또는 모달 바깥 클릭
     if (e.target.closest("[data-close]") || e.target === detailModal) {
       detailModal.close();
     }
@@ -516,7 +487,6 @@ function initEvents() {
 
   let detailPreviousOverflow = "";
 
-  // 모달이 열리기 전 스크롤 상태 저장
   todoContainer?.addEventListener("click", () => {
     if (!detailModal?.open) return;
 
@@ -526,7 +496,6 @@ function initEvents() {
     }
   });
 
-  // 모달이 닫힐 때 초기화
   detailModal?.addEventListener("close", () => {
     document.body.style.overflow = detailPreviousOverflow;
     delete detailModal.dataset.id;
@@ -534,9 +503,7 @@ function initEvents() {
 
   document.getElementById("detail-edit")?.addEventListener("click", () => {
     const detailModal = document.getElementById("detail-modal");
-
     const targetTodo = todos.find((item) => item.id === detailModal.dataset.id);
-
     if (!targetTodo) return;
 
     // 상세보기 모달이 닫힌 후 수정 모달 열기
