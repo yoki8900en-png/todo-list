@@ -323,7 +323,22 @@ function fillColumn(
 
     const postitStatusDisplay = document.createElement("summary");
     postitStatusDisplay.className = "postit-status-display";
-    postitStatusDisplay.innerHTML = `<span>상태변경</span> ${STATUS_ARROW_SVG}`;
+
+    postitStatusDisplay.innerHTML = `<span>상태변경</span> <svg
+  class="postit-status-arrow"
+  width="10"
+  height="5"
+  viewBox="0 0 10 5"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g transform="translate(0, 5) scale(1, -1)">
+    <path
+      d="M0.112656 0.104609L5 4.13779L9.88739 0.104609"
+      stroke="#746950"
+    />
+  </g>
+</svg>`;
 
     const postitStatusOptions = document.createElement("ul");
     postitStatusOptions.className = "postit-status-options";
