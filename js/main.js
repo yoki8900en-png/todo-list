@@ -25,7 +25,7 @@ function getInitialTodos() {
     const initial = createTodo([], {
       title: "Todo List 시작하기",
       description:
-        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 120자)",
+        "제목에는 할 일을 짧게 요약하고 상세 내용에는 구체적인 계획을 적어요. (공백 포함 최대 128자)",
       category: "첫방문",
       priority: "medium",
       status: "inProgress",
@@ -380,14 +380,12 @@ function initEvents() {
 
   document.addEventListener("keydown", trapTab);
 
-  // 닫기 버튼([data-close]) 또는 모달 바깥 클릭 시 닫기
   filterModal?.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]") || e.target === filterModal) {
       closeFilterModal();
     }
   });
 
-  // ESC 키로 필터 팝업 닫기
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && filterModal?.classList.contains("is-open")) {
       closeFilterModal();
@@ -422,6 +420,7 @@ function initEvents() {
     updateApp();
     closeFilterModal();
   });
+
 
   // ===== 카드 영역 클릭: 리스너 하나에서 data-action 으로 나눠 처리 =====
   const deleteModal = document.getElementById("delete-modal");

@@ -1,4 +1,3 @@
-//* 수진 (필터 ) */
 import { generateTodoId } from "./storage.js";
 
 export function createTodo(todos, data) {

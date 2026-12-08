@@ -1,4 +1,3 @@
-//* 수진 (필터 ) */
 const STORAGE_KEY = "little_notes_todos_v1";
 
 export function generateTodoId() {
@@ -43,4 +42,3 @@ export function clearTodos() {
     console.warn("LocalStorage 삭제 오류:", error);
   }
 }
-//* 수진 (필터 ) */
