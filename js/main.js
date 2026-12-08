@@ -1,5 +1,5 @@
 //* 수진 (필터 ) */
-import { loadTodos, saveTodos } from "./storage.js";
+import { STORAGE_KEY, loadTodos, saveTodos } from "./storage.js";
 import { createTodo, deleteTodo, updateTodo } from "./todos.js";
 import {
   applyQuery,
@@ -19,9 +19,10 @@ const STATUS_ALIAS = {
 };
 const STATUS_LABEL = { todo: "진행 예정", inProgress: "진행 중", done: "완료" };
 
-function getInitialTodos() {
+function getInitialTodos(seed = true) {
   const saved = loadTodos();
   if (saved === null) {
+    if (!seed) return [];
     const initial = createTodo([], {
       title: "Todo List 시작하기",
       description:
@@ -48,6 +49,7 @@ function getInitialTodos() {
   });
 }
 let todos = getInitialTodos();
+todos = getInitialTodos(false);
 const filterQuery = createFilterQuery();
 let editingTodoId = null;
 let lockDetailScroll = () => {};
@@ -108,8 +110,10 @@ function showToast(message, action) {
     toast.id = "toast";
     toast.setAttribute("role", "status");
     toast.setAttribute("aria-live", "polite");
-    document.body.append(toast);
   }
+  const openModal = document.querySelector("dialog.modal[open]");
+
+  (openModal || document.body).append(toast);
   toast.replaceChildren(document.createTextNode(message));
   toast.classList.toggle("has-action", Boolean(action));
   // action = { label, onClick } 이 있으면 토스트 안에 버튼 표시 (예: 되돌리기)
@@ -202,11 +206,13 @@ function closeFilterModal() {
   filterModal.close();
 }
 
-function updateApp() {
+function updateApp({ persistView = true } = {}) {
   syncFilterBadge();
   renderSummaryBar(todos, filterQuery);
   const visibleTodos = applyQuery(todos, filterQuery);
-  saveView();
+  if (persistView) {
+    saveView();
+  }
 
   // 저장된 데이터가 있을 때만 보드를 동적 렌더링하고,
   const isFiltered =
@@ -214,19 +220,63 @@ function updateApp() {
   renderColumns(visibleTodos, todos, isFiltered);
 }
 
-function setTodos(nextTodos) {
+function setTodos(change) {
+  // Local Storage에서 최신 데이터 조회
+  const latestTodos = getInitialTodos(false);
+
+  // 최신 데이터를 기준으로 등록, 수정, 삭제
+  const nextTodos = change(latestTodos);
+
+  // 다른 탭에서 이미 삭제된 경우
+  if (nextTodos === null) {
+    todos = latestTodos;
+    updateApp();
+
+    showToast("다른 탭에서 이미 변경된 할 일이에요.");
+    return false;
+  }
+
+  // 변경된 데이터 저장
+  if (!saveTodos(nextTodos)) {
+    showToast("데이터를 저장하지 못했어요.");
+    return false;
+  }
+
+  // 현재 탭 데이터 갱신
   todos = nextTodos;
-  saveTodos(todos);
+
+  // 화면 및 통계 갱신
   updateApp();
+
+  return true;
 }
+
+// 다른 탭의 데이터 변경 감지
+window.addEventListener("storage", (e) => {
+  if (e.storageArea !== localStorage) return;
+
+  if (e.key === STORAGE_KEY || e.key === null) {
+    // 최신 데이터 불러오기
+    todos = getInitialTodos(false);
+
+    // 화면 및 통계 갱신
+    updateApp({ persistView: false });
+  }
+});
+
 // 날짜가 없거나 잘못된 값이면 "-" (Invalid Date 방지)
 function formatDateTime(value) {
+  const date = new Date(value);
+  return value && !Number.isNaN(date.getTime())
+    ? date.toLocaleString("ko-KR")
+    : "-";
+}
+function formatDate(value) {
   const date = new Date(value);
   return value && !Number.isNaN(date.getTime())
     ? date.toLocaleDateString()
     : "-";
 }
-
 function openDetailModal(todo) {
   const modal = document.getElementById("detail-modal");
 
@@ -253,12 +303,12 @@ function openDetailModal(todo) {
     todo.description || "상세 내용이 없어요.";
 
   // 시작일
-  document.getElementById("detail-start-date").textContent = formatDateTime(
+  document.getElementById("detail-start-date").textContent = formatDate(
     todo.startDate,
   );
 
   // 완료기한
-  document.getElementById("detail-due-date").textContent = formatDateTime(
+  document.getElementById("detail-due-date").textContent = formatDate(
     todo.dueDate,
   );
 
@@ -269,7 +319,7 @@ function openDetailModal(todo) {
 
   // 수정일
   document.getElementById("detail-corrected").textContent = formatDateTime(
-    todo.updatedAt,
+    todo.updatedAt !== todo.createdAt ? todo.updatedAt : null,
   );
 
   // 완료일
@@ -475,9 +525,22 @@ function initEvents() {
 
   function changeStatus(id, nextStatus, optionEl) {
     const details = optionEl.closest("details");
+
     if (details) details.open = false;
-    if (optionEl.getAttribute("aria-current") === "true") return;
-    setTodos(updateTodo(todos, id, { status: nextStatus }));
+
+    setTodos((latestTodos) => {
+      const target = latestTodos.find((item) => item.id === id);
+
+      if (!target) return null;
+
+      if (target.status === nextStatus) {
+        return latestTodos;
+      }
+
+      return updateTodo(latestTodos, id, {
+        status: nextStatus,
+      });
+    });
   }
 
   todoContainer?.addEventListener("click", (e) => {
@@ -511,22 +574,50 @@ function initEvents() {
 
   // ===== 삭제 모달 =====
   confirmDelete?.addEventListener("click", () => {
-    const targetTodo = findTodo(deletingTodoId);
-    if (!targetTodo) return;
+    let targetTodo;
+    let oldIndex;
 
-    const oldIndex = todos.findIndex((item) => item.id === targetTodo.id);
-    setTodos(deleteTodo(todos, targetTodo.id));
+    const id = deletingTodoId;
+
+    if (!id) return;
+
+    const success = setTodos((latestTodos) => {
+      // 최신 데이터에서 삭제할 할 일 찾기
+      oldIndex = latestTodos.findIndex((item) => item.id === id);
+
+      if (oldIndex === -1) return null;
+
+      targetTodo = latestTodos[oldIndex];
+
+      return deleteTodo(latestTodos, id);
+    });
+
+    if (!success) return;
+
     deleteModal.close();
     document.getElementById("addTodoBtn")?.focus();
 
-    // 되돌리기: 지운 자리에 그대로 다시 끼워 넣습니다
+    // 삭제 되돌리기
     showToast(`"${targetTodo.title}" 삭제됐어요`, {
       label: "되돌리기",
+
       onClick: () => {
-        const next = [...todos];
-        next.splice(Math.min(oldIndex, next.length), 0, targetTodo);
-        setTodos(next);
-        showToast(`"${targetTodo.title}" 복구했어요`);
+        const restored = setTodos((latestTodos) => {
+          // 다른 탭에서 이미 복구했는지 확인
+          if (latestTodos.some((item) => item.id === targetTodo.id)) {
+            return null;
+          }
+
+          const next = [...latestTodos];
+
+          next.splice(Math.min(oldIndex, next.length), 0, targetTodo);
+
+          return next;
+        });
+
+        if (restored) {
+          showToast(`"${targetTodo.title}" 복구했어요`);
+        }
       },
     });
   });
@@ -752,16 +843,31 @@ function initAddTodo() {
     }
 
     if (editingTodoId) {
-      setTodos(updateTodo(todos, editingTodoId, draft));
+      const success = setTodos((latestTodos) => {
+        const exists = latestTodos.some((item) => item.id === editingTodoId);
+
+        if (!exists) return null;
+
+        return updateTodo(latestTodos, editingTodoId, draft);
+      });
+
+      if (!success) return;
+
       closeCreateModal();
       showToast(`"${draft.title}" 수정됐어요`);
       return;
     }
 
+    const success = setTodos((latestTodos) => {
+      return createTodo(latestTodos, draft);
+    });
+
+    if (!success) return;
+
     closeCreateModal();
-    setTodos(createTodo(todos, draft));
 
     const where = STATUS_LABEL[draft.status] || "진행 예정";
+
     showToast(`"${draft.title}" 추가됐어요 · ${where} 칸에서 확인하세요`);
   });
 }
@@ -773,9 +879,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAddTodo();
   initTheme();
   initMobileStickyControls();
-
   updateApp();
-  saveTodos(todos);
 });
 // 김어진 - 포스트잇 목록
 const todoTabs = document.querySelectorAll(".todo-tab");

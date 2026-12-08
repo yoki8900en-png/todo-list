@@ -1,4 +1,4 @@
-const STORAGE_KEY = "little_notes_todos_v1";
+export const STORAGE_KEY = "little_notes_todos_v1";
 
 export function generateTodoId() {
   if (
@@ -47,11 +47,16 @@ export function saveTodos(todos) {
   try {
     if (!Array.isArray(todos)) {
       console.warn("LocalStorage 저장 오류: 배열 형태가 아닙니다.");
-      return;
+      return false;
     }
+
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+
+    return true;
   } catch (error) {
     console.warn("LocalStorage 저장 오류:", error);
+
+    return false;
   }
 }
 
