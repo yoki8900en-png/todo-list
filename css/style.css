@@ -1435,7 +1435,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #33333330;
-  height: 27.5px;
 }
 .postit-info span {
   font-size: 11px;

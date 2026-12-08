@@ -17,7 +17,6 @@ export function createFilterQuery() {
 }
 
 export function getUniqueCategories(todos = []) {
-  if (!Array.isArray(todos)) return [];
   const set = new Set();
   todos.forEach((item) => {
     if (item.category && item.category !== "all") {
@@ -27,7 +26,7 @@ export function getUniqueCategories(todos = []) {
   return [...set];
 }
 
-export function getActiveFilterCount(query = createFilterQuery()) {
+export function getActiveFilterCount(query) {
   let count = 0;
   if (query.category && query.category !== "all") count += 1;
   if (Array.isArray(query.priorities) && query.priorities.length > 0) {
@@ -39,15 +38,13 @@ export function getActiveFilterCount(query = createFilterQuery()) {
   return count;
 }
 
-export function applyQuery(todos = [], query = createFilterQuery()) {
-  if (!Array.isArray(todos)) return [];
-
+export function applyQuery(todos, query) {
   const kw = (query.keyword || "").trim().toLowerCase();
-  const priorities = Array.isArray(query.priorities) ? query.priorities : [];
-  const statuses = Array.isArray(query.statuses) ? query.statuses : [];
+  const priorities = query.priorities || [];
+  const statuses = query.statuses || [];
 
   const filtered = todos.filter((item) => {
-    // "#업무"처럼 #로 시작하면 카테고리(태그)로 검색
+    // ★ 수진 추가 (5): "#업무"처럼 #로 시작하면 카테고리(태그)로 검색
     const isTagSearch = kw.startsWith("#");
     const tagKw = isTagSearch ? kw.slice(1).trim() : "";
     const matchKeyword = isTagSearch
@@ -82,16 +79,8 @@ export function applyQuery(todos = [], query = createFilterQuery()) {
         dir
       );
     }
-
-    const rawA = a[query.sortBy];
-    const rawB = b[query.sortBy];
-    const timeA = rawA ? new Date(rawA).getTime() : Number.NaN;
-    const timeB = rawB ? new Date(rawB).getTime() : Number.NaN;
-
-    if (Number.isNaN(timeA) && Number.isNaN(timeB)) return 0;
-    if (Number.isNaN(timeA)) return 1;
-    if (Number.isNaN(timeB)) return -1;
-
+    const timeA = a[query.sortBy] ? new Date(a[query.sortBy]).getTime() : 0;
+    const timeB = b[query.sortBy] ? new Date(b[query.sortBy]).getTime() : 0;
     return (timeA - timeB) * dir;
   });
 }

@@ -1,111 +1,53 @@
 import { generateTodoId } from "./storage.js";
 
-const ALLOWED_STATUSES = ["todo", "inProgress", "done"];
-const ALLOWED_PRIORITIES = ["high", "medium", "low"];
-
-function normalizeDateValue(value) {
-  if (typeof value !== "string") return null;
-  const trimmed = value.trim();
-  return trimmed === "" ? null : trimmed;
-}
-
-export function createTodo(todos, data = {}) {
-  if (!Array.isArray(todos)) return [];
-
-  const title = typeof data.title === "string" ? data.title.trim() : "";
+export function createTodo(todos, data) {
+  const title = (data.title || "").trim();
   if (!title) return todos;
 
   const now = new Date().toISOString();
-  const status = ALLOWED_STATUSES.includes(data.status) ? data.status : "todo";
-  const priority = ALLOWED_PRIORITIES.includes(data.priority)
-    ? data.priority
-    : "high";
-
+  const status = data.status || "todo";
   const nextTodo = {
     id: generateTodoId(),
     title,
-    description:
-      typeof data.description === "string" ? data.description.trim() : "",
-    category:
-      typeof data.category === "string" && data.category.trim() !== ""
-        ? data.category.trim()
-        : "기타",
-    priority,
+    description: data.description?.trim() || "",
+    category: data.category?.trim() || "기타",
+    priority: data.priority || "high",
     status,
-    startDate: normalizeDateValue(data.startDate),
-    dueDate: normalizeDateValue(data.dueDate),
+    startDate: data.startDate || null,
+    dueDate: data.dueDate || null,
     createdAt: now,
-    updatedAt: null,
+    updatedAt: now,
     completedAt: status === "done" ? now : null,
   };
 
   return [nextTodo, ...todos];
 }
 
-export function updateTodo(todos, id, patch = {}) {
-  if (!Array.isArray(todos) || !id) return Array.isArray(todos) ? todos : [];
-
-  const targetId = String(id);
+export function updateTodo(todos, id, patch) {
   const now = new Date().toISOString();
-
   return todos.map((item) => {
-    if (String(item.id) !== targetId) return item;
+    if (item.id !== id) return item;
 
-    const nextTitle =
-      patch.title !== undefined ? String(patch.title).trim() : item.title;
-    const nextStatus = patch.status !== undefined ? patch.status : item.status;
+    const title = (patch.title ?? item.title).trim();
+    const status = patch.status ?? item.status;
+    if (!title || !["todo", "inProgress", "done"].includes(status)) return item;
 
-    if (!nextTitle || !ALLOWED_STATUSES.includes(nextStatus)) {
-      return item;
-    }
-
-    const nextDescription =
-      patch.description !== undefined
-        ? String(patch.description).trim()
-        : item.description;
-
-    const nextCategory =
-      patch.category !== undefined
-        ? String(patch.category).trim() || "기타"
-        : String(item.category || "").trim() || "기타";
-
-    const nextPriority = ALLOWED_PRIORITIES.includes(patch.priority)
-      ? patch.priority
-      : item.priority;
-
-    const nextStartDate =
-      patch.startDate !== undefined
-        ? normalizeDateValue(patch.startDate)
-        : normalizeDateValue(item.startDate);
-
-    const nextDueDate =
-      patch.dueDate !== undefined
-        ? normalizeDateValue(patch.dueDate)
-        : normalizeDateValue(item.dueDate);
-
-    let nextCompletedAt = null;
-    if (nextStatus === "done") {
-      nextCompletedAt =
-        item.status === "done" && item.completedAt ? item.completedAt : now;
-    }
-
+    const { startDate = item.startDate, dueDate = item.dueDate } = patch;
     return {
       ...item,
-      title: nextTitle,
-      description: nextDescription,
-      category: nextCategory,
-      priority: nextPriority,
-      status: nextStatus,
-      startDate: nextStartDate,
-      dueDate: nextDueDate,
+      title,
+      description: patch.description ?? item.description,
+      category: (patch.category ?? item.category).trim() || "기타",
+      priority: patch.priority ?? item.priority,
+      status,
+      startDate,
+      dueDate,
       updatedAt: now,
-      completedAt: nextCompletedAt,
+      completedAt: status === "done" ? (item.completedAt ?? now) : null,
     };
   });
 }
 
 export function deleteTodo(todos, id) {
-  if (!Array.isArray(todos)) return [];
-  const targetId = String(id);
-  return todos.filter((item) => String(item.id) !== targetId);
+  return todos.filter((item) => item.id !== id);
 }
