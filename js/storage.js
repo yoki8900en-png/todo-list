@@ -16,7 +16,27 @@ export function loadTodos() {
     if (raw === null) return null;
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item) => item && typeof item === "object");
+    return parsed.filter((item) => {
+      const valid =
+        item &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.title === "string" &&
+        item.title.trim() !== "" &&
+        typeof item.description === "string" &&
+        typeof item.category === "string" &&
+        ["high", "medium", "low"].includes(item.priority) &&
+        typeof item.status === "string" &&
+        typeof item.createdAt === "string" &&
+        typeof item.updatedAt === "string" &&
+        (item.completedAt === null || typeof item.completedAt === "string");
+
+      if (!valid) {
+        console.warn("잘못된 할 일 데이터:", item);
+      }
+
+      return valid;
+    });
   } catch (error) {
     console.warn("LocalStorage 불러오기 오류:", error);
     return [];

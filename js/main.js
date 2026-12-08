@@ -223,7 +223,7 @@ function setTodos(nextTodos) {
 function formatDateTime(value) {
   const date = new Date(value);
   return value && !Number.isNaN(date.getTime())
-    ? date.toLocaleString("ko-KR")
+    ? date.toLocaleDateString()
     : "-";
 }
 
@@ -252,6 +252,16 @@ function openDetailModal(todo) {
   document.getElementById("detail-description").textContent =
     todo.description || "상세 내용이 없어요.";
 
+  // 시작일
+  document.getElementById("detail-start-date").textContent = formatDateTime(
+    todo.startDate,
+  );
+
+  // 완료기한
+  document.getElementById("detail-due-date").textContent = formatDateTime(
+    todo.dueDate,
+  );
+
   // 등록일
   document.getElementById("detail-created").textContent = formatDateTime(
     todo.createdAt,
@@ -272,6 +282,33 @@ function openDetailModal(todo) {
   modal.showModal();
 
   modal.querySelector("[data-close]")?.focus();
+}
+function initTheme() {
+  const themeSwitch = document.getElementById("theme-switch");
+
+  if (!themeSwitch) return;
+
+  const THEME_KEY = "little_notes_theme_v1";
+
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+
+    if (["vintage", "white"].includes(savedTheme)) {
+      document.getElementById(savedTheme).checked = true;
+    }
+  } catch (error) {
+    console.warn("테마 복원 오류:", error);
+  }
+
+  themeSwitch.addEventListener("change", (e) => {
+    if (e.target.name !== "theme") return;
+
+    try {
+      localStorage.setItem(THEME_KEY, e.target.value);
+    } catch (error) {
+      console.warn("테마 저장 오류:", error);
+    }
+  });
 }
 function initMobileStickyControls() {
   const filterControls = document.querySelector(".filter-controls");
@@ -706,6 +743,13 @@ function initAddTodo() {
       titleInput.focus();
       return;
     }
+    if (draft.startDate && draft.dueDate && draft.startDate > draft.dueDate) {
+      showToast("종료일은 시작일보다 빠를 수 없어요.");
+
+      document.getElementById("due-date")?.focus();
+
+      return;
+    }
 
     if (editingTodoId) {
       setTodos(updateTodo(todos, editingTodoId, draft));
@@ -727,9 +771,11 @@ document.addEventListener("DOMContentLoaded", () => {
   restoreView();
   initEvents();
   initAddTodo();
+  initTheme();
   initMobileStickyControls();
+
   updateApp();
-  saveTodos();
+  saveTodos(todos);
 });
 // 김어진 - 포스트잇 목록
 const todoTabs = document.querySelectorAll(".todo-tab");
