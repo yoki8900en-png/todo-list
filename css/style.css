@@ -332,7 +332,7 @@ body:has(#white:checked) {
   --ui-menu-bg: #ffffff;
   --ui-menu-hover: #f0f5f8;
   --ui-menu-selected: #deeef4;
-  --ui-gauge: linear-gradient(90deg, #ffffff 0%, #f0f4f7 60%, #deeef4 100%);
+  --ui-gauge: linear-gradient(90deg, #deeef4 0%, #a3c8e5 60%, #7dcae6 100%);
 }
 .summary-filter-bar {
   display: flex;
