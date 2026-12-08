@@ -50,6 +50,8 @@ function getInitialTodos() {
 let todos = getInitialTodos();
 const filterQuery = createFilterQuery();
 let editingTodoId = null;
+let lockDetailScroll = () => {};
+let openEditTodo = () => {}; // initAddTodo 가 채워 줍니다 (수정 모달 열기)
 
 /* 수진 추가 : 필터·정렬·검색 상태 저장/복원 */
 const VIEW_KEY = "little_notes_view_v1";
@@ -99,7 +101,7 @@ function restoreView() {
 }
 
 /* 수진 추가 : 추가 완료 알림(토스트) */
-function showToast(message) {
+function showToast(message, action) {
   let toast = document.getElementById("toast");
   if (!toast) {
     toast = document.createElement("div");
@@ -108,10 +110,26 @@ function showToast(message) {
     toast.setAttribute("aria-live", "polite");
     document.body.append(toast);
   }
-  toast.textContent = message;
+  toast.replaceChildren(document.createTextNode(message));
+  toast.classList.toggle("has-action", Boolean(action));
+  // action = { label, onClick } 이 있으면 토스트 안에 버튼 표시 (예: 되돌리기)
+  if (action) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-action";
+    btn.textContent = action.label;
+    btn.addEventListener("click", () => {
+      toast.classList.remove("show");
+      action.onClick();
+    });
+    toast.append(btn);
+  }
   toast.classList.add("show");
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+  showToast.timer = setTimeout(
+    () => toast.classList.remove("show"),
+    action ? 5000 : 2600,
+  );
 }
 
 /* 수진 추가 : 팝업 키보드 사용성 (Tab 가두기 + 닫으면 포커스 복귀) */
@@ -240,6 +258,14 @@ function setTodos(nextTodos) {
   saveTodos(todos);
   updateApp();
 }
+// 날짜가 없거나 잘못된 값이면 "-" (Invalid Date 방지)
+function formatDateTime(value) {
+  const date = new Date(value);
+  return value && !Number.isNaN(date.getTime())
+    ? date.toLocaleString("ko-KR")
+    : "-";
+}
+
 function openDetailModal(todo) {
   const modal = document.getElementById("detail-modal");
 
@@ -259,28 +285,29 @@ function openDetailModal(todo) {
 
   // 카테고리, 우선순위, 진행 상태
   document.getElementById("detail-meta").textContent =
-    `${todo.category || "기타"} / 우선순위 ${priorityLabel[todo.priority]} / ${STATUS_LABEL[todo.status]}`;
+    `${todo.category || "기타"} / 우선순위 ${priorityLabel[todo.priority] ?? "-"} / ${STATUS_LABEL[todo.status] ?? "-"}`;
 
   // 상세 내용
   document.getElementById("detail-description").textContent =
     todo.description || "상세 내용이 없어요.";
 
   // 등록일
-  document.getElementById("detail-created").textContent = new Date(
+  document.getElementById("detail-created").textContent = formatDateTime(
     todo.createdAt,
-  ).toLocaleString("ko-KR");
+  );
 
   // 수정일
-  document.getElementById("detail-corrected").textContent = new Date(
+  document.getElementById("detail-corrected").textContent = formatDateTime(
     todo.updatedAt,
-  ).toLocaleString("ko-KR");
+  );
 
   // 완료일
   document.getElementById("detail-completed").textContent = todo.completedAt
-    ? new Date(todo.completedAt).toLocaleString("ko-KR")
+    ? formatDateTime(todo.completedAt)
     : "아직 완료하지 않았어요.";
 
   // 상세보기 모달 열기
+  lockDetailScroll();
   modal.showModal();
 
   modal.querySelector("[data-close]")?.focus();
@@ -394,47 +421,86 @@ function initEvents() {
     closeFilterModal();
   });
 
-  // 삭제 버튼 눌렀을 때 삭제 모달 팝업
 
+  // ===== 카드 영역 클릭: 리스너 하나에서 data-action 으로 나눠 처리 =====
   const deleteModal = document.getElementById("delete-modal");
   const deleteTaskName = document.getElementById("delete-task-name");
   const confirmDelete = document.getElementById("confirm-delete");
+  const detailModal = document.getElementById("detail-modal");
 
   let deletingTodoId = null;
   let previousOverflow = "";
+  let detailPreviousOverflow = "";
 
-  // 포스트잇 X 버튼 클릭
-  todoContainer?.addEventListener("click", (e) => {
-    const deleteBtn = e.target.closest('[data-action="delete"]');
-    if (!deleteBtn) return;
+  const findTodo = (id) => todos.find((item) => item.id === id);
 
-    const card = deleteBtn.closest(".postit[data-id]");
-    if (!card) return;
-
-    const targetTodo = todos.find((item) => item.id === card.dataset.id);
-
-    if (!targetTodo || deleteModal.open) return;
-    deletingTodoId = targetTodo.id;
-    deleteTaskName.textContent = targetTodo.title;
+  function openDeleteModal(todo) {
+    if (!todo || deleteModal.open) return;
+    deletingTodoId = todo.id;
+    deleteTaskName.textContent = todo.title;
     previousOverflow = document.body.style.overflow;
     deleteModal.showModal();
-
     document.body.style.overflow = "hidden";
+    // 실수로 삭제하지 않도록 취소 버튼에 포커스
     deleteModal.querySelector("[data-close]")?.focus();
+  }
+
+  function changeStatus(id, nextStatus, optionEl) {
+    const details = optionEl.closest("details");
+    if (details) details.open = false;
+    if (optionEl.getAttribute("aria-current") === "true") return;
+    setTodos(updateTodo(todos, id, { status: nextStatus }));
+  }
+
+  todoContainer?.addEventListener("click", (e) => {
+    const card = e.target.closest(".postit[data-id]");
+    if (!card) return;
+    const todo = findTodo(card.dataset.id);
+    if (!todo) return;
+
+    if (e.target.closest('[data-action="delete"]'))
+      return openDeleteModal(todo);
+    if (e.target.closest('[data-action="edit"]')) return openEditTodo(todo);
+
+    const option = e.target.closest(".postit-status-options [data-status]");
+    if (option) return changeStatus(todo.id, option.dataset.status, option);
+
+    // 상태변경 메뉴(summary 등)를 누른 경우는 상세보기 제외
+    if (e.target.closest(".postit-status-wrapper")) return;
+
+    openDetailModal(todo);
   });
 
-  // 모달 내부의 삭제하기 버튼 클릭
-  confirmDelete?.addEventListener("click", () => {
-    if (!deletingTodoId) return;
-    const targetTodo = todos.find((item) => item.id === deletingTodoId);
+  // 카드에 포커스를 두고 Enter / Space → 상세보기
+  todoContainer?.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.matches(".postit[data-id]")) {
+      e.preventDefault();
+      const todo = findTodo(e.target.dataset.id);
+      if (todo) openDetailModal(todo);
+    }
+  });
 
+  // ===== 삭제 모달 =====
+  confirmDelete?.addEventListener("click", () => {
+    const targetTodo = findTodo(deletingTodoId);
     if (!targetTodo) return;
 
-    setTodos(deleteTodo(todos, deletingTodoId));
+    const oldIndex = todos.findIndex((item) => item.id === targetTodo.id);
+    setTodos(deleteTodo(todos, targetTodo.id));
     deleteModal.close();
-
     document.getElementById("addTodoBtn")?.focus();
-    showToast(`"${targetTodo.title}" 삭제됐어요`);
+
+    // 되돌리기: 지운 자리에 그대로 다시 끼워 넣습니다
+    showToast(`"${targetTodo.title}" 삭제됐어요`, {
+      label: "되돌리기",
+      onClick: () => {
+        const next = [...todos];
+        next.splice(Math.min(oldIndex, next.length), 0, targetTodo);
+        setTodos(next);
+        showToast(`"${targetTodo.title}" 복구했어요`);
+      },
+    });
   });
 
   deleteModal?.addEventListener("click", (e) => {
@@ -443,57 +509,27 @@ function initEvents() {
     }
   });
 
+  // 닫혔을 때 초기화 (ESC 포함)
   deleteModal?.addEventListener("close", () => {
     deletingTodoId = null;
     document.body.style.overflow = previousOverflow;
   });
 
-  // 삭제 모달 끝
-
-  //상세보기 모달
-  todoContainer?.addEventListener("click", (e) => {
-    const card = e.target.closest(".postit[data-id]");
-    if (!card) return;
-
-    if (
-      e.target.closest(
-        '[data-action="delete"], [data-action="edit"], .postit-status-wrapper',
-      )
-    ) {
-      return;
-    }
-    const targetTodo = todos.find((item) => item.id === card.dataset.id);
-    if (!targetTodo) return;
-
-    openDetailModal(targetTodo);
-  });
-  todoContainer?.addEventListener("keydown", (e) => {
-    const card = e.target.closest(".postit[data-id]");
-    if (!card) return;
-    if (e.target !== card) return;
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      // 기존 상세보기 클릭 이벤트 실행
-      card.click();
-    }
-  });
-
-  const detailModal = document.getElementById("detail-modal");
+  // ===== 상세보기 모달 =====
   detailModal?.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]") || e.target === detailModal) {
       detailModal.close();
     }
   });
 
-  let detailPreviousOverflow = "";
-
-  todoContainer?.addEventListener("click", () => {
-    if (!detailModal?.open) return;
-
-    if (document.body.style.overflow !== "hidden") {
-      detailPreviousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-    }
+  document.getElementById("detail-edit")?.addEventListener("click", () => {
+    const targetTodo = findTodo(detailModal.dataset.id);
+    if (!targetTodo) return;
+    // 상세보기가 닫힌 뒤에 수정 모달 열기
+    detailModal.addEventListener("close", () => openEditTodo(targetTodo), {
+      once: true,
+    });
+    detailModal.close();
   });
 
   detailModal?.addEventListener("close", () => {
@@ -501,37 +537,11 @@ function initEvents() {
     delete detailModal.dataset.id;
   });
 
-  document.getElementById("detail-edit")?.addEventListener("click", () => {
-    const detailModal = document.getElementById("detail-modal");
-    const targetTodo = todos.find((item) => item.id === detailModal.dataset.id);
-    if (!targetTodo) return;
-
-    // 상세보기 모달이 닫힌 후 수정 모달 열기
-    detailModal.addEventListener("close", () => openEditModal(targetTodo), {
-      once: true,
-    });
-
-    detailModal.close();
-  });
-
-  // 포스트잇 상태변경
-  todoContainer?.addEventListener("click", (e) => {
-    const option = e.target.closest(".postit-status-options [data-status]");
-    if (!option) return;
-
-    const card = option.closest(".postit[data-id]");
-    if (!card) return;
-
-    const id = card.dataset.id;
-    const nextStatus = option.dataset.status;
-
-    const details = option.closest("details");
-    if (details) details.open = false;
-
-    if (option.getAttribute("aria-current") === "true") return;
-
-    setTodos(updateTodo(todos, id, { status: nextStatus }));
-  });
+  // 상세보기를 열 때 배경 스크롤 잠금 (openDetailModal 에서 호출)
+  lockDetailScroll = () => {
+    detailPreviousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  };
 }
 
 /* ---------- 새 할 일 추가 / 수정 (단일 모달 컨트롤러) ---------- */
@@ -673,29 +683,10 @@ function initAddTodo() {
     restoreFocus();
   }
 
-  addBtn?.addEventListener("click", () => openCreateModal(""));
-  document.getElementById("detail-edit")?.addEventListener("click", () => {
-    const detailModal = document.getElementById("detail-modal");
-
-    const targetTodo = todos.find((item) => item.id === detailModal.dataset.id);
-
-    if (!targetTodo) return;
-
-    // 상세보기 모달이 닫힌 후 수정 모달 열기
-    detailModal.addEventListener("close", () => openEditModal(targetTodo), {
-      once: true,
-    });
-
-    detailModal.close();
-  });
-  document.addEventListener("click", (e) => {
-    const editButton = e.target.closest('[data-action="edit"]');
-    if (!editButton) return;
-    const li = editButton.closest("li[data-id]");
-    const targetId = editButton.dataset.id || li?.dataset.id;
-    const targetTodo = todos.find((item) => item.id === targetId);
-    if (targetTodo) openEditModal(targetTodo);
-  });
+  addBtn?.addEventListener("click", () =>
+    openCreateModal(searchKeyword?.value || ""),
+  );
+  openEditTodo = openEditModal; // initEvents 의 카드 클릭 핸들러에서 사용
 
   modal?.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]") || e.target === modal)
@@ -735,8 +726,6 @@ function initAddTodo() {
       return;
     }
 
-    saveTodos(createTodo(todos, draft));
-
     filterQuery.keyword = "";
     if (searchKeyword) searchKeyword.value = "";
 
@@ -754,7 +743,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initEvents();
   initAddTodo();
   updateApp();
-  saveTodos();
 });
 // 김어진 - 포스트잇 목록
 const todoTabs = document.querySelectorAll(".todo-tab");

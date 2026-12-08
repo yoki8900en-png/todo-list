@@ -1677,3 +1677,39 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   }
 }
 /* 김어진 메인 끝 (포스트잇) */
+
+/* 수진 추가 : 기한 지남 / 카드 포커스 / 토스트 버튼 / 상세 날짜 줄 */
+.postit-info span.is-overdue {
+  color: #b3402e;
+  font-weight: 700;
+}
+.postit:focus-visible {
+  outline: 2px solid var(--ui-accent, #5e6640);
+  outline-offset: 3px;
+}
+#toast.has-action {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#toast .toast-action {
+  border: 1px solid rgba(255, 249, 230, 0.6);
+  border-radius: 2px;
+  background: transparent;
+  color: #fff9e6;
+  font: inherit;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+#toast .toast-action:hover {
+  background: rgba(255, 249, 230, 0.15);
+}
+#detail-dates li {
+  display: flex;
+  gap: 16px;
+}
+#detail-dates li > span:first-child {
+  min-width: 48px;
+  color: var(--font-color-light);
+}
