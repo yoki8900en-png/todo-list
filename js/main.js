@@ -30,8 +30,9 @@ function getInitialTodos(seed = true) {
       category: "첫방문",
       priority: "medium",
       status: "inProgress",
-    });
-    saveTodos(initial);
+    })
+
+    if(!saveTodos(initial)) return[];
     return initial;
   }
 
@@ -49,7 +50,6 @@ function getInitialTodos(seed = true) {
   });
 }
 let todos = getInitialTodos();
-todos = getInitialTodos(false);
 const filterQuery = createFilterQuery();
 let editingTodoId = null;
 let lockDetailScroll = () => {};
@@ -237,15 +237,14 @@ function setTodos(change) {
   }
 
   // 변경된 데이터 저장
-  if (!saveTodos(nextTodos)) {
-    showToast("데이터를 저장하지 못했어요.");
-    return false;
-  }
+    const saved = saveTodos(nextTodos);
+
+  if (!saved) return false;
 
   // 현재 탭 데이터 갱신
   todos = nextTodos;
 
-  // 화면 및 통계 갱신
+
   updateApp();
 
   return true;
@@ -700,9 +699,11 @@ function initAddTodo() {
 
   function setModalHeader({ eyebrowText, titleText, buttonText }) {
     if (!modal) return;
+
     const eyebrow = modal.querySelector(".eyebrow");
     const modalTitle = modal.querySelector(".modal-title");
     const saveBtn = modal.querySelector("#save-task");
+
     if (eyebrow) eyebrow.textContent = eyebrowText;
     if (modalTitle) modalTitle.textContent = titleText;
     if (saveBtn) saveBtn.textContent = buttonText;
@@ -713,6 +714,7 @@ function initAddTodo() {
 
     editingTodoId = null;
     form.reset();
+
     setModalHeader({
       eyebrowText: "A NEW NOTE",
       titleText: "새 할 일",
@@ -728,14 +730,17 @@ function initAddTodo() {
     syncDateFields(noDates?.checked !== false);
     modal.showModal();
     titleInput.focus();
+
     titleInput.setSelectionRange(
       titleInput.value.length,
       titleInput.value.length,
     );
   }
+
   function closeCreateModal() {
     editingTodoId = null;
     modal.close();
+
     setModalHeader({
       eyebrowText: "A NEW NOTE",
       titleText: "새 할 일",
@@ -752,11 +757,13 @@ function initAddTodo() {
       buttonText: "추가하기",
     });
   });
+
   function openEditModal(todo) {
     if (!modal || !form || !titleInput || !todo) return;
 
     editingTodoId = todo.id;
     form.reset();
+
     setModalHeader({
       eyebrowText: "NOTE EDIT",
       titleText: "할 일 수정",
@@ -764,11 +771,15 @@ function initAddTodo() {
     });
 
     titleInput.value = todo.title || "";
-    if (detailInput) detailInput.value = todo.description || "";
+
+    if (detailInput) {
+      detailInput.value = todo.description || "";
+    }
 
     const titleCounter = document.getElementById("title-length");
-    if (titleCounter)
+    if (titleCounter) {
       titleCounter.textContent = String(titleInput.value.length);
+    }
 
     const descCounter = document.getElementById("description-length");
     if (descCounter) {
@@ -789,11 +800,14 @@ function initAddTodo() {
     if (statusRadio) statusRadio.checked = true;
 
     const hasDates = Boolean(todo.startDate || todo.dueDate);
+
     if (noDates) noDates.checked = !hasDates;
+
     syncDateFields(!hasDates);
 
     const startInput = document.getElementById("start-date");
     const dueInput = document.getElementById("due-date");
+
     if (startInput) startInput.value = todo.startDate || "";
     if (dueInput) dueInput.value = todo.dueDate || "";
 
@@ -802,16 +816,19 @@ function initAddTodo() {
   }
 
   addBtn?.addEventListener("click", () => openCreateModal());
-  openEditTodo = openEditModal; // initEvents 의 카드 클릭 핸들러에서 사용
+
+  openEditTodo = openEditModal;
 
   modal?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-close]") || e.target === modal)
+    if (e.target.closest("[data-close]") || e.target === modal) {
       closeCreateModal();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal?.classList.contains("is-open"))
+    if (e.key === "Escape" && modal?.classList.contains("is-open")) {
       closeCreateModal();
+    }
   });
 
   titleInput?.addEventListener("input", () => {
@@ -824,16 +841,20 @@ function initAddTodo() {
     if (counter) counter.textContent = String(detailInput.value.length);
   });
 
-  noDates?.addEventListener("change", () => syncDateFields(noDates.checked));
+  noDates?.addEventListener("change", () => {
+    syncDateFields(noDates.checked);
+  });
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const draft = readTodoForm(form);
+
     if (!draft.title) {
       titleInput.focus();
       return;
     }
+
     if (draft.startDate && draft.dueDate && draft.startDate > draft.dueDate) {
       showToast("종료일은 시작일보다 빠를 수 없어요.");
 
@@ -842,21 +863,26 @@ function initAddTodo() {
       return;
     }
 
+    // 수정하기
     if (editingTodoId) {
-      const success = setTodos((latestTodos) => {
-        const exists = latestTodos.some((item) => item.id === editingTodoId);
+  const success = setTodos((latestTodos) => {
+    const exists = latestTodos.some(
+      (item) => item.id === editingTodoId,
+    );
 
-        if (!exists) return null;
+    if (!exists) return null;
 
-        return updateTodo(latestTodos, editingTodoId, draft);
-      });
+    return updateTodo(latestTodos, editingTodoId, draft);
+  });
 
-      if (!success) return;
+  // 저장 실패 시 모달을 닫지 않음
+  if (!success) return;
 
-      closeCreateModal();
-      showToast(`"${draft.title}" 수정됐어요`);
-      return;
-    }
+  closeCreateModal();
+  showToast(`"${draft.title}" 수정됐어요`);
+
+  return;
+}
 
     const success = setTodos((latestTodos) => {
       return createTodo(latestTodos, draft);

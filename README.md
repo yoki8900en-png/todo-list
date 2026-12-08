@@ -14,7 +14,7 @@
 
 ## 3. 개발 기간
 
-- 2026년 12월 기준 프로젝트 스프린트 및 건강검진 반영
+- 2026년 12월 2일 ~ 12월 9일
 
 ## 4. 사용 기술 및 선정 이유
 
@@ -23,7 +23,12 @@
 
 ## 5. 팀원 소개 및 역할 분담
 
-- 2조 팀원 협업 구성 (데이터 저장/상태 로직, 검색·필터·정렬, UI 렌더링 및 이벤트 제어)
+- 2조 팀원 협업 구성
+  - **노용현**: JS 총괄
+  - **김어진**: 포스트잇, 디자인 총괄
+  - **황수진**: 검색, 필터, 정렬, JS 보조
+  - **박혜정**: 배경, 피피티
+  - **문수현**: 바디 상단
 
 ## 6. 주요 기능
 
@@ -39,13 +44,34 @@
 
 ## 8. 폴더 구조
 
-- `index.html`
-- `css/style.css`
-- `js/storage.js`
-- `js/todos.js`
-- `js/query.js`
-- `js/render.js`
-- `js/main.js`
+todo-list/
+├── css/
+│ ├── reset.css
+│ └── style.css
+├── js/
+│ ├── main.js
+│ ├── query.js
+│ ├── render.js
+│ ├── storage.js
+│ └── todos.js
+├── index.html
+└── README.md
+
+index.html: 웹 애플리케이션의 기본 HTML 구조
+
+css/reset.css: 브라우저별 기본 스타일 초기화
+
+css/style.css: 전체 디자인 및 레이아웃 스타일
+
+js/main.js: 애플리케이션 초기화 및 이벤트 관리
+
+js/query.js: 검색, 필터, 정렬 기능
+
+js/render.js: 할 일 목록 및 화면 렌더링
+
+js/storage.js: localStorage 데이터 저장 및 불러오기
+
+js/todos.js: 할 일 데이터 생성 및 관리
 
 ## 9. 데이터 구조 및 저장 방식
 
