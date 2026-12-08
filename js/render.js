@@ -278,9 +278,39 @@ function fillColumn(
     const bottom = document.createElement("div");
     bottom.className = "postit-bottom";
 
-    const statusBadge = document.createElement("span");
-    statusBadge.className = "postit-status-txt";
-    statusBadge.textContent = statusLabel;
+    const dateInfo = document.createElement("div");
+    dateInfo.className = "postit-dates";
+
+    function formatDate(value) {
+      const date = new Date(value);
+
+      return value && !Number.isNaN(date.getTime())
+        ? date.toLocaleDateString("ko-KR")
+        : "-";
+    }
+
+    const createdDate = document.createElement("p");
+    createdDate.textContent = `등록일: ${formatDate(item.createdAt)}`;
+
+    dateInfo.append(createdDate);
+
+    if (item.status === "done") {
+      const completedDate = document.createElement("p");
+
+      completedDate.textContent = `완료일: ${formatDate(item.completedAt)}`;
+
+      dateInfo.append(completedDate);
+    } else if (item.updatedAt !== item.createdAt) {
+      const updatedDate = document.createElement("p");
+
+      updatedDate.textContent = `수정일: ${formatDate(item.updatedAt)}`;
+
+      dateInfo.append(updatedDate);
+    }
+
+    // const statusBadge = document.createElement("span");
+    // statusBadge.className = "postit-status-txt";
+    // statusBadge.textContent = statusLabel;
 
     const actions = document.createElement("div");
     actions.className = "postit-actions";
@@ -339,7 +369,7 @@ function fillColumn(
     postitStatusWrapper.append(postitStatusDisplay, postitStatusOptions);
 
     actions.append(editBtn, postitStatusWrapper);
-    bottom.append(statusBadge, actions);
+    bottom.append(dateInfo, actions);
 
     postit.append(top, content, info, bottom);
     listEl.append(postit);

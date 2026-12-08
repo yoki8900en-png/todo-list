@@ -1447,7 +1447,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
 .postit p {
   font-size: 12px;
   color: var(--font-color-light);
-  margin-bottom: 6px;
 }
 .postit-info {
   display: flex;
@@ -1464,7 +1463,6 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 10px;
 }
 .postit-bottom span {
   font-size: 11px;
