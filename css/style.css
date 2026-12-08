@@ -780,7 +780,7 @@ body:has(#white:checked) .sort-dir-label {
   color: var(--font-color-light);
 }
 
-/*  수진 추가 : 필터 해제 버튼 */
+/* 수진 추가 : 필터 해제 버튼 */
 .filter-clear-btn {
   height: 32px;
   padding: 0 10px;
@@ -801,7 +801,7 @@ body:has(#white:checked) .sort-dir-label {
   color: var(--font-color-base);
 }
 
-/*  수진 추가 : 추가 완료 알림 */
+/* 수진 추가 : 추가 완료 알림 */
 #toast {
   position: fixed;
   left: 50%;
@@ -1684,8 +1684,9 @@ body:has(#white:checked) #theme-switch input[type="radio"]:checked + label {
   font-weight: 700;
 }
 .postit:focus-visible {
+  /* .todo-list 가 overflow 로 바깥을 잘라내서, 포커스 선은 카드 안쪽에 그립니다 */
   outline: 2px solid var(--ui-accent, #5e6640);
-  outline-offset: 3px;
+  outline-offset: -4px;
 }
 #toast.has-action {
   pointer-events: auto;
