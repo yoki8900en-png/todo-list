@@ -50,14 +50,14 @@
 
 todo-list/
 ├── css/
-│ ├── reset.css
-│ └── style.css
+│  ├── reset.css
+│  └── style.css
 ├── js/
-│ ├── main.js
-│ ├── query.js
-│ ├── render.js
-│ ├── storage.js
-│ └── todos.js
+│  ├── main.js
+│  ├── query.js
+│  ├── render.js
+│  ├── storage.js
+│  └── todos.js
 ├── index.html
 └── README.md
 
