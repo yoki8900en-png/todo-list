@@ -715,9 +715,7 @@ function initAddTodo() {
     restoreFocus();
   }
 
-  addBtn?.addEventListener("click", () =>
-    openCreateModal(searchKeyword?.value || ""),
-  );
+  addBtn?.addEventListener("click", () => openCreateModal());
   openEditTodo = openEditModal; // initEvents 의 카드 클릭 핸들러에서 사용
 
   modal?.addEventListener("click", (e) => {
@@ -757,9 +755,6 @@ function initAddTodo() {
       showToast(`"${draft.title}" 수정됐어요`);
       return;
     }
-
-    filterQuery.keyword = "";
-    if (searchKeyword) searchKeyword.value = "";
 
     closeCreateModal();
     setTodos(createTodo(todos, draft));
