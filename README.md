@@ -79,3 +79,8 @@ todo-list/
 ## 11. 회고 및 향후 개선 사항
 
 - 경계 조건(중복 클릭, 멀티 탭, 스토리지 예외, 손상 데이터) 테스트를 통해 예외 처리의 중요성을 확인했습니다.
+
+## 12. 참고 자료
+-1조의 cinemo-clone 링크 : https://bugil0528.github.io/cinemo-clone/profile.html](https://yoki8900en-png.github.io/todo-list/
+
+-디자인 가이드(figma) : https://www.figma.com/design/OoOVl0Ttoh6tuk7CMNSTSX/%EC%B9%B8%EB%B0%98-todo-list--%EB%B3%B5%EC%82%AC-?t=AdGJO73Q2mwAgMB1-0
